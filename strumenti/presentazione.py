@@ -187,7 +187,7 @@ def regole():
     def riga(n):
         c = composizione_consigliata(n); altri = [RUOLI[r]['nome'] if c[r] == 1 else f'{c[r]} {"Massoni" if r == "massone" else RUOLI[r]["nome"]}' for r in RUOLI if r != 'lupo' and c.get(r)]
         return f'<tr><td>{n}</td><td>{c["lupo"]}</td><td>{", ".join([*altri, f"{n - sum(c.values())} Contadini"] if n - sum(c.values()) != 1 else [*altri, "1 Contadino"])}</td></tr>'
-    varianti = ''.join(f'<details><summary>{REGOLE[r][0]}</summary><p>{"; oppure ".join((x[0].lower() if i else x[0]) + x[1:] for i, x in enumerate(REGOLE[r][1].values()))}.</p></details>' for r in ('morti', 'ballottaggio', 'pari_finale', 'voti', 'prima_notte', 'protegge_se', 'indemoniato', 'criceto_lupi'))
+    varianti = ''.join(f'<details><summary>{REGOLE[r][0]}</summary><p>{"; oppure ".join((x[0].lower() if i else x[0]) + x[1:] for i, x in enumerate(REGOLE[r][1].values()))}.</p></details>' for r in ('morti', 'ballottaggio', 'difesa', 'pari_finale', 'voti', 'prima_notte', 'protegge_se', 'indemoniato', 'criceto_lupi'))
     corpo = f'''<a class="lingua casa" href="@./">Lupus in Fabula</a>
 <main class="testo">
 <h1>Le regole di Lupus in Fabula</h1>
@@ -202,7 +202,7 @@ def regole():
 <section><h2>La notte</h2>
 <p>Tutti chiudono gli occhi. Il narratore chiama i ruoli uno alla volta, e solo chi è chiamato li apre e fa la sua scelta in silenzio. I lupi si mettono d’accordo su una preda, il Veggente scruta una persona, il Cavaliere ne protegge un’altra.</p></section>
 <section><h2>Il giorno</h2>
-<p>All’alba si scopre chi è morto. Poi si parla: ci si difende, si accusa, si mente. Quando il tempo finisce si vota, e chi riceve più voti lascia il gioco. Di regola i più votati vanno al ballottaggio, e loro non votano.</p>
+<p>All’alba si scopre chi è morto. Poi si parla: ci si difende, si accusa, si mente. Quando il tempo finisce si vota, e chi riceve più voti lascia il gioco. Di regola i più votati vanno al ballottaggio: prima ognuno ha 30 secondi per difendersi, poi votano gli altri.</p>
 <p>Chi muore non dice che ruolo aveva. Le carte si scoprono tutte insieme a partita finita.</p></section>
 <section><h2>Chi vince</h2>
 <p><b>Il villaggio</b> vince quando non resta nessun lupo. <b>I lupi</b> vincono quando sono almeno quanti tutti gli altri. Il Pazzo vince da solo se lo mandate al rogo, e il Criceto Mannaro ruba la vittoria a tutti se arriva vivo alla fine.</p></section>

@@ -66,7 +66,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 
 ## Che cosa fa
 
-- **Racconta.** 295 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
+- **Racconta.** 310 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
   le altre, e un grido non segue mai un sussurro. Sono tutte in questo archivio: per giocare non servono chiavi né servizi
   a pagamento.
 - **Ogni ruolo ha la sua scena.** La sfera del Veggente, lo scudo del Cavaliere, il calderone della Strega: si
@@ -106,7 +106,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Criceto Mannaro** | sé stesso | Se arriva vivo alla fine, ruba la vittoria a tutti. |
 
 Chi conduce sceglie il mazzo e le regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti
-insieme, ballottaggio, voto dei morti, voti in diretta, tempi.
+insieme, ballottaggio, tempo per difendersi, voto dei morti, voti in diretta, tempi.
 
 ## Che cosa serve
 
@@ -150,7 +150,8 @@ quando nessuno lo usa, e per svegliarsi gli serve circa un minuto.
 1. Uno crea il villaggio. Gli altri inquadrano il codice QR, o scrivono le sue quattro lettere.
 2. Ognuno tiene premuto sulla sua carta per scoprire chi è. E se lo tiene per sé.
 3. Di notte tutti chiudono gli occhi. La voce chiama un ruolo alla volta, e chi è chiamato sceglie dal suo telefono.
-4. All'alba si scopre chi manca. Si parla, si accusa, si vota: qualcuno finisce al rogo. Chi è al ballottaggio non vota.
+4. All'alba si scopre chi manca. Si parla, si accusa, si vota: qualcuno finisce al rogo. Chi va al
+   ballottaggio ha 30 secondi per difendersi, e non vota.
 5. Si va avanti finché qualcuno vince. Poi si scoprono tutte le carte.
 
 | Da sapere | |

@@ -24,7 +24,7 @@ def decidi(s, fatte, scegli=random.choice, bot=None):
     """Che cosa fa un finto giocatore davanti a questa schermata (niente, se ha già fatto). bot: gli id dei finti giocatori."""
     f, mossa = s['passo'], None
     if s.get('fatto'): return
-    if s['fase'] in ('ruoli', 'visioni') or s.get('visione'): mossa = dict(t='visto', passo=f)
+    if s['fase'] in ('ruoli', 'visioni') or s.get('visione') or s['fase'] == 'difesa' and s['difesa']['chi'] == s['io']['id']: mossa = dict(t='visto', passo=f)
     elif s.get('azione'):
         a, branco = s['azione'], s.get('branco') or {}
         veri = [i for i in branco if bot is not None and i not in bot]
@@ -53,7 +53,7 @@ async def amico(sess, i, codice, pronto=None, capo=False):
             if capo and (not fasi or fasi[-1] != f):
                 if s['fase'] != 'lobby' or len(s['giocatori']) == QUANTI: fasi.append(f)
                 if s['fase'] == 'lobby' and len(s['giocatori']) == QUANTI: await di(t='inizia')
-                if s['fase'] in ('alba', 'giorno', 'esito'): await di(t='avanti', passo=f)
+                if s['fase'] in ('alba', 'giorno', 'esito', 'difesa'): await di(t='avanti', passo=f)
             if s['fase'] == 'fine' and not CODICE: return s
             await asyncio.sleep(0 if VELOCI else random.uniform(.6, 2.5))
             mossa = decidi(s, fatte)

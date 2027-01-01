@@ -69,7 +69,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 
 ## What it does
 
-- **It narrates.** 295 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
+- **It narrates.** 310 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
   all the others, and a shout never follows a whisper. They are all in this repository: to play you need no key and no
   paid service.
 - **Every role has its own scene.** The crystal ball of the Seer, the shield of the Knight, the cauldron of the Witch: they
@@ -109,7 +109,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 | **Werehamster** (*Criceto Mannaro*) | themself | If still alive at the end, steals the victory from everybody. |
 
 The host chooses the deck and the rules: same room or far apart, one role at a time with eyes closed or everybody
-together, runoff, votes of the dead, live votes, times.
+together, runoff, time to defend yourself, votes of the dead, live votes, times.
 
 ## What you need
 
@@ -153,7 +153,8 @@ asleep when nobody uses it, and takes about a minute to wake up.
 1. One of you creates the village. The others scan the QR code, or write its four letters.
 2. Everybody presses and holds their card to find out who they are. Keep it to yourself.
 3. At night everybody closes their eyes. The voice calls one role at a time, and who is called chooses on their phone.
-4. At dawn you find out who is missing. Talk, accuse, vote: somebody goes to the stake. Who is in the runoff does not vote.
+4. At dawn you find out who is missing. Talk, accuse, vote: somebody goes to the stake. Who ends up in the
+   runoff has 30 seconds to defend themself, and does not vote.
 5. Go on until somebody wins. Then all the cards are turned.
 
 | Good to know | |

@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 1.2.0
+
+- **L'ultima difesa.** Prima del ballottaggio ogni accusato ha 30 secondi per parlare, con il tempo sullo schermo. L'ultima
+  parola tocca a chi ha più voti. A distanza si sente soltanto il suo microfono. Chi conduce può cambiare la durata, o toglierla.
+- Quindici frasi nuove del narratore per questo momento.
+- A distanza il narratore non usa più le frasi pensate per chi è seduto allo stesso tavolo.
+- Fra le regole si può scegliere anche se chi è al ballottaggio vota.
+- Corretto: se si passava al voto con la discussione in pausa, il narratore taceva e la notte restava ferma.
+
 ## 1.1.0
 
 - **Si gioca anche a distanza.** Chi conduce lo accende prima di iniziare: il narratore parla da ogni telefono, e si tiene premuto

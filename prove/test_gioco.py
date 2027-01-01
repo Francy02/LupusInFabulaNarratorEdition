@@ -11,7 +11,7 @@ class Ora:
     def __call__(self): return self.t
 
 def crea(*ruoli, **regole):
-    p = Partita('TEST', random.Random(1), dict(notte='insieme', ballottaggio='parita') | regole, Ora())
+    p = Partita('TEST', random.Random(1), dict(notte='insieme', ballottaggio='parita', difesa='no') | regole, Ora())
     for i in range(len(ruoli)): p.entra(f'G{i}', None)
     p.comp = {r: 0 for r in SPECIALI} | dict(Counter(r for r in ruoli if r != 'contadino'))
     p.inizia()
@@ -165,7 +165,7 @@ class Regole(unittest.TestCase):
 
     def test_regole_di_partenza_della_compagnia(self):
         self.assertEqual(Partita('X').regole, dict(dove='insieme',
-            notte='occhi', tempo_ruolo='180', prima_notte='uccidono', voto_diretto='si', voti='palesi', ballottaggio='sempre', candidati='fermi', pari_finale='rivota', morti='votano', gufo='ignora',
+            notte='occhi', tempo_ruolo='180', prima_notte='uccidono', voto_diretto='si', voti='palesi', ballottaggio='sempre', difesa='30', candidati='fermi', pari_finale='rivota', morti='votano', gufo='ignora',
             indemoniato='buono', strega='cattivo', protegge_se='si', protegge_colpo='no', criceto_lupi='immune', criceto_veggente='muore'))
 
     def test_senza_parita_elimina_subito_o_sempre_ballottaggio(self):
@@ -208,6 +208,49 @@ class Regole(unittest.TestCase):
         p, g = crea('lupo', *['contadino'] * 6, morti='guardano'); notte(p, {g[0]: g[6]}); alba(p); p.avanti(); p.avanti()
         for x in g[3:6]: x.vivo = False
         self._voti(p, [(g[0], g[1]), (g[1], g[2]), (g[2], g[0])]); self.assertEqual(len(p.esito['prossimi']), 3); p.avanti(); self.assertEqual(len(p.votanti()), 3); self.assertTrue(all(p.azione(x)['bersagli'] for x in g[:3]))
+
+    def test_a_distanza_si_sente_solo_chi_si_difende(self):
+        p, g = crea('lupo', *['contadino'] * 7, difesa='30', dove='distanza'); p.fase = 'esito'; p.esito = dict(prossimi=[g[0].id, g[2].id], conta={}, ballottaggio=False); self.assertEqual(sum(map(p.puo_parlare, g)), 8)
+        p.avanti(); self.assertEqual([x for x in g if p.puo_parlare(x)], [g[0]]); self.assertEqual([p.vista(x)['parlo'] for x in g[:3]], [True, False, False]); p.avanti(); self.assertEqual([x for x in g if p.puo_parlare(x)], [g[2]]); p.avanti(); self.assertEqual((p.fase, sum(map(p.puo_parlare, g))), ('voto', 8))
+        p, g = crea('lupo', *['contadino'] * 7, difesa='30'); p.fase = 'esito'; p.esito = dict(prossimi=[g[0].id, g[2].id], conta={}, ballottaggio=False); p.avanti(); self.assertFalse(any(map(p.puo_parlare, g)))
+
+    def test_ogni_regola_si_puo_cambiare(self):
+        gruppi = re.search(r'const GRUPPI = \{(.*)\}', (Path(__file__).resolve().parent.parent / 'public/app.js').read_text('utf8'))[1]
+        self.assertEqual(sorted(re.findall(r"'(\w+)'(?!:)", gruppi)), sorted(REGOLE))
+
+    def test_ultima_difesa(self):
+        dette = lambda: [v['file'].rsplit('-', 1)[0] for v in p.narr['voci']]
+        p, g = self._al_voto(8, morti='guardano', ballottaggio='sempre', difesa='30'); self._voti(p, [(x, g[1] if x in (g[0], g[2], g[3], g[4]) else g[0]) for x in p.votanti()])
+        self.assertEqual(p.fase, 'esito'); self.assertNotIn('difesa', p.vista(g[2])); p.avanti(); v = p.vista(g[2])
+        self.assertEqual((p.fase, dette()), ('difesa', ['difesa'])); self.assertEqual(v['difesa'], dict(chi=g[0].id, dopo=[g[1].id], tutti=[g[1].id, g[0].id], durata=30))  # l'ultima parola a chi ha più voti
+        self.assertGreater(v['scadenza'], p.ora.t + 30); self.assertFalse({'azione', 'conta', 'esito'} & set(v)); self.assertEqual(json.dumps(v['giocatori']).count('ruolo'), 0)
+        for x in (g[1], g[2], g[7]): p.visto(x); self.assertEqual(p.difesa['chi'], g[0].id)  # solo chi parla può dire «Ho finito»
+        self.assertRaises(Errore, p.forza); self.assertRaises(Errore, p.scegli, g[2], g[0].id); passo = p.passo
+        p.visto(g[0]); self.assertEqual((p.difesa['chi'], dette()), (g[1].id, ['difesa_altro'])); self.assertGreater(p.passo, passo)
+        # chi conduce ferma il tempo, ne dà altro e va avanti quando vuole
+        capo = p.g(p.host); resta = p.scadenza - p.ora.t; p.ferma_o_riprendi(); p.ora.t += 500; self.assertFalse(p.tempo()); p.ferma_o_riprendi(); self.assertAlmostEqual(p.scadenza - p.ora.t, resta)
+        p.piu_tempo(capo); self.assertAlmostEqual(p.scadenza - p.ora.t, resta + 30); self.assertEqual(p.vista(g[2])['difesa']['durata'], 60); self.assertRaises(Errore, p.piu_tempo, next(x for x in g if x is not capo))
+        p.ora.t = p.scadenza - .5; self.assertFalse(p.tempo()); p.ora.t += 1; self.assertTrue(p.tempo()); self.assertEqual((p.fase, set(p.candidati), p.difesa, dette()), ('voto', {g[0].id, g[1].id}, None, ['dopo_difesa', 'candidati_fermi'])); self.assertNotIn('difesa', p.vista(g[2]))
+        # se si rivota non si ricomincia a difendersi
+        self._voti(p, [(g[2], g[0]), (g[3], g[0]), (g[4], g[1]), (g[5], g[1])]); p.forza() if p.fase == 'voto' else None; self.assertTrue(p.esito['prossimi']); p.avanti(); self.assertEqual((p.fase, dette()), ('voto', ['rivoto']))
+
+    def test_difesa_in_tanti_o_nessuna(self):
+        for regola, accusati, atteso in (('30', 4, 30), ('30', 6, 20), ('30', 9, 15), ('20', 2, 20), ('60', 3, 60), ('60', 8, 30)):
+            p, g = crea('lupo', *['contadino'] * 11, difesa=regola); p.fase = 'esito'; p.esito = dict(prossimi=[x.id for x in g[:accusati]], conta={}, ballottaggio=False); p.avanti()
+            self.assertEqual(p.difesa['durata'], atteso); parlano = []
+            while p.fase == 'difesa': parlano.append(p.difesa['chi']); p.ora.t = p.scadenza + .1; p.tempo()
+            self.assertEqual((parlano, p.fase), ([x.id for x in g[:accusati]], 'voto'))
+        p, g = self._al_voto(7, difesa='no'); self._voti(p, [(x, g[1] if x in (g[0], g[2], g[3], g[6]) else g[0]) for x in p.votanti()]); p.avanti(); self.assertEqual(p.fase, 'voto' if p.candidati else p.fase)
+        p, g = crea('lupo', *['contadino'] * 6, difesa='30'); p.fase = 'esito'; p.esito = dict(prossimi=[g[0].id, g[1].id], conta={}, ballottaggio=False); p.avanti(); p.termina(); self.assertEqual((p.fase, p.difesa), ('fine', None))
+
+    def test_la_pausa_non_resta_accesa(self):
+        p, g = crea('lupo', *['contadino'] * 7, difesa='30'); notte(p, {g[0]: g[1]}); alba(p); p.avanti(); p.ferma_o_riprendi(); self.assertTrue(p.pausa); p.avanti(); self.assertEqual((p.fase, p.pausa), ('voto', None))
+        p.fase = 'esito'; p.esito = dict(prossimi=[g[0].id, g[2].id], conta={}, ballottaggio=False); p.avanti(); p.ferma_o_riprendi(); p.visto(p.g(p.difesa['chi'])); self.assertEqual((p.fase, p.pausa), ('difesa', None)); p.ferma_o_riprendi(); p.avanti(); self.assertEqual((p.fase, p.pausa), ('voto', None))
+
+    def test_se_cade_chi_conduce_la_difesa_si_ferma(self):
+        p, g = crea('lupo', *['contadino'] * 7, difesa='30'); p.host = g[5].id; p.fase = 'esito'; p.esito = dict(prossimi=[g[0].id, g[2].id], conta={}, ballottaggio=False); p.avanti()
+        resta = p.scadenza - p.ora.t; p.linea(g[5], False); p.ora.t += 6; self.assertTrue(p.tempo()); self.assertTrue(p.sospesa and p.pausa); p.visto(g[0]); self.assertEqual(p.difesa['chi'], g[0].id)
+        p.ora.t += 300; p.linea(g[5], True); p.ora.t += .3; self.assertTrue(p.tempo()); self.assertEqual((p.fase, p.difesa['chi'], p.pausa), ('difesa', g[0].id, None)); self.assertGreater(p.scadenza - p.ora.t, resta - 7)
 
     def test_notte_a_occhi_chiusi(self):
         ruoli = ['lupo', 'lupo', 'gufo', 'veggente', 'cavaliere', 'cacciatore', 'massone', 'massone', 'contadino', 'contadino', 'contadino']
@@ -426,6 +469,12 @@ class Regole(unittest.TestCase):
                 for _ in range(10): p.narra('notte'); a, b = (v['file'] for v in p._discorso([prima, dopo])); coppie.add((a, b)); self.assertNotIn(b, STONANO.get(a, ()))
             self.assertEqual({a for a, _ in coppie}, {f'{prima}-{i}' for i in range(len(FRASI[prima]))}); self.assertEqual({b for _, b in coppie}, {f'{dopo}-{i}' for i in range(len(FRASI[dopo]))})  # si sentono tutte
 
+    def test_a_distanza_niente_frasi_da_tavolo(self):
+        self.assertEqual(DA_VICINO - {f'{k}-{i}' for k, v in FRASI.items() for i in range(len(v))}, set())
+        for dove in ('insieme', 'distanza'):
+            p = Partita('X', rng=random.Random(4), regole=dict(dove=dove)); dette = {p._frase(k)['file'] for k in {x.rsplit('-', 1)[0] for x in DA_VICINO} for _ in range(60)}
+            self.assertEqual(dette & DA_VICINO, DA_VICINO if dove == 'insieme' else set()); self.assertEqual(len(dette), sum(len(FRASI[k]) for k in {x.rsplit('-', 1)[0] for x in DA_VICINO}) - (0 if dove == 'insieme' else len(DA_VICINO)))
+
     def test_toni_graduali(self):
         r, usate, fra, attaccate = random.Random(3), Counter(), [], []
         for _ in range(25):
@@ -438,7 +487,7 @@ class Regole(unittest.TestCase):
                     attaccate += [abs(b - a) for a, b in zip(toni, toni[1:])]; fra += [abs(toni[0] - prima)] if prima else []; prima = toni[-1]
                 if p.fase == 'fine': break
                 p.ora.t += 1; p.tempo()
-                if p.fase in ('alba', 'giorno', 'esito') and r.random() < .3: p.avanti()
+                if p.fase in ('alba', 'giorno', 'esito', 'difesa') and r.random() < .3: p.avanti()
                 for g in p.attesi():
                     if r.random() < .3:
                         a = p.azione(g)
@@ -487,7 +536,7 @@ class Regole(unittest.TestCase):
             for _ in range(4000):
                 if p.fase == 'fine': break
                 p.ora.t += 1; p.tempo()
-                if p.fase in ('alba', 'giorno', 'esito') and r.random() < .3: p.avanti()
+                if p.fase in ('alba', 'giorno', 'esito', 'difesa') and r.random() < .3: p.avanti()
                 for g in p.attesi():
                     if r.random() < .3:
                         a = p.azione(g)
@@ -536,11 +585,17 @@ def partite_casuali(semi):
                     if m: ricomponi(json.loads(m), intero)
                     assert intero == json.loads(testo) | dict(adesso=1), (seme, x.id)
                 if p.fase != 'fine': assert not any('ruolo' in y for y in v['giocatori'])
-                assert ('parlo' in v) == (p.regole['dove'] == 'distanza') and not (v.get('parlo') and (p.fase in ('notte', 'visioni') or not x.vivo and p.fase != 'fine'))
+                assert ('parlo' in v) == (p.regole['dove'] == 'distanza') and not (v.get('parlo') and (p.fase in ('notte', 'visioni') or not x.vivo and p.fase != 'fine' or p.fase == 'difesa' and x.id != p.difesa['chi']))
             att = p.attesi()
             if not att and p.fase == 'notte': scorri(p); continue
             if not att: p.avanti(); continue
             g = r.choice(att)
+            if p.fase == 'difesa':  # ha finito, lo interrompe chi conduce, o scade il tempo
+                c = r.random(); esiti['difese'] += 1
+                if c < .4: p.visto(g)
+                elif c < .7: p.avanti()
+                else: p.ora.t = p.scadenza + .1; assert p.tempo()
+                continue
             if p.fase in ('ruoli', 'visioni') or p.vista(g).get('visione'): p.visto(g); continue
             a = p.azione(g); assert a['bersagli'], (seme, a, g.ruolo)
             b = r.choice(a['bersagli'])

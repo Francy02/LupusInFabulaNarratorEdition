@@ -104,7 +104,7 @@
   ],
   "eliminato": [
     "Il villaggio ha deciso. Le fiamme salgono... e non si torna più indietro.",
-    "È fatta. Che sia giustizia, o un terribile errore, lo scoprirete presto.",
+    "È fatta. Che sia giustizia, o un terribile errore, lo saprete soltanto alla fine.",
     "La sentenza è pronunciata. Addio, amico mio. O forse... addio, lupo.",
     "(triste) La folla si apre, in silenzio. Nessuno ha il coraggio di guardare.",
     "(severo) La piazza ha deciso. Accendete il fuoco.",
@@ -395,6 +395,27 @@
     "Hai sentito graffiare al piano di sotto. Forse era il gatto. Tu non hai un gatto.",
     "Hai sognato la luna. Ti guardava.",
     "Hai dormito benissimo. È questo che ti preoccupa."
+  ],
+  "difesa": [
+    "(solenne) Nessuno va al rogo senza un'ultima parola. Leggete il nome... e ascoltate.",
+    "(severo) Silenzio, adesso. Prima del voto, parla soltanto chi è sotto accusa. Il primo nome è davanti a voi.",
+    "(racconto) La legna può aspettare ancora un momento. Chi legge il proprio nome... si difenda.",
+    "(ironico) Sentiamo le scuse, prima del fuoco. Comincia il nome che vedete sullo schermo.",
+    "(calmo) Ogni accusa merita una risposta. Uno alla volta. Gli altri, in silenzio."
+  ],
+  "difesa_altro": [
+    "(severo) Basta così. La parola passa al prossimo nome.",
+    "(calmo) Abbiamo sentito abbastanza. Avanti il prossimo.",
+    "(ironico) Commovente. Ora sentiamo chi viene dopo.",
+    "(solenne) Il villaggio ha ascoltato. Adesso, tocca a un'altra voce.",
+    "(racconto) E la piazza si voltò... verso il prossimo accusato."
+  ],
+  "dopo_difesa": [
+    "(calmo) Avete ascoltato. Ora scegliete tra loro. Uno solo andrà al rogo.",
+    "(severo) Le parole sono finite. Un nome solo. Votate.",
+    "(ironico) Tutti innocenti, a sentire loro. Vediamo che cosa ne pensate voi. Votate.",
+    "(inquieto) Le voci tremavano, avete sentito? Scegliete adesso, prima che faccia buio.",
+    "(racconto) Parlarono, uno dopo l'altro. Poi la piazza dovette scegliere. Votate."
   ],
   "candidati_fermi": [
     "Chi è al ballottaggio non vota. Decidono gli altri, tra i vivi.",

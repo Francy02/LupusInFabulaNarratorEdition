@@ -82,7 +82,7 @@ function ricevi(m) {
     const nuova = S.passo !== passo || prima?.fase !== S.fase
     if (S.compiuto && prima?.occhi === 'aperti' && prima.azione && ultima?.turno === S.turno && FATTO[ultima.tipo] && !S.sospesa) { rituale = ultima; clearTimeout(rituale.t); rituale.t = setTimeout(() => { rituale = null; disegna() }, 2000) }
     else if (S.fase !== 'notte' || S.occhi === 'aperti' || S.sospesa) rituale = null
-    if (nuova) { sel = S.indico || null; visto = false; tiene = false; chiedi = false; passo = S.passo; if (!$('#carta-aperta .termina')) chiudiCarta(); if (prima) { scrollTo(0, 0); if (S.fase !== 'notte' && S.fase !== prima.fase) navigator.vibrate?.(60) } }
+    if (nuova) { sel = S.indico || null; visto = false; tiene = false; chiedi = false; passo = S.passo; if (!$('#carta-aperta .termina')) chiudiCarta(); if (prima) { scrollTo(0, 0); if (S.fase !== 'notte' && (S.fase !== prima.fase || S.difesa?.chi === S.io.id)) navigator.vibrate?.(60) } }
     if ($('#carta-aperta .termina') && !chiudere()) chiudiCarta()  // intanto è finita da sola, o conduce un altro
     if (S.io.carta && S.io.carta !== prima?.io.carta) GL3.prepara(S.io.carta)  // la mia carta è pronta prima che la giri
     if (S.fase === 'ruoli' && nuova) setTimeout(() => S?.io.ruolo && Rito.prepara(S.io.ruolo, S.regole.notte === 'insieme' ? 'luna' : ''), 1200)
@@ -125,13 +125,13 @@ function pesca(chiave, lista) {
 // che suono precede ogni frase (più nomi = se ne pesca uno) e quanti secondi resta da solo prima della voce
 const SUONI = [
   [/^(prima_notte|notte|notte_tutti)-/, ['ululato', 'ululato', 'ululato', 'tuono', 'vento', 'civetta'], 3], [/^alba_nessuno-/, ['campana', 'uccelli', 'festa'], 1.6], [/^alba_/, ['lutto', 'lutto', 'corvo'], 2],
-  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|rivoto)-/, ['tamburi'], 1.6], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1],
+  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
   [/^apre_massone-/, ['scalpello'], 1.2], [/^apre_gufo-/, ['ali', 'civetta'], 1.4], [/^apre_(lupo|branco)/, ['ringhio'], 1.6], [/^apre_cavaliere-/, ['passi', 'chiavi'], 1.5], [/^apre_veggente-/, ['sfera'], 1.4], [/^apre_strega-/, ['calderone'], 1.5], [/^apre_cacciatore-/, ['balestra'], 1.2],
   [/^vince_buoni-/, ['festa'], 2], [/^vince_lupi-/, ['ululato'], 3], [/^vince_pazzo-/, ['sonagli'], 1.6], [/^vince_criceto-/, ['ruota'], 1.8], [/^(vince_nessuno|interrotta)-/, ['vento'], 2.2]
 ]
 // rumori lontani che capitano ogni tanto, a caso: non dicono nulla di ciò che accade
 const INTORNO = { notte: { da: 9, a: 22, che: ['civetta', 'vento', 'ramo', 'porta', 'passi', 'lontano', 'tuono'] }, giorno: { da: 28, a: 60, che: ['corvo', 'uccelli', 'martello', 'rintocco'] } }
-const SCENA = { lobby: 'attesa', ruoli: 'attesa', notte: 'notte', visioni: 'notte', alba: 'giorno', giorno: 'giorno', voto: 'voto', esito: 'voto', fine: 'finale' }
+const SCENA = { lobby: 'attesa', ruoli: 'attesa', notte: 'notte', visioni: 'notte', alba: 'giorno', giorno: 'giorno', voto: 'voto', esito: 'voto', difesa: 'voto', fine: 'finale' }
 const MUTO = 'data:audio/wav;base64,' + btoa('RIFF\x44\x03\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x20\x03\0\0' + '\x80'.repeat(800))  // un decimo di secondo di silenzio
 // voce ed effetti passano dal mixer del browser: su iPhone due file audio normali possono zittirsi a vicenda.
 // La musica resta un file: è lunga, e così suona mentre si scarica
@@ -219,7 +219,7 @@ const voce = {
     clearInterval(this.f)
     const zitti = lontani() && Radio.stato.voci.length  // qualcuno ha la parola
     if (this.regolabile === false) { if (Radio.parlo) this.m.pause(); else if (this.m.paused) this.m.play().catch(() => { }); return }
-    const meta = this.pref.vol * (zitti || Radio.parlo ? .3 : this.parla ? .6 : 1)
+    const meta = this.pref.vol * (zitti || Radio.parlo ? .3 : this.parla ? .6 : S?.fase === 'difesa' ? .4 : 1)
     if (this.m.paused) { this.m.volume = 0; this.m.play().catch(() => { }) }
     this.f = setInterval(() => { const d = meta - this.m.volume; if (Math.abs(d) < .02) { this.m.volume = meta; clearInterval(this.f) } else this.m.volume = Math.max(0, Math.min(1, this.m.volume + d * .2)) }, 60)
   },
@@ -381,7 +381,7 @@ const prima = {
 const orario = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 const quanti = r => r === 'contadino' ? S.contadini : S.comp[r]
 const cartaDi = r => CARTE.find(c => c.ruolo === r)?.file || 'retro'
-const GRUPPI = { 'Dove siete': ['dove'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
+const GRUPPI = { 'Dove siete': ['dove'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'difesa', 'candidati', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
 const schede = {
   gente() {
     const io = capo(), posti = Math.max(0, 5 - S.giocatori.length)
@@ -490,6 +490,14 @@ const fasi = {
     ${piazza(`<${t} class="orol" id="orologio" ${c ? 'data-a="pausa"' : ''}><b>–</b><span>${S.pausa ? c ? 'In pausa. Tocca per ripartire' : 'In pausa' : c ? 'Tocca per fermare' : 'per trovare i lupi'}</span></${t}>`, (x, stile) => persona(x, { stile, tu: 1, c: x.vivo ? x.online ? '' : 'via' : 'morto'}))}
     <div class="terra">${oltretomba()}</div>${dock(c ? `<div class="due">${bott('+1 min', 'piu', { c: 'pietra' })}${bott('Al voto', 'avanti')}</div>` : g(S.host)?.online ? '<p class="nota">Discutete: chi è il lupo?</p>' : conduce(''))}`
   },
+  difesa() {
+    const d = S.difesa, x = g(d.chi), io = x.id === S.io.id, c = capo(), t = c ? 'button' : 'div', n = d.tutti.length
+    cielo('tramonto', .2, 124, 180)
+    return `${barra('fuoco', 'L’ultima difesa', `${n - d.dopo.length} di ${n} accusati`)}<div class="aria" ${quota()}></div>
+    ${piazza(`<${t} class="orol" id="orologio" ${c ? 'data-a="pausa"' : ''}><b>–</b><span>${S.pausa ? c ? 'In pausa. Tocca per ripartire' : 'In pausa' : io ? 'Tocca a te' : 'Ha la parola ' + esc(x.nome)}</span></${t}>`,
+      (y, stile) => persona(y, { stile, tu: 1, c: y.id === x.id ? 'scelto' : !y.vivo ? 'morto' : d.tutti.includes(y.id) ? '' : 'fuori' }))}
+    <div class="terra">${oltretomba()}</div>${dock(c ? `<div class="due">${bott('+30 sec', 'piu', { c: 'pietra' })}${bott(d.dopo.length ? io ? 'Ho finito' : 'Il prossimo' : 'Al voto', 'avanti')}</div>` : io ? bott('Ho finito', 'visto') : g(S.host)?.online ? `<p class="nota">${d.dopo.length ? 'Dopo tocca a ' + esc(g(d.dopo[0]).nome) + '.' : 'Ascoltate. Poi si vota.'}</p>` : conduce(''))}`
+  },
   voto() {
     const a = S.azione, vota = a && !S.fatto, conta = S.conta || {}, x = vota && sel && g(sel), mio = !vota && S.conta && S.scelta && g(S.scelta), rischio = S.candidati?.includes(S.io.id), n = S.totale - S.pronti
     cielo('tramonto', .2, 124, 180)
@@ -508,7 +516,7 @@ const fasi = {
     if (S.regole.voti === 'anonimi') i = per.length
     if (S.regole.voto_diretto === 'si') i = 0  // il conto lo avete già visto: la sentenza arriva subito
     return `${barra('fuoco', e.ballottaggio ? 'Ballottaggio' : 'Lo spoglio', capitolo('giorno'))}<div class="aria" ${quota()}></div><div class="terra"><div class="sentenza" style="--i:${i}">${testa}</div><div class="urne">${righe || '<p class="nota">Nessuno ha votato.</p>'}</div>${oltretomba()}</div>
-    ${dock(conduce(e.prossimi ? e.ballottaggio ? 'Si rivota' : 'Al ballottaggio' : 'Prosegui'))}`
+    ${dock(conduce(e.prossimi ? e.ballottaggio ? 'Si rivota' : S.regole.difesa === 'no' ? 'Al ballottaggio' : 'Sentiamo la difesa' : 'Prosegui'))}`
   },
   fine() {
     const T = { buoni: ['aurora', 'Vince', 'Il villaggio'], lupi: ['sangue', 'Vincono', 'I lupi'], pazzo: ['follia', 'Vince', 'Il Pazzo'], criceto: ['bosco', 'Vince', 'Il Criceto'], nessuno: ['cenere', 'Non vince', 'Nessuno'], interrotta: ['cenere', 'La partita è stata', 'Interrotta'] }[S.vince], tronca = S.vince === 'interrotta'
@@ -527,7 +535,7 @@ const fasi = {
 const ferma = () => {
   const c = g(S.host), manca = S.giocatori.filter(x => !x.online)
   cielo('notte', .34, 200, 300)
-  return `${barra('luna', 'Tutto si ferma', S.fase === 'giorno' ? capitolo('giorno') : capitolo('notte'))}<div class="aria" ${quota()}></div><div class="terra attesa ferma"><div class="p ${c.online ? '' : 'via'}">${rit(c)}</div>
+  return `${barra('luna', 'Tutto si ferma', capitolo(S.fase === 'notte' ? 'notte' : 'giorno'))}<div class="aria" ${quota()}></div><div class="terra attesa ferma"><div class="p ${c.online ? '' : 'via'}">${rit(c)}</div>
     <h1>${c.online ? 'Ci stiamo ritrovando' : c.id === S.io.id ? 'Ti stiamo aspettando' : `Aspettiamo ${esc(c.nome)}`}</h1><p class="nota">${c.online ? manca.length ? `Manca ancora ${manca.map(x => esc(x.nome)).join(', ')}.` : 'Si riparte.' : c.id === S.io.id ? 'Hai perso la connessione.' : 'Ha perso la connessione.'} La partita è salva: si riprende da qui.</p></div>
     ${dock(capo() ? c.online ? bott('Riprendi subito', 'pausa') : '' : c.online ? '' : bott('Conduci tu al suo posto', 'comando', { c: 'pietra' }), '', false)}`
 }
@@ -609,10 +617,10 @@ function orologio() {
   const k = $('#conto')
   if (k && S?.scadenza) { const r = Math.max(0, Math.ceil(S.scadenza - (S.pausa || Date.now() / 1000 + scarto))); k.textContent = `Ancora ${orario(r)}`; k.classList.toggle('poco', r <= 20) }
   const o = $('#orologio'); if (!o || !S?.scadenza) return
-  const r = Math.max(0, Math.ceil(S.scadenza - (S.pausa || Date.now() / 1000 + scarto)))
+  const d = S.difesa, r = Math.min(d ? d.durata : 1 / 0, Math.max(0, Math.ceil(S.scadenza - (S.pausa || Date.now() / 1000 + scarto))))  // mentre la voce annuncia, il tempo di chi si difende sta fermo
   o.firstChild.textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}`
   orologio.max = orologio.chi === S.passo ? Math.max(orologio.max, r) : r; orologio.chi = S.passo
-  o.style.setProperty('--p', r / Math.max(orologio.max, 1)); o.classList.toggle('poco', r <= 60)
+  o.style.setProperty('--p', r / Math.max(orologio.max, 1)); o.classList.toggle('poco', r <= (d ? 10 : 60))
 }
 setInterval(orologio, 500)
 

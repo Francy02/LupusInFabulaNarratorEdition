@@ -12,6 +12,8 @@ PASSO_SUBITO, PASSO_DOPO = 3, 4.5  # quanto può cambiare fra due frasi attaccat
 # annunci e saluti che, uno dopo l'altro, si ripeterebbero o si contraddirebbero: «Accendete il fuoco» due volte, o le fiamme che salgono e poi aspettano
 STONANO = {'alba_uno-4': {'addio_notte-2', 'addio_notte-6'}, 'alba_uno-5': {'addio_notte-7'}, 'eliminato-0': {f'addio_rogo-{i}' for i in range(5)},
            'eliminato-2': {'addio_rogo-1'}, 'eliminato-4': {'addio_rogo-1', 'addio_rogo-2', 'addio_rogo-4'}}
+# frasi per chi è seduto allo stesso tavolo: a distanza non hanno senso, e si scelgono le altre
+DA_VICINO = {'ruoli-0', 'ruoli-2', 'giorno-2', 'giorno-7', 'ballottaggio-2', 'intermezzo-3'}
 
 # malvagio: come appare al veggente. squadra: con chi vince (e cosa scopre la strega).
 RUOLI = {
@@ -59,6 +61,7 @@ REGOLE = {
     'tempo_ruolo': ('Tempo per ogni ruolo di notte', {'180': '3 minuti', '30': '30 secondi', '60': '1 minuto', '90': '1 minuto e mezzo', '120': '2 minuti'}),
     'morti': ('Chi muore', {'votano': 'Chiudono gli occhi di notte e votano ancora', 'guardano': 'Restano a guardare e non votano più'}),
     'ballottaggio': ('Ballottaggio', {'sempre': 'Sempre, tra i più votati', 'parita': 'Solo se c’è una parità'}),
+    'difesa': ('La difesa prima del ballottaggio', {'30': '30 secondi a testa', '20': '20 secondi a testa', '60': '1 minuto a testa', 'no': 'Nessuna, si vota subito'}),
     'candidati': ('Chi è al ballottaggio', {'fermi': 'Non vota', 'votano': 'Vota anche lui'}),
     'pari_finale': ('Se il ballottaggio è pari', {'rivota': 'Si rivota finché non muore qualcuno', 'nessuno': 'Non muore nessuno'}),
     'voto_diretto': ('Mentre si vota', {'si': 'I voti si vedono in diretta', 'no': 'I voti si scoprono alla fine'}),
@@ -130,6 +133,7 @@ class Partita:
         self.fatti, self.scelte, self.visioni = set(), {}, {}
         self.indicati = {}  # lupo -> chi sta toccando, prima ancora di confermare: lo vede soltanto il branco
         self.morti_alba, self.candidati, self.esito, self.fine = [], None, None, None
+        self.difesa = None  # chi ha la parola prima del ballottaggio, e chi viene dopo
         self.scadenza, self.avvisato = None, False
         self.coda, self.chiamata, self.pausa, self.morti_avvisati, self.candidati_avvisati = [], None, None, False, False
         self.sospesa = self.interrotta = None
@@ -146,6 +150,8 @@ class Partita:
         file = f'{chiave}-'
         tutte = range(len(FRASI[chiave]))
         tutte = [i for i in tutte if (AUDIO / f'{file}{i}.mp3').exists()] or list(tutte)  # quelle ancora da registrare aspettano
+        if self.a_distanza:
+            tutte = [i for i in tutte if f'{file}{i}' not in DA_VICINO]
         tutte = [i for i in tutte if f'{file}{i}' not in STONANO.get(dopo, ())] or tutte
         ultima, sacco = self.sacchi.get(chiave, (None, []))
         # la voce sale e scende per gradi: dopo una frase tuonata non ne arriva subito una sussurrata
@@ -201,6 +207,8 @@ class Partita:
 
     def puo_parlare(self, g):
         """Chi può accendere il microfono, quando si gioca a distanza: prima e dopo la partita tutti, di giorno i vivi. Di notte si tace."""
+        if self.fase == 'difesa':  # parla soltanto chi si difende
+            return self.a_distanza and self.difesa['chi'] == g.id
         return self.a_distanza and (self.fase in ('lobby', 'fine') or g.vivo and self.fase in ('ruoli', 'alba', 'giorno', 'voto', 'esito'))
 
     def cambia_regola(self, chiave, valore):
@@ -316,6 +324,8 @@ class Partita:
             chi = self.vivi()
         elif self.fase == 'voto':
             chi = self.votanti()
+        elif self.fase == 'difesa':
+            chi = [self.g(self.difesa['chi'])]
         else:
             chi = []
         return [g for g in chi if g.id not in self.fatti]
@@ -378,7 +388,7 @@ class Partita:
         return True
 
     def visto(self, g):
-        leggibile = self.fase in ('ruoli', 'visioni') or self.fase == 'notte' and self.a_occhi_chiusi and g.id in self.visioni
+        leggibile = self.fase in ('ruoli', 'visioni') or self.fase == 'difesa' and not self.sospesa or self.fase == 'notte' and self.a_occhi_chiusi and g.id in self.visioni
         if not leggibile or g not in self.attesi():
             return
         self.fatti.add(g.id)
@@ -400,7 +410,7 @@ class Partita:
         self._chiudi()
 
     def _chiudi(self):
-        {'ruoli': self._notte, 'notte': self._risolvi_notte, 'visioni': self._alba, 'voto': self._scrutinio}[self.fase]()
+        {'ruoli': self._notte, 'notte': self._risolvi_notte, 'visioni': self._alba, 'voto': self._scrutinio, 'difesa': self._parola}[self.fase]()
 
     def avanti(self):
         if self.fase in ('alba', 'esito') and self.fine:
@@ -411,10 +421,14 @@ class Partita:
         elif self.fase == 'giorno':
             self._voto(None)
         elif self.fase == 'esito':
-            if self.esito['prossimi']:
+            if not self.esito['prossimi']:
+                self._notte()
+            elif self.esito['ballottaggio'] or self.regole['difesa'] == 'no':
                 self._voto(self.esito['prossimi'])
             else:
-                self._notte()
+                self._difendi(self.esito['prossimi'])
+        elif self.fase == 'difesa':
+            self._parola()
 
     def tempo(self):
         """Chiamata più volte al secondo: vero se qualcosa è cambiato."""
@@ -431,6 +445,9 @@ class Partita:
                 self.avvisato = True
                 self.narra('minuto', nuovo_passo=False)
                 return True
+        elif self.fase == 'difesa' and resta <= 0:
+            self._parola()
+            return True
         elif self.fase == 'notte':
             c = self.chiamata
             if resta <= 1 and c and c['stato'] == 'agisce' and c.get('attese', 0) < 4 and any(not g.online for g in self.attesi()):
@@ -452,7 +469,7 @@ class Partita:
         return False
 
     def piu_tempo(self, g):
-        """Un minuto in più: di giorno lo dà chi conduce, di notte se lo prende chi è stato chiamato."""
+        """Un po' di tempo in più: di giorno lo dà chi conduce, di notte se lo prende chi è stato chiamato."""
         if self.fase == 'notte' and self.a_occhi_chiusi and g in self.attesi():
             self.scadenza = min(self.scadenza + 60, (self.pausa or self.ora()) + 300)  # mai più di cinque minuti davanti: gli altri aspettano al buio
             self.chiamata['sollecitato'] = False
@@ -460,6 +477,10 @@ class Partita:
             self._solo_host(g)
             self.scadenza += 60
             self.avvisato = self.scadenza - (self.pausa or self.ora()) <= 60
+        elif self.fase == 'difesa':
+            self._solo_host(g)
+            self.scadenza += 30
+            self.difesa['durata'] += 30
 
     # --- quando cade la linea
     def linea(self, g, su):
@@ -511,7 +532,7 @@ class Partita:
             self._sospendi([g.id])
 
     # --- la copia da salvare sui telefoni
-    _DA_SALVARE = ('codice nascita versione host partite comp comp_manuale minuti regole narr brivido passo toccata fase turno giro cronaca visioni morti_alba candidati esito fine '
+    _DA_SALVARE = ('codice nascita versione host partite comp comp_manuale minuti regole narr brivido passo toccata fase turno giro cronaca visioni morti_alba candidati esito difesa fine '
                    'scadenza avvisato coda chiamata pausa morti_avvisati candidati_avvisati sospesa interrotta carica').split()
 
     def copia(self):
@@ -524,7 +545,7 @@ class Partita:
         if not isinstance(d, dict) or d.get('formato') != 1 or self.ora() - d['toccata'] > 6 * 3600:
             raise Errore('Salvataggio non valido.')
         for k in self._DA_SALVARE:
-            setattr(self, k, d.get(k) if k == 'carica' else d[k])
+            setattr(self, k, d.get(k) if k in ('carica', 'difesa') else d[k])
         self.regole, self.fatti = regole_valide(self.regole), set(d['fatti'])
         self.scelte = {k: tuple(v) for k, v in d['scelte'].items()}
         self.indicati = dict(d.get('indicati', {}))  # le copie di prima non l'hanno
@@ -698,7 +719,9 @@ class Partita:
     def _voto(self, candidati):
         self.fase, self.fatti, self.scelte = 'voto', set(), {}
         self.giro = self.giro + 1 if candidati else 0
-        self.candidati, self.scadenza, self.esito = candidati, None, None
+        difesi = self.difesa is not None
+        self.candidati, self.scadenza, self.esito, self.difesa = candidati, None, None, None
+        self.pausa = None  # la discussione poteva essere ferma: il voto no
         if not candidati:
             ricorda = self.regole['morti'] == 'votano' and len(self.vivi()) < len(self.giocatori) and not self.morti_avvisati  # basta dirlo una volta
             self.morti_avvisati |= ricorda
@@ -706,9 +729,26 @@ class Partita:
         elif self.giro == 1:
             ricorda = len(self.votanti()) < len(self.vivi()) and not self.candidati_avvisati  # anche questo si dice una volta sola
             self.candidati_avvisati |= ricorda
-            self.narra('ballottaggio', 'candidati_fermi' if ricorda else 'solo_vivi' if self.regole['morti'] == 'votano' and len(self.vivi()) < len(self.giocatori) else None)
+            self.narra('dopo_difesa' if difesi else 'ballottaggio', 'candidati_fermi' if ricorda else 'solo_vivi' if self.regole['morti'] == 'votano' and len(self.vivi()) < len(self.giocatori) else None)
         else:
             self.narra('rivoto')
+
+    def _difendi(self, accusati):
+        """Prima del ballottaggio ogni accusato ha un po' di tempo tutto suo. Parla per ultimo chi ha più voti."""
+        conta, tempo = self.esito['conta'], int(self.regole['difesa'])
+        tempo = max(15, min(tempo, tempo * 4 // len(accusati)))  # se sono in tanti, un po' meno a testa: gli altri aspettano
+        self.difesa = dict(chi=None, fila=sorted(accusati, key=lambda i: conta.get(i, 0)), tutti=accusati, tempo=tempo, durata=tempo)
+        self._parola()
+
+    def _parola(self):
+        """La parola passa al prossimo accusato. Dopo l'ultimo si vota."""
+        d = self.difesa
+        if not d['fila']:
+            return self._voto(d['tutti'])
+        primo = d['chi'] is None
+        d['chi'], d['durata'] = d['fila'].pop(0), d['tempo']
+        self.fase, self.fatti, self.pausa = 'difesa', set(), None
+        self.scadenza = self.ora() + self.narra('difesa' if primo else 'difesa_altro') + 1.5 + d['durata']  # il tempo parte quando la voce ha finito
 
     def _scrutinio(self):
         voti = {k: b for k, (_, b) in self.scelte.items()}
@@ -759,7 +799,7 @@ class Partita:
         if self.fase in ('lobby', 'fine'):
             return
         al_buio = self.fase == 'notte' and self.a_occhi_chiusi and not self.sospesa
-        self.scadenza = self.pausa = self.chiamata = self.sospesa = self.interrotta = None
+        self.scadenza = self.pausa = self.chiamata = self.sospesa = self.interrotta = self.difesa = None
         self.coda, self.fatti, self.scelte = [], set(), {}
         if self.fine:  # era già decisa, mancava solo l'annuncio
             return self._fine()
@@ -802,7 +842,7 @@ class Partita:
     def vista(self, g):
         finita = self.fase == 'fine'
         # i ruoli si scoprono tutti insieme, solo a partita finita: né la voce né i telefoni dicono mai chi era un morto
-        out = dict(fase=self.fase, passo=self.passo, turno=self.turno, codice=self.codice, host=self.host, narr=self.narr, scadenza=self.scadenza if self.fase == 'giorno' else None, pausa=self.pausa,
+        out = dict(fase=self.fase, passo=self.passo, turno=self.turno, codice=self.codice, host=self.host, narr=self.narr, scadenza=self.scadenza if self.fase in ('giorno', 'difesa') else None, pausa=self.pausa,
                    regole=self.regole, sospesa=bool(self.sospesa),
                    giocatori=[dict(id=x.id, nome=x.nome, volto=x.volto, foto=x.foto, tinta=x.tinta, vivo=x.vivo, online=x.online,
                                    **(dict(ruolo=x.ruolo, carta=x.carta) if finita else {})) for x in self.giocatori])
@@ -843,6 +883,9 @@ class Partita:
             out['visione'] = self.visioni.get(g.id)
         if self.fase == 'alba':
             out['morti'] = self.morti_alba
+        if self.fase == 'difesa':
+            d = self.difesa
+            out['difesa'] = dict(chi=d['chi'], dopo=d['fila'][:], tutti=d['tutti'], durata=d['durata'])
         if self.fase == 'esito':
             anonimo = self.regole['voti'] == 'anonimi'
             out['esito'] = self.esito | (dict(voti={}) if anonimo else {})

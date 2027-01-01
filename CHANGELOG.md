@@ -2,6 +2,15 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 1.2.0
+
+- **The last defence.** Before the runoff each accused player has 30 seconds to speak, with the time on the screen. Who has more
+  votes speaks last. When you play far apart, only their microphone is heard. The host can change the time, or turn it off.
+- Fifteen new lines of the narrator for this moment.
+- When you play far apart, the narrator no longer uses the lines meant for people at the same table.
+- Among the rules you can also choose whether who is in the runoff votes.
+- Fixed: if you moved on to the vote while the discussion was paused, the narrator fell silent and the night stood still.
+
 ## 1.1.0
 
 - **You can play from different places.** The host turns it on before starting: the narrator speaks from every phone, and you hold
