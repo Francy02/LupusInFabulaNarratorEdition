@@ -30,24 +30,25 @@ Che cosa si può fare con il codice: vedi [LICENSE](../LICENSE).
 
 ## Carte
 
+- Le carte le disegna [`public/carta3d.js`](../public/carta3d.js) in WebGL2. Ognuna ha quattro immagini: cornice, sfondo, figura e una mappa con rilievo, oro e lucidità.
 - I disegni di partenza, le cornici vuote e gli stemmi stanno in `carte/`, fuori da questo archivio; qui ci sono le versioni pronte, in `public/img/`.
 - Per una carta nuova: il disegno in `carte/disegni/`, una voce in `CARTE` (`strumenti/prepara_carte.py`) e una in `RUOLI` (`gioco.py`). Poi, nell'ordine: `prepara_carte.py` compone la carta, `prepara_3d.py` la divide in strati (nel file c'è scritto come procurarsi il modello che stima la profondità), `prepara_icone.py` fa ritratti, miniature e simboli.
 - I narratori Anselmo e Melusina non hanno una carta: sono soltanto due delle facce che il gioco assegna a caso (`SOLO_FACCIA` in `strumenti/prepara_carte.py`).
 
 ## Scene dei ruoli
 
-Ogni ruolo ha un medaglione in `public/riti.js`, disegnato dal telefono senza immagini. Attorno alla carta volano figure d'oro diverse per ruolo ma uguali per luce e colore, così chi siede accanto non capisce niente. Se il dispositivo ha le animazioni disattivate nelle impostazioni, le scene restano ferme.
+Ogni ruolo ha un medaglione in [`public/riti.js`](../public/riti.js), disegnato dal telefono senza immagini. Il villaggio è in [`public/scena.js`](../public/scena.js). Attorno alla carta volano figure d'oro diverse per ruolo ma uguali per luce e colore, così chi siede accanto non capisce niente. Se il dispositivo ha le animazioni disattivate nelle impostazioni, le scene restano ferme.
 
 ## Server
 
 - `render.yaml` è pronto per Render. Le partite vivono nella memoria del server e, in copia cifrata, su tutti i telefoni (`salvataggio.py`). La variabile `SEGRETO` cifra le copie; in casa se ne crea una da sola nel file `.segreto`.
-- **File pesanti da GitHub Pages.** Su Render il server chiede al sito GitHub Pages del proprio archivio il file `public/impronte.json`, e manda i telefoni a prendere da lì solo i file identici ai suoi. Se Pages non risponde, o un telefono non lo raggiunge, arriva tutto dal server, come in casa. **Dopo aver cambiato un file in `audio`, `musica`, `suoni` o `img` va lanciato `python strumenti/impronte.py`.** La variabile `DEPOSITO` indica un altro indirizzo; lasciata vuota, spegne tutto questo.
-- **Limiti.** Al massimo 80 villaggi aperti insieme (variabile `VILLAGGI`), 15 nuovi all'ora e 100 collegamenti per ogni indirizzo.
+- **File pesanti da GitHub Pages.** Su Render il server chiede al sito GitHub Pages del proprio archivio il file `public/impronte.json`, e manda i telefoni a prendere da lì solo i file identici ai suoi. Se Pages non risponde, o un telefono non lo raggiunge, arriva tutto dal server, come in casa. Vale per immagini, audio, caratteri, programmi e stili. **Dopo aver cambiato qualsiasi file in `public/` va lanciato `python strumenti/impronte.py`.** La variabile `DEPOSITO` indica un altro indirizzo; lasciata vuota, spegne tutto questo.
+- **Limiti.** Al massimo 80 villaggi aperti insieme (variabile `VILLAGGI`), 15 nuovi all'ora e 100 collegamenti per ogni indirizzo, 1500 collegamenti in tutto. Chi si collega e dopo un minuto non è entrato in nessun villaggio viene staccato.
 - **Traffico.** Il primo messaggio porta a un telefono lo stato intero (`stato`), i seguenti solo ciò che è cambiato (`cambia`); se non cambia niente non parte niente. Le copie cifrate vanno a tutti a ogni nuova fase, e fra una fase e l'altra a chi conduce e a un altro. Una partita in dieci pesa circa 3 MB con le foto, 1,5 senza. Ogni indirizzo può ricevere al massimo 200 MB al giorno (variabile `BYTE_AL_GIORNO`): oltre, i file arrivano da GitHub Pages e il resto si ferma fino al giorno dopo.
 - **Difese.** Solo le pagine del sito possono aprire il collegamento. La pagina esegue solo i nostri programmi: quelli che arrivano da Pages hanno l'impronta scritta accanto (`integrity`). Chi prova codici di villaggio a caso viene fermato dopo 40 errori in dieci minuti.
 - **Gioco a distanza** (`public/radio.js`, regola `dove`). La voce va da un telefono all'altro con WebRTC e non passa dal server, che inoltra i messaggi con cui i telefoni si trovano (`segnale`) e dice chi ha la parola (`parla`, `puo_parlare` in `gioco.py`). Chi non può parlare non si sente nemmeno se bara: sono gli altri telefoni a tenere chiusa la sua voce. Il microfono funziona solo su `https` o su `localhost`.
 - **Reti difficili.** Due telefoni si trovano da soli quasi sempre, ma certe reti di cellulare non lo permettono. Con una chiave TURN di Cloudflare nelle variabili `TURN_ID` e `TURN_CHIAVE` in quei casi la voce passa, cifrata, da un loro server. È facoltativo, e oltre una certa quantità si paga: guarda prima le loro condizioni.
-- **Le pagine per i motori di ricerca** (`index.html`, `en/`, `regole/`, `sitemap.xml`) le scrive `python strumenti/presentazione.py`, con i ruoli e le regole presi da `gioco.py`: non si correggono a mano. Il gioco vero non si fa indicizzare, così i motori di ricerca non lo svegliano.
+- **Le pagine per i motori di ricerca** (`index.html`, `en/`, `regole/`, `sitemap.xml`) le scrive `python strumenti/presentazione.py`, con i ruoli e le regole presi da `gioco.py`: non si correggono a mano. Il gioco vero non si fa indicizzare, così i motori di ricerca non lo svegliano. Il file `google232e7c08596051eb.html` dice a Google di chi è il sito: non va tolto.
 - **Sonno.** Se nessuno tocca niente per 40 minuti fra una partita e l'altra, o per due ore durante una partita, i telefoni si staccano: così un server gratuito può dormire. Un tocco risveglia tutto.
 - Se cade chi conduce, la partita si ferma finché non torna o finché un altro tocca «Conduci tu». Chi conduce può anche terminarla quando vuole, con due conferme.
 - Il server scrive nell'indirizzo di ogni file la sua impronta, e i telefoni lo tengono finché non cambia.

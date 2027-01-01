@@ -37,8 +37,9 @@ not one of you.** Everybody holds their own card on their phone, and the phone o
 recorded voice, sounds and classical music. So nobody has to stay out of the game. It was born to be played in
 the same room, but it also works when you are far apart.
 
-**Just want to play? [Open the game](https://lupus-narrator-edition.onrender.com)**, create a village and send the link to your friends. Nothing to install, no
-account, free. When nobody has used it for a while it sleeps: the first time, wait about a minute.
+**Just want to play? [Open the game](https://lupus-narrator-edition.onrender.com)**, create a village and
+send the link to your friends. Nothing to install, no account, free. When nobody has used it for a while it sleeps: the first
+time, wait about a minute.
 
 > [!IMPORTANT]
 > **The game is in Italian**, both what you read and what the narrator says.
@@ -107,8 +108,8 @@ mine. This is the edition for everybody: the characters on the cards are invente
 | **Fool** (*Pazzo*) | themself | Wins alone if the village sends them to the stake. |
 | **Werehamster** (*Criceto Mannaro*) | themself | If still alive at the end, steals the victory from everybody. |
 
-The host chooses the deck and the rules: same room or far apart, one role at a time with eyes closed or everybody together, runoff, votes of the dead,
-live votes, times.
+The host chooses the deck and the rules: same room or far apart, one role at a time with eyes closed or everybody
+together, runoff, votes of the dead, live votes, times.
 
 ## What you need
 
@@ -116,12 +117,13 @@ live votes, times.
 |---|---|
 | **Friends** | From 5 to 18, in the same room or each at home. |
 | **A phone each** | iPhone with iOS 16.4 or newer, or Android with an up-to-date Chrome. Nothing to install. |
-| **A loud one** | The phone of the host, or a speaker connected to it. |
+| **A loud one** | In the same room, the phone of the host or a speaker connected to it. Far apart, everybody uses their own. |
 | **The game** | It is ready [here](https://lupus-narrator-edition.onrender.com). Or put it on a computer at home, or on your own free [Render](https://render.com) account. |
 
 ## Install
 
-You do not need this to play: the game is already [online](https://lupus-narrator-edition.onrender.com). If you want one of your own, only one of you has to install it. The others open a link.
+You do not need this to play: the game is already [online](https://lupus-narrator-edition.onrender.com). If you want one of your own, only one
+of you has to install it. The others open a link.
 
 ### On a computer at home
 
@@ -218,12 +220,13 @@ There is no account, no advertising, no cookies and no statistics. Names and pho
 is open, at most six hours after the last move. Each phone keeps the name, the photo and the encrypted copy of the game:
 **Privacy e crediti**, on the first screen, has a button that deletes them.
 
-If you put the game on Render, pictures, voices and music can come from GitHub Pages, to make the server work less: like any site, Render and GitHub see
-the IP address of those who connect. At home everything comes from your computer.
+The online game is on Render, and almost all its files come from GitHub Pages, to make the server work less: like any site,
+Render and GitHub see the IP address of those who connect. To defend itself from abuse, the server keeps in memory, for a day at
+most, how much data it has sent to each address. If you install the game at home, everything comes from your computer.
 
 When you play far apart, voices go from one phone to another, encrypted, and nobody records them. To find each other the phones
-exchange their IP address with the help of Cloudflare: play this way only with people you know. The microphone is asked for when you first
-touch the button, never before.
+exchange their IP address with the help of Cloudflare: play this way only with people you know. The microphone is asked for
+when you first touch the button, never before.
 
 ## For developers
 

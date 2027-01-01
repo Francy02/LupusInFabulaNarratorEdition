@@ -37,8 +37,9 @@ non è uno di voi.** Ognuno tiene la sua carta sul telefono, e il telefono di ch
 registrata, suoni e musica classica. Così nessuno resta fuori dalla partita. È nato per stare nella stessa stanza, ma funziona
 anche se siete lontani.
 
-**Vuoi giocare e basta? [Apri il gioco](https://lupus-narrator-edition.onrender.com)**, crea un villaggio e manda il link agli amici. Niente da installare,
-niente iscrizione, gratis. Se nessuno lo usa da un po' dorme: la prima volta aspetta circa un minuto.
+**Vuoi giocare e basta? [Apri il gioco](https://lupus-narrator-edition.onrender.com)**, crea un villaggio e
+manda il link agli amici. Niente da installare, niente iscrizione, gratis. Se nessuno lo usa da un po' dorme: la prima volta
+aspetta circa un minuto.
 
 > [!NOTE]
 > Si gioca gratis, ma non è open source: puoi scaricarlo, modificarlo e usarlo con il tuo gruppo, non venderlo, ripubblicarlo o
@@ -104,8 +105,8 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Pazzo** | sé stesso | Vince da solo se il villaggio lo manda al rogo. |
 | **Criceto Mannaro** | sé stesso | Se arriva vivo alla fine, ruba la vittoria a tutti. |
 
-Chi conduce sceglie il mazzo e le regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti insieme, ballottaggio, voto dei morti, voti in
-diretta, tempi.
+Chi conduce sceglie il mazzo e le regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti
+insieme, ballottaggio, voto dei morti, voti in diretta, tempi.
 
 ## Che cosa serve
 
@@ -113,12 +114,13 @@ diretta, tempi.
 |---|---|
 | **Gli amici** | Da 5 a 18, nella stessa stanza o ognuno a casa sua. |
 | **Un telefono a testa** | iPhone con iOS 16.4 o più recente, oppure Android con Chrome aggiornato. Niente da installare. |
-| **Uno che si senta** | Il telefono di chi conduce, o una cassa collegata. |
+| **Uno che si senta** | Nella stessa stanza il telefono di chi conduce, o una cassa collegata. A distanza ognuno usa il suo. |
 | **Il gioco** | È già pronto [qui](https://lupus-narrator-edition.onrender.com). Oppure lo metti su un computer di casa, o su un tuo account gratuito di [Render](https://render.com). |
 
 ## Installazione
 
-Per giocare non serve: il gioco è già [online](https://lupus-narrator-edition.onrender.com). Se invece lo vuoi tutto tuo, lo installa uno solo di voi. Gli altri aprono un link.
+Per giocare non serve: il gioco è già [online](https://lupus-narrator-edition.onrender.com). Se invece lo vuoi tutto tuo, lo installa uno
+solo di voi. Gli altri aprono un link.
 
 ### Su un computer di casa
 
@@ -170,7 +172,7 @@ Per ora no. I testi si possono tradurre, ma la voce è il cuore del gioco, e and
 <summary><b>Si può giocare ognuno da casa sua?</b></summary>
 
 Sì. Prima di iniziare, chi conduce tocca **Siete lontani? Giocate a distanza**. Da quel momento il narratore parla da ogni
-telefono, e sotto lo schermo compare il tasto per parlare: tienilo premuto e ti sentono tutti. Le voci vanno direttamente da un
+telefono, e in fondo allo schermo compare il tasto per parlare: tienilo premuto e ti sentono tutti. Le voci vanno direttamente da un
 telefono all'altro. Serve un indirizzo che comincia con `https`, come quello di Render: con il computer di casa il
 browser non concede il microfono.
 </details>
@@ -215,11 +217,13 @@ Non ci sono iscrizione, pubblicità, cookie o statistiche. Nomi e foto stanno ne
 aperto, al più tardi sei ore dopo l'ultima mossa. Ogni telefono tiene il nome, la foto e la copia cifrata della partita:
 **Privacy e crediti**, nella prima schermata, ha un pulsante che li cancella.
 
-Se metti il gioco su Render, immagini, voci e musica possono arrivare da GitHub Pages, per far lavorare meno il server: come per ogni sito, Render e GitHub
-vedono l'indirizzo IP di chi si collega. In casa arriva tutto dal tuo computer.
+Il gioco online sta su Render, e quasi tutti i suoi file arrivano da GitHub Pages, per far lavorare meno il server: come per
+ogni sito, Render e GitHub vedono l'indirizzo IP di chi si collega. Per difendersi dagli abusi, il server tiene in memoria, al
+massimo per un giorno, quanti dati ha mandato a ogni indirizzo. Se installi il gioco in casa arriva tutto dal tuo computer.
 
-A distanza la voce va da un telefono all'altro, cifrata, e nessuno la registra. Per trovarsi, i telefoni si scambiano l'indirizzo IP con
-l'aiuto di Cloudflare: gioca a distanza solo con chi conosci. Il microfono si chiede al primo tocco sul tasto, mai prima.
+A distanza la voce va da un telefono all'altro, cifrata, e nessuno la registra. Per trovarsi, i telefoni si scambiano
+l'indirizzo IP con l'aiuto di Cloudflare: gioca a distanza solo con chi conosci. Il microfono si chiede al primo tocco
+sul tasto, mai prima.
 
 ## Per chi sviluppa
 
