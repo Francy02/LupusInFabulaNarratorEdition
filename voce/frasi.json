@@ -1,0 +1,429 @@
+{
+  "caduta": [
+    "(calmo) Fermi tutti. La mia voce si è interrotta. Aprite gli occhi e aspettate: il villaggio non ha dimenticato nulla.",
+    "(calmo) Il filo si è spezzato. Aprite pure gli occhi. Riprenderemo da qui."
+  ],
+  "ripresa": [
+    "(calmo) Eccomi, sono tornato. Chiudete gli occhi. Si riprende da dove eravamo.",
+    "(racconto) Dove eravamo rimasti? Ah, sì. Chiudete gli occhi... tutti."
+  ],
+  "ruoli": [
+    "Benvenuti al villaggio. Prendete la vostra carta... e non fidatevi di chi vi siede accanto.",
+    "Le carte sono state distribuite. Guardate la vostra, in silenzio. Da questo momento, qualcuno sta già mentendo.",
+    "Sedetevi vicino al fuoco, e scoprite chi siete. Ma tenete il viso fermo: vi stanno guardando.",
+    "(calmo) Una carta per ciascuno. Guardatela bene, poi copritela. Da adesso siete qualcun altro.",
+    "(ironico) Che belle facce oneste. Prendete la carta, e vediamo quanto durano.",
+    "(severo) Silenzio. Guardate la vostra carta, e non una parola. Il villaggio vi osserva."
+  ],
+  "prima_notte": [
+    "Cala la prima notte sul villaggio. Le lanterne si spengono, una dopo l'altra... e qualcosa, là fuori, ha fame.",
+    "La luna sale sopra i tetti. È la prima notte, e il villaggio dorme ancora tranquillo. Non durerà.",
+    "(racconto) C'era una volta un villaggio tranquillo. Questa è l'ultima sera in cui si potrà raccontarlo così. Scende la notte.",
+    "(inquieto) Avete sentito anche voi? Veniva dal bosco. Presto, dentro: è la prima notte.",
+    "(ironico) Buonanotte, villaggio. Domattina faremo la conta... così, per scrupolo."
+  ],
+  "notte": [
+    "Torna la notte. Sprangate le porte... se credete che serva a qualcosa.",
+    "Il sole è morto dietro le colline. Ognuno torni alla sua casa, e ai suoi segreti.",
+    "Di nuovo buio. Di nuovo quel rumore di passi, sulla pietra bagnata.",
+    "Scende la notte, e siete sempre di meno. Dormite bene... finché potete.",
+    "(severo) Il giorno è finito. Chiudete le porte, spegnete i lumi. Quello che doveva essere detto, è stato detto.",
+    "(triste) Un'altra notte. Le sedie vuote, attorno al fuoco, fanno più rumore dei vivi.",
+    "(ironico) Avete parlato tanto, oggi. Speriamo che i lupi si siano annoiati.",
+    "(inquieto) Il sole cala troppo in fretta. Dentro, presto. Non guardatevi indietro.",
+    "(racconto) E il villaggio, come ogni sera, finse di dormire. Ma nessuno dormiva davvero."
+  ],
+  "visioni": [
+    "È l'ora più buia. Guardate, in silenzio, ciò che la notte vi ha rivelato.",
+    "Tutto è compiuto. Leggete il vostro destino, e non lasciate trapelare nulla.",
+    "Manca poco all'alba. La notte ha qualcosa da dire... a ciascuno di voi.",
+    "(calmo) La notte ha finito il suo lavoro. Leggete che cosa vi ha lasciato.",
+    "(inquieto) Svelti, prima che faccia luce: guardate il vostro schermo, e non dite nulla."
+  ],
+  "alba_nessuno": [
+    "L'alba. Contatevi... Ci siete tutti. Stanotte la morte ha bussato, e nessuno ha aperto.",
+    "Sorge il sole, e nessuno manca all'appello. Strano. Molto strano.",
+    "(divertito) Buongiorno a tutti. E dico proprio a tutti. Questa sì che è una notizia.",
+    "(ironico) Nessun morto. Qualcuno, stanotte, torna a casa con la pancia vuota.",
+    "(racconto) Il sole entrò in ogni casa, e in ogni casa trovò qualcuno. Era una mattina fortunata.",
+    "(calmo) È mattina. Una a una, si aprono tutte le porte. Nessuna vittima, stanotte."
+  ],
+  "alba_uno": [
+    "Il gallo canta, ma una porta resta chiusa. Stanotte il villaggio ha perso uno dei suoi.",
+    "Sorge il sole, e la piazza è silenziosa. Qualcuno, questa mattina, non si è svegliato.",
+    "È l'alba. C'è del sangue sulla soglia di una casa. Voi sapete già cosa significa.",
+    "(triste) È mattina. Un piatto resta pieno, una sedia resta vuota.",
+    "(severo) Svegliatevi, e guardatevi attorno. Questa notte ha voluto qualcuno.",
+    "(inquieto) Correte in piazza! Una porta è spalancata... e dentro non risponde nessuno.",
+    "(racconto) Il fornaio bussò a ogni porta, come tutte le mattine. A una, nessuno andò ad aprire.",
+    "(ironico) Buongiorno. Cioè... buongiorno quasi a tutti."
+  ],
+  "alba_molti": [
+    "Che notte terribile. Il sole illumina la piazza... e più di una porta resta chiusa.",
+    "È l'alba, e le campane suonano a lutto. Più di una volta.",
+    "(triste) Contate le candele accese. Poi contate voi stessi. I conti non tornano, e non di uno soltanto.",
+    "(inquieto) Non una, ma più porte sono aperte sul buio. Che cosa è successo, qui?"
+  ],
+  "giorno": [
+    "Parlate, ora. Accusate, difendetevi, mentite. Il tempo scorre.",
+    "La piazza è vostra. Qualcuno tra voi ha ancora le zanne sporche: trovatelo.",
+    "Guardatevi negli occhi. Uno di quegli sguardi non è umano.",
+    "(ironico) Bene. È il momento in cui tutti giurano di essere contadini. Cominciate pure.",
+    "(severo) Avete un nome in mente? Allora ditelo, ad alta voce. Chi tace ha qualcosa da nascondere.",
+    "(divertito) Su, litigate. È per questo che siamo tutti qui.",
+    "(racconto) Si riunirono in piazza, e ognuno aveva un sospetto. Qualcuno, però, aveva una certezza.",
+    "(calmo) Ripensate alla notte appena passata. Chi si è mosso? Chi ha parlato troppo in fretta?"
+  ],
+  "minuto": [
+    "Vi resta un minuto. Scegliete bene le ultime parole.",
+    "Un minuto ancora. Poi, il villaggio dovrà decidere.",
+    "(inquieto) Un minuto! Chi ha qualcosa da dire, lo dica adesso.",
+    "(calmo) Ancora un minuto. Poi si vota.",
+    "(ironico) Avete un minuto. Cercate di non sprecarlo a darvi ragione."
+  ],
+  "voto": [
+    "Basta parole. È il momento del voto. Chi mandate al rogo?",
+    "Silenzio in piazza. Ognuno scelga un nome... e se ne assuma il peso.",
+    "(severo) Adesso basta. Scegliete un nome, e non abbassate gli occhi.",
+    "(inquieto) La legna è pronta. Manca soltanto un nome. Votate.",
+    "(ironico) Avete parlato bene. Vediamo se sapete anche contare. Si vota.",
+    "(racconto) E venne il momento in cui ogni dito, nella piazza, puntò contro qualcuno. Votate.",
+    "(calmo) È ora di votare. Pensateci un istante... e poi toccate un nome."
+  ],
+  "ballottaggio": [
+    "Si va al ballottaggio. Pochi nomi, e uno solo di loro non vedrà la luna.",
+    "Solo alcuni nomi restano in piazza. Scegliete tra loro. E scegliete bene.",
+    "(severo) Ballottaggio. Chi è rimasto in piazza faccia un passo avanti. Gli altri scelgano.",
+    "(inquieto) Si stringe il cerchio. Pochi nomi, un solo rogo. Votate."
+  ],
+  "pari": [
+    "Parità. Il villaggio esita... e i lupi sorridono. Si va al ballottaggio.",
+    "I voti si equivalgono. Nessuno la passa liscia: ballottaggio.",
+    "(ironico) Pari. Complimenti, avete sospettato di tutti con grande equità. Ballottaggio.",
+    "(severo) Parità. Così non si decide nulla. Al ballottaggio."
+  ],
+  "eliminato": [
+    "Il villaggio ha deciso. Le fiamme salgono... e non si torna più indietro.",
+    "È fatta. Che sia giustizia, o un terribile errore, lo scoprirete presto.",
+    "La sentenza è pronunciata. Addio, amico mio. O forse... addio, lupo.",
+    "(triste) La folla si apre, in silenzio. Nessuno ha il coraggio di guardare.",
+    "(severo) La piazza ha deciso. Accendete il fuoco.",
+    "(ironico) Avete scelto. Speriamo che domani non ve ne dobbiate scusare.",
+    "(racconto) Le torce si avvicinarono alla legna, e per un istante nessuno respirò.",
+    "(inquieto) È deciso. Fate presto, prima che qualcuno cambi idea."
+  ],
+  "nessun_eliminato": [
+    "Nessun accordo, nessun colpevole. Oggi il rogo resta spento. I lupi ringraziano.",
+    "Il villaggio non sa decidere. E la notte, intanto, si avvicina.",
+    "(ironico) Tanto rumore, e nessun colpevole. Rimettete a posto la legna.",
+    "(calmo) Oggi nessuno sale sul rogo. Ma il sospetto, quello, resta acceso."
+  ],
+  "vince_buoni": [
+    "L'ultimo lupo è caduto. Il villaggio può finalmente dormire. I buoni hanno vinto.",
+    "Niente più ululati, questa notte. Avete trovato la bestia. Il villaggio è salvo.",
+    "(solenne) Aprite le finestre! La bestia è morta, e il villaggio è ancora in piedi. Vincono i buoni.",
+    "(racconto) E da quella notte, nel villaggio, si dormì con le porte aperte. I buoni hanno vinto."
+  ],
+  "vince_lupi": [
+    "Le maschere cadono, e sotto ci sono solo zanne. Il villaggio appartiene ai lupi.",
+    "Nessuno è più rimasto a difendervi. I lupi hanno vinto. E hanno ancora fame.",
+    "(feroce) Avete cercato i lupi dappertutto... tranne che alle vostre spalle. Vincono i lupi.",
+    "(racconto) Il viandante trovò le case vuote, e un coro di ululati. I lupi hanno vinto."
+  ],
+  "vince_pazzo": [
+    "Sentite questa risata tra le fiamme? Era proprio ciò che voleva. Ha vinto il Pazzo... e voi lo avete aiutato.",
+    "Avete bruciato l'unico che sperava di bruciare. Complimenti. Vince il Pazzo.",
+    "(divertito) Voleva il rogo, e voi gliel'avete acceso. Inchinatevi: vince il Pazzo.",
+    "(ironico) Una mossa geniale, la vostra. Peccato che fosse la sua. Vince il Pazzo."
+  ],
+  "vince_criceto": [
+    "Lupi, contadini... tutti a guardarsi tra loro. E nessuno ha guardato in basso. Vince il Criceto Mannaro.",
+    "Un piccolo rumore, una ruota che gira. Credevate di aver vinto? Ha vinto il Criceto Mannaro.",
+    "(divertito) Zitto zitto, sotto il pavimento, ha rosicchiato la vittoria a tutti. Vince il Criceto Mannaro!",
+    "(racconto) Quando tutto fu finito, da un buco nel muro uscì il vincitore. Era il Criceto Mannaro."
+  ],
+  "vince_nessuno": [
+    "La piazza è vuota. Nessun vincitore, nessun vinto. Solo il vento, e la luna.",
+    "Porte aperte, letti freddi. Non è rimasto nessuno... nemmeno per raccontarlo.",
+    "(triste) Nessuna voce, nessun passo. Questa storia finisce senza vincitori."
+  ],
+  "interrotta": [
+    "Fermiamoci qui. Questa storia resterà senza un finale.",
+    "(ironico) Chiudiamo il libro prima dell'ultima pagina? E sia. Nessuno ha vinto... e nessuno ha perso.",
+    "(racconto) E così la storia si interruppe, a metà di una frase. Chi avrebbe vinto, non lo sapremo mai.",
+    "(triste) Il racconto si spegne qui. Ora potete dirvi chi eravate."
+  ],
+  "ruoli_rivincita": [
+    "Di nuovo qui? Non vi è bastato. Prendete la carta: questa volta, forse, tocca a voi mentire.",
+    "I morti si rialzano, il villaggio ricomincia. Guardate la vostra nuova carta... e dimenticate i vecchi rancori. Se ci riuscite.",
+    "(divertito) Ancora voi. Bene. Stavolta provate a morire con più dignità. Prendete la carta.",
+    "(racconto) La storia ricomincia da capo, ma i lupi non sono più gli stessi. Guardate la vostra carta."
+  ],
+  "chiudete": [
+    "Chiudete gli occhi. Tutti.",
+    "Chiudete gli occhi, e non apriteli finché non vi chiamo.",
+    "Abbassate la testa. Chiudete gli occhi.",
+    "(severo) Chiudete gli occhi. E guai a chi sbircia.",
+    "(calmo) Respirate piano, e chiudete gli occhi.",
+    "(ironico) Occhi chiusi. Sì, anche tu che stai sorridendo."
+  ],
+  "chiudete_morti": [
+    "Chiudete gli occhi. Tutti. Anche voi, che non respirate più.",
+    "Chiudete gli occhi, vivi e morti. La notte non fa differenze.",
+    "(ironico) Occhi chiusi, tutti. Voi morti dovreste esserci abituati.",
+    "(calmo) Vivi e morti, chiudete gli occhi. Si ricomincia."
+  ],
+  "apre_massone": [
+    "Massoni... aprite gli occhi. Guardatevi. Da adesso, sapete di chi fidarvi.",
+    "I due massoni aprano gli occhi, e si riconoscano. In silenzio.",
+    "(calmo) Chiamo i due massoni. Aprite gli occhi, e cercatevi.",
+    "(solenne) La loggia è riunita. Massoni, aprite gli occhi, e riconoscetevi."
+  ],
+  "chiude_massone": [
+    "Massoni, chiudete gli occhi.",
+    "Bene. Il vostro patto è sigillato. Chiudete gli occhi.",
+    "(calmo) Massoni, ricordate quel volto. E chiudete gli occhi.",
+    "(severo) Basta così. Massoni, chiudete gli occhi."
+  ],
+  "apre_gufo": [
+    "Gufo... apri gli occhi. Su chi poserai la tua ombra, questa notte?",
+    "Si sente un battito d'ali. Gufo, apri gli occhi, e scegli chi marchiare.",
+    "(calmo) Tocca al gufo. Apri gli occhi, e scegli chi marchiare.",
+    "(ironico) Gufo, sveglia. C'è qualcuno da mettere nei guai. Chi scegli?",
+    "(racconto) Dal ramo più alto, il gufo aprì gli occhi. Chi stava guardando?",
+    "(severo) Gufo, apri gli occhi. Indica su chi cadrà il sospetto."
+  ],
+  "chiude_gufo": [
+    "Gufo, chiudi gli occhi.",
+    "L'ombra è scesa. Gufo, chiudi gli occhi.",
+    "(calmo) Grazie, gufo. Chiudi gli occhi.",
+    "(ironico) Bel lavoro, gufo. Torna sul tuo ramo, e chiudi gli occhi.",
+    "(severo) Basta così. Gufo, chiudi gli occhi."
+  ],
+  "apre_branco": [
+    "Lupi... aprite gli occhi. Riconoscetevi. E scegliete la vostra preda.",
+    "È l'ora della caccia. Lupi, aprite gli occhi. Chi avete fiutato, stanotte?",
+    "Lupi mannari, svegliatevi. Il villaggio dorme... ed è tutto vostro.",
+    "(feroce) Lupi, aprite gli occhi! Fuori le zanne. Chi sarà, stanotte?",
+    "(calmo) Tocca ai lupi. Aprite gli occhi, guardatevi, e scegliete insieme una preda.",
+    "(ironico) Lupi, la cena è servita. Aprite gli occhi, e mettetevi d'accordo sul menù.",
+    "(racconto) Nel buio, si accesero gli occhi dei lupi. E cercarono una porta chiusa male."
+  ],
+  "chiude_branco": [
+    "Lupi, chiudete gli occhi. E pulitevi il muso.",
+    "La preda è scelta. Lupi, chiudete gli occhi.",
+    "Basta così. Lupi, tornate a dormire.",
+    "(calmo) Lupi, la vostra notte finisce qui. Chiudete gli occhi.",
+    "(severo) Fermi così. Lupi, chiudete gli occhi.",
+    "(ironico) Buon appetito, lupi. Ora chiudete gli occhi, e fate la faccia innocente."
+  ],
+  "apre_lupo": [
+    "Lupo... apri gli occhi. E scegli la tua preda.",
+    "È l'ora della caccia. Lupo, apri gli occhi. Chi hai fiutato, stanotte?",
+    "Lupo mannaro, svegliati. Il villaggio dorme... ed è tutto tuo.",
+    "(feroce) Lupo, apri gli occhi! Fuori le zanne. Chi sarà, stanotte?",
+    "(calmo) Tocca al lupo. Apri gli occhi, e scegli una preda.",
+    "(ironico) Lupo, la cena è servita. Apri gli occhi, e scegli con calma."
+  ],
+  "chiude_lupo": [
+    "Lupo, chiudi gli occhi. E pulisciti il muso.",
+    "La preda è scelta. Lupo, chiudi gli occhi.",
+    "(calmo) Lupo, la tua notte finisce qui. Chiudi gli occhi.",
+    "(ironico) Buon appetito, lupo. Ora chiudi gli occhi, e fai la faccia innocente.",
+    "(severo) Fermo così. Lupo, chiudi gli occhi."
+  ],
+  "apre_cavaliere": [
+    "Cavaliere... apri gli occhi. Alla porta di chi veglierai, questa notte?",
+    "Un passo di ferro nel vicolo. Cavaliere, apri gli occhi, e scegli chi proteggere.",
+    "(calmo) Tocca al cavaliere. Apri gli occhi, e scegli una porta da sorvegliare.",
+    "(racconto) Con lo scudo al braccio, il cavaliere uscì nella notte. A quale porta andava a vegliare?",
+    "(ironico) Cavaliere, apri gli occhi. Qualcuno, stanotte, ha bisogno di un eroe.",
+    "(severo) Cavaliere, apri gli occhi. Una sola persona sarà al sicuro. Quale?"
+  ],
+  "chiude_cavaliere": [
+    "Cavaliere, chiudi gli occhi.",
+    "Che la tua veglia sia servita a qualcosa. Cavaliere, chiudi gli occhi.",
+    "(calmo) La porta è sorvegliata. Cavaliere, chiudi gli occhi.",
+    "(ironico) Che nobile gesto. Cavaliere, chiudi gli occhi.",
+    "(severo) Hai scelto. Cavaliere, chiudi gli occhi."
+  ],
+  "apre_veggente": [
+    "Veggente... apri gli occhi. La sfera ti attende. Chi vuoi scrutare?",
+    "La candela trema. Veggente, apri gli occhi, e guarda nell'anima di qualcuno.",
+    "(calmo) Tocca al veggente. Apri gli occhi, e scegli chi vuoi conoscere davvero.",
+    "(inquieto) La sfera si è accesa da sola. Veggente, apri gli occhi! Chi stai cercando?",
+    "(ironico) Veggente, apri gli occhi. Vediamo chi ti ha mentito, oggi.",
+    "(severo) Veggente, apri gli occhi. Una sola domanda, un solo nome."
+  ],
+  "chiude_veggente": [
+    "Veggente, chiudi gli occhi. E tieni per te ciò che hai visto... finché puoi.",
+    "La sfera si spegne. Veggente, chiudi gli occhi.",
+    "(calmo) Veggente, hai visto abbastanza. Chiudi gli occhi.",
+    "(ironico) Adesso lo sai. Buona fortuna a convincere gli altri. Veggente, chiudi gli occhi.",
+    "(severo) Copri la sfera. Veggente, chiudi gli occhi."
+  ],
+  "apre_strega": [
+    "Strega... apri gli occhi. Quale cuore vuoi leggere, stanotte?",
+    "Qualcosa ribolle, nel buio. Strega, apri gli occhi, e scegli chi leggere.",
+    "(calmo) Tocca alla strega. Apri gli occhi, e scegli un cuore da leggere.",
+    "(divertito) Un pizzico di sale, un'ala di pipistrello... Strega, apri gli occhi. Di chi ti vuoi occupare?",
+    "(racconto) In fondo al bosco, una finestra si illuminò di verde. La strega era sveglia. Chi voleva leggere?",
+    "(severo) Strega, apri gli occhi. Dimmi un nome, e saprai da che parte sta."
+  ],
+  "chiude_strega": [
+    "Strega, chiudi gli occhi.",
+    "Hai letto abbastanza. Strega, chiudi gli occhi.",
+    "(calmo) Spegni il fuoco sotto il calderone. Strega, chiudi gli occhi.",
+    "(ironico) Interessante, vero? Strega, chiudi gli occhi.",
+    "(severo) Basta incantesimi. Strega, chiudi gli occhi."
+  ],
+  "apre_cacciatore": [
+    "Cacciatore... apri gli occhi. Hai un solo colpo. È questa la notte giusta?",
+    "Una corda si tende, nel silenzio. Cacciatore, apri gli occhi. Vuoi scoccare?",
+    "(calmo) Tocca al cacciatore. Apri gli occhi, e decidi se usare il tuo colpo.",
+    "(inquieto) Qualcosa si muove tra gli alberi. Cacciatore, apri gli occhi! Tiri, o aspetti?",
+    "(ironico) Cacciatore, apri gli occhi. Sei proprio sicuro della tua mira?",
+    "(severo) Cacciatore, apri gli occhi. Una freccia, un nome. Oppure, niente."
+  ],
+  "chiude_cacciatore": [
+    "Cacciatore, chiudi gli occhi.",
+    "Abbassa la balestra. Cacciatore, chiudi gli occhi.",
+    "(calmo) Cacciatore, per stanotte basta così. Chiudi gli occhi.",
+    "(severo) Giù l'arma. Cacciatore, chiudi gli occhi.",
+    "(ironico) Speriamo che tu sappia quello che fai. Cacciatore, chiudi gli occhi."
+  ],
+  "sollecito": [
+    "Il tempo stringe. Decidi.",
+    "Presto. L'alba non aspetta nessuno.",
+    "(severo) Il tempo è quasi finito. Scegli.",
+    "(calmo) Prenditi un ultimo istante... e poi decidi.",
+    "(ironico) Con calma, eh. Tanto i morti non hanno fretta."
+  ],
+  "aprite": [
+    "Aprite gli occhi.",
+    "È mattina. Aprite gli occhi, tutti.",
+    "La notte è finita. Aprite gli occhi.",
+    "(calmo) Potete aprire gli occhi. È giorno.",
+    "(severo) Su la testa. Aprite gli occhi.",
+    "(racconto) E il villaggio aprì gli occhi."
+  ],
+  "giorno_pochi": [
+    "Siete rimasti in pochi. Un solo errore, adesso, e sarà l'ultimo.",
+    "Guardatevi bene. Siete così pochi... e la bestia è ancora tra voi.",
+    "(inquieto) Siete in pochissimi, ormai. Non c'è più tempo per sbagliare nome.",
+    "(severo) Guardate quante sedie vuote. Oggi dovete indovinare."
+  ],
+  "solo_vivi": [
+    "Questa volta votano soltanto i vivi.",
+    "I morti tacciano: ora decidono i vivi.",
+    "(ironico) Cari morti, stavolta si guarda e basta. Votano i vivi."
+  ],
+  "verso_ballottaggio": [
+    "Non basta. I più votati si affronteranno al ballottaggio.",
+    "Troppi sospetti, nessuna certezza. Si va al ballottaggio.",
+    "(calmo) Il villaggio non è ancora sicuro. I più votati vanno al ballottaggio.",
+    "(racconto) Un nome solo non bastava. Così, la piazza ne tenne più di uno. Ballottaggio."
+  ],
+  "rivoto": [
+    "Votate di nuovo. Qualcuno, oggi, deve cadere.",
+    "Ancora. Si vota ancora, finché il rogo non avrà un nome.",
+    "(inquieto) Votate ancora, presto. Il sole sta calando.",
+    "(severo) Un altro giro. E questa volta, decidetevi."
+  ],
+  "ancora_pari": [
+    "Ancora parità. Ma nessuno torna a casa: si rivota.",
+    "Di nuovo pari. Qualcuno, tra voi, dovrà cambiare idea.",
+    "(ironico) Pari. Di nuovo. Il rogo, intanto, si sta spegnendo. Rivotate.",
+    "(severo) Ancora pari. Nessuno lascia la piazza finché non c'è un nome."
+  ],
+  "notte_tutti": [
+    "Torna la notte. Siete ancora tutti qui... per ora.",
+    "Il sole se ne va, e nessuno manca all'appello. I lupi hanno sempre più fame.",
+    "(divertito) Tutti vivi, tutti a letto. Quasi non sembra il nostro villaggio. Rimediamo subito: è notte.",
+    "(calmo) Il sole tramonta, e attorno al fuoco non manca nessuno. Godetevi il momento. Scende la notte."
+  ],
+  "apre_branco_digiuno": [
+    "Lupi... aprite gli occhi. Riconoscetevi. Questa notte non si caccia ancora.",
+    "Lupi mannari, svegliatevi. Guardatevi bene: questo è il vostro branco. La caccia comincerà domani."
+  ],
+  "chiude_branco_digiuno": [
+    "Lupi, chiudete gli occhi. La fame può aspettare.",
+    "Ora sapete chi siete. Lupi, chiudete gli occhi."
+  ],
+  "apre_lupo_digiuno": [
+    "Lupo... apri gli occhi. Annusa l'aria. Questa notte non si caccia ancora.",
+    "Lupo mannaro, svegliati. Sei solo, e il villaggio è grande. La caccia comincerà domani."
+  ],
+  "chiude_lupo_digiuno": [
+    "Lupo, chiudi gli occhi. La fame può aspettare.",
+    "Porta pazienza. Lupo, chiudi gli occhi."
+  ],
+  "sollecito_branco": [
+    "Il tempo stringe. Mettetevi d'accordo.",
+    "Una sola preda. Scegliete, prima che faccia giorno.",
+    "(severo) Lupi, un nome solo. Adesso.",
+    "(ironico) Litigate anche da lupi? Scegliete, su."
+  ],
+  "sollecito_guarda": [
+    "Basta così. Un tocco sullo schermo, e si torna a dormire.",
+    "Il tempo è quasi finito. Un ultimo sguardo, e poi di nuovo il buio.",
+    "(calmo) Finito di leggere? Un tocco sullo schermo, e occhi chiusi."
+  ],
+  "anche_morti": [
+    "Votano tutti. Anche chi non respira più.",
+    "E che votino anche i morti: hanno ancora qualcosa da dire.",
+    "(divertito) Anche dall'aldilà si vota. I morti hanno un'ottima memoria."
+  ],
+  "intermezzo": [
+    "(calmo) Il vento cambia direzione.",
+    "(inquieto) Cos'era quel rumore?",
+    "(racconto) Da qualche parte, una finestra sbatte.",
+    "(ironico) Qualcuno, qui, respira un po' troppo forte.",
+    "(calmo) La candela si consuma, piano.",
+    "(inquieto) C'è qualcosa che gratta, dietro la porta.",
+    "(racconto) Un cane abbaia, lontano. Poi, smette di colpo.",
+    "(divertito) Sento odore di paura. E un po' di cena.",
+    "(severo) Occhi chiusi. Vi vedo.",
+    "(triste) Nemmeno la luna, stanotte, ha voglia di guardare."
+  ],
+  "sogni": [
+    "Hai sognato una porta socchiusa e qualcuno che respirava piano.",
+    "Ti sei svegliato di colpo. Un ululato, ma da dove veniva?",
+    "Hai contato i passi in strada. Erano troppi.",
+    "Nel sogno tutti ridevano. Tu non capivi perché.",
+    "La candela si è spenta da sola. Per tre volte.",
+    "Hai sentito graffiare al piano di sotto. Forse era il gatto. Tu non hai un gatto.",
+    "Hai sognato la luna. Ti guardava.",
+    "Hai dormito benissimo. È questo che ti preoccupa."
+  ],
+  "candidati_fermi": [
+    "Chi è al ballottaggio non vota. Decidono gli altri, tra i vivi.",
+    "(severo) Voi, sotto accusa: niente voto. Sono gli altri vivi a scegliere.",
+    "(ironico) Chi rischia il rogo, stavolta, guarda e basta. Votano gli altri vivi."
+  ],
+  "addio_notte": [
+    "Il suo nome è scritto davanti a voi. Riposi in pace.",
+    "Veniva da lontano, e lontano ritorna. Leggete il suo nome... e salutatelo.",
+    "(severo) Leggete quel nome. La notte se l'è preso.",
+    "Riposa in pace.",
+    "(triste) Non ti dimenticheremo.",
+    "(severo) Non vedrai più il sole.",
+    "(severo) Così ha voluto la notte.",
+    "(inquieto) Chiamate pure. Nessuno risponderà."
+  ],
+  "addio_molti": [
+    "Riposate in pace.",
+    "(triste) Non vi dimenticheremo.",
+    "(severo) La notte aveva molta fame."
+  ],
+  "addio_rogo": [
+    "Leggete quel nome un'ultima volta. Le fiamme aspettano.",
+    "Addio, viandante. Il villaggio ha parlato.",
+    "(severo) Il nome è davanti a voi. Accendete il fuoco.",
+    "Le fiamme ti aspettano.",
+    "Il villaggio ha parlato.",
+    "(severo) Sali sul rogo.",
+    "(triste) Perdonaci... se abbiamo sbagliato.",
+    "(ironico) Niente di personale. Forse."
+  ]
+}

@@ -1,0 +1,10 @@
+Metti qui i tuoi brani (mp3, m4a, ogg o wav): il sito li usa da solo.
+
+  attesa   mentre il villaggio si raduna e si guardano le carte
+  notte    durante la notte, sotto la voce
+  giorno   durante la discussione e all'alba
+  voto     durante il voto e lo spoglio
+  finale   a fine partita
+
+Con più brani nella stessa cartella ne viene scelto uno a caso.
+Usa musica che hai il diritto di usare: il sito sarà raggiungibile da chi ha il link.

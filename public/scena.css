@@ -1,0 +1,36 @@
+@property --c1{syntax:"<color>";inherits:false;initial-value:#050b1c}
+@property --c2{syntax:"<color>";inherits:false;initial-value:#0d2147}
+@property --c3{syntax:"<color>";inherits:false;initial-value:#2a4a7c}
+/* niente transizioni di variabili ereditate sulla radice: Chrome terrebbe vecchie le altre misure */
+html{--suolo:#0a1222;background:var(--suolo)}
+#scena{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;z-index:-1}
+.cielo{position:absolute;inset:0 0 40px;transition:--c1 .9s ease,--c2 .9s ease,--c3 .9s ease;background:linear-gradient(var(--c1),var(--c2) calc(var(--cima) * .52),var(--c3) calc(var(--cima) * .96))}
+#scena::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--suolo) 85%)}
+#scena::before{content:"";position:absolute;inset:0 0 auto;height:84px;z-index:4;background:linear-gradient(#060d20b8,#060d2000)}
+.mondo{position:absolute;left:0;right:0;top:0;height:640px;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+/* la terra continua sotto la tela: mentre il villaggio scende o sale non si vede il cielo spuntare da sotto */
+.mondo::after{content:"";position:absolute;inset:638px 0 auto;height:1000px;background:var(--suolo)}
+.tela{position:absolute;left:0;top:0;opacity:0;transition:opacity .8s ease}
+/* l'astro sta in proporzione all'altezza visibile del cielo, non alla tela */
+.astro{position:absolute;top:calc(500px - var(--cima) + var(--cima) * var(--y,.2));width:var(--astro,112px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);transition:top .9s cubic-bezier(.3,.7,.3,1),left .9s cubic-bezier(.3,.7,.3,1),opacity 1s;box-shadow:0 0 60px 14px #ffe6ac40,0 0 150px 60px #ffdf9c1f}
+.astro canvas{width:100%;height:100%;display:block;transition:opacity .6s,filter .8s}
+.astro.sole{background:radial-gradient(circle,#fff8df 0 38%,#ffe3a0 60%,#ffc668 100%);box-shadow:0 0 50px 18px #ffdf9a90,0 0 170px 90px #ffc46a55}
+.astro.sole canvas,.astro.niente{opacity:0}
+.astro.rossa canvas{filter:grayscale(1) brightness(1.05)}
+.astro::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e2492f;mix-blend-mode:multiply;opacity:0;transition:opacity .8s}
+.astro.rossa::after{opacity:1}
+.astro.rossa{box-shadow:0 0 60px 14px #ff5a3a45,0 0 150px 60px #ff4a2a22}
+.luci{position:absolute;inset:0;z-index:3}
+.luci i{position:absolute;width:0;height:0;transition:opacity .9s ease}
+.luci i::before{content:"";position:absolute;left:calc(var(--l) * -.62);top:calc(var(--l) * -.5);width:calc(var(--l) * 1.24);height:calc(var(--l) * 1.1);background:radial-gradient(closest-side,#ffb64a8c,#ff9a3440 45%,#ff8a2000)}
+.luci b{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) * -.5);width:var(--w);height:var(--h);border-radius:99px 99px 1px 1px;background:linear-gradient(#ffe7a6,#ffbc55 55%,#e98526);animation:lume 3.1s var(--d) infinite alternate ease-in-out}
+.luci i.nata{animation:accendi 1.2s both}.luci i.spenta{opacity:0}
+@keyframes lume{0%,100%{opacity:1}35%{opacity:.86}60%{opacity:.97}80%{opacity:.8}}
+@keyframes accendi{from{opacity:0}40%{opacity:.7}55%{opacity:.25}}
+[data-ora=giorno] .luci i::before{opacity:.35}[data-ora=buio] .mondo,[data-ora=buio] .faville{opacity:0}
+/* di giorno le finestre non si vedono tremare e a occhi chiusi lo schermo è nero: niente da animare, la batteria ringrazia */
+[data-ora=giorno] .luci b,[data-ora=buio] .luci b{animation:none}
+.faville{position:absolute;inset:0}
+.faville i{position:absolute;bottom:60px;width:var(--s);height:var(--s);border-radius:50%;background:#ffb35a;box-shadow:0 0 6px 1px #ff7a2a;opacity:0;animation:favilla var(--t) var(--d) infinite linear}
+@keyframes favilla{0%{opacity:0;transform:none}12%{opacity:1}70%{opacity:.7}100%{opacity:0;transform:translate(var(--v),-320px) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.faville{display:none}.luci b,.luci i.nata{animation:none!important}}

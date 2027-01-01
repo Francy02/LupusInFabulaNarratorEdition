@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+voce/provini/
+# originali pesanti: il sito usa le versioni in public/img
+carte/
+# registrazioni originali: il sito usa quelle livellate in public/
+musica-originali/
+voce/originali/
+.segreto

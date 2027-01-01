@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Lupus in Fabula – Narrator Edition</title>
+<meta name="description" content="Lupi e contadini dal vivo: ognuno tiene la sua carta sul telefono, e una voce chiama la notte. Da 5 a 18 giocatori.">
+<meta property="og:title" content="Lupus in Fabula – Narrator Edition">
+<meta property="og:description" content="Ognuno tiene la sua carta sul telefono, e una voce chiama la notte. Da 5 a 18 giocatori, niente da installare.">
+<meta property="og:image" content="https://francy02.github.io/LupusInFabulaNarratorEdition/docs/images/social.jpg">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1c">
+<meta name="robots" content="noindex,nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="/static/img/icona.png">
+<link rel="apple-touch-icon" href="/static/img/icona.png">
+<link rel="preload" href="/static/font/libertinus-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/scena.css">
+<link rel="stylesheet" href="/static/stile.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="filo" gradientUnits="userSpaceOnUse" x1="0" x2="60" y1="0" y2="0"><stop stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>
+<symbol id="ramo" viewBox="0 0 92 14"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path stroke="url(#filo)" d="M0 7h56"/><path d="M56 7c5 0 8.500 4.100 12.500 4.100 3.600 0 4.700-4.300 1.900-5.300-2.300-.8-3.700 1.800-2 3"/><path d="M56 7c4.500 0 7-4.900 12-4.900 2.500 0 4 .8 5.300 2"/></g><path fill="currentColor" d="M33 7c4-3.300 9-3.300 13 0-4 3.300-9 3.300-13 0zM82 7l3.600-3.400L89.200 7l-3.600 3.400z"/></symbol></svg>
+<div id="scena" aria-hidden="true"></div>
+<div id="rito" aria-hidden="true" hidden></div>
+<canvas id="polvere" aria-hidden="true" hidden></canvas>
+<main id="app"></main>
+<div id="carta-aperta" hidden></div>
+<input type="file" id="scatto" accept="image/*" capture="user" tabindex="-1" aria-hidden="true">
+<div id="avvisi" role="status" aria-live="polite"><div id="rete"></div><div id="avviso"></div></div>
+<noscript>Per giocare serve JavaScript.</noscript>
+<script src="/static/scena.js"></script>
+<script src="/static/carta3d.js"></script>
+<script src="/static/riti.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
