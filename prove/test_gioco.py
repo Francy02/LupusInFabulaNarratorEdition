@@ -2,7 +2,8 @@ import json, random, re, sys, unittest
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from types import SimpleNamespace
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 from gioco import *
 
 class Ora:
@@ -163,7 +164,7 @@ class Regole(unittest.TestCase):
             self.assertEqual(set(p.esito['prossimi']), {g[0].id, g[1].id, g[2].id}); self.assertIsNone(p.esito['eliminato'])
 
     def test_regole_di_partenza_della_compagnia(self):
-        self.assertEqual(Partita('X').regole, dict(
+        self.assertEqual(Partita('X').regole, dict(dove='insieme',
             notte='occhi', tempo_ruolo='180', prima_notte='uccidono', voto_diretto='si', voti='palesi', ballottaggio='sempre', candidati='fermi', pari_finale='rivota', morti='votano', gufo='ignora',
             indemoniato='buono', strega='cattivo', protegge_se='si', protegge_colpo='no', criceto_lupi='immune', criceto_veggente='muore'))
 
@@ -516,8 +517,10 @@ class Regole(unittest.TestCase):
         self.assertTrue({'buoni', 'lupi', 'pazzo', 'criceto'} <= set(esiti))
 
 def partite_casuali(semi):
+    import server; from amici import ricomponi
     esiti = Counter()
     for seme in semi:
+        fili = {}  # i telefoni, finti: ciascuno riceve solo i cambiamenti e deve ritrovarsi con lo stato giusto
         r = random.Random(seme); p = Partita('R', r, {k: r.choice(list(v[1])) for k, v in REGOLE.items()}, Ora()); n = r.randint(5, 18)
         for i in range(n): p.entra(f'G{i}', r.random() < .5)
         if r.random() < .5:
@@ -527,8 +530,13 @@ def partite_casuali(semi):
         for _ in range(5000):
             if p.fase == 'fine': break
             for x in p.giocatori:  # nessun telefono deve ricevere ruoli che non gli spettano
-                v = p.vista(x); json.dumps(v)
+                v = p.vista(x); testo = json.dumps(v)
+                if seme % 8 == 0:
+                    ws, intero = fili.setdefault(x.id, (SimpleNamespace(stato=None, brevi=True), {})); m = server.novita(ws, json.loads(testo) | dict(adesso=1), False)
+                    if m: ricomponi(json.loads(m), intero)
+                    assert intero == json.loads(testo) | dict(adesso=1), (seme, x.id)
                 if p.fase != 'fine': assert not any('ruolo' in y for y in v['giocatori'])
+                assert ('parlo' in v) == (p.regole['dove'] == 'distanza') and not (v.get('parlo') and (p.fase in ('notte', 'visioni') or not x.vivo and p.fase != 'fine'))
             att = p.attesi()
             if not att and p.fase == 'notte': scorri(p); continue
             if not att: p.avanti(); continue
@@ -617,6 +625,108 @@ class Rete(unittest.TestCase):
                 await x.send_json(dict(t='indica', id=g[4].id, passo=p.passo)); await a.send_json(dict(t='indica', id=g[5].id, passo=p.passo - 1)); await vuota(); self.assertEqual(p.indicati, {g[0].id: g[4].id})
         self.prova(giro)
 
+    def test_le_copie_vanno_a_pochi_e_a_ogni_fase_a_tutti(self):
+        import asyncio, server
+        async def giro(c):
+            p, g = crea('lupo', 'lupo', *['contadino'] * 4); server.stanze[p.codice] = p; fili, copie = [], Counter()
+            async def ascolta(i, ws):
+                async for m in ws:
+                    if m.json()['t'] == 'salva': copie[i] += 1
+            for i, x in enumerate(g):
+                ws = await c.ws_connect('/ws'); await ws.send_json(dict(t='torna', brevi=True, codice=p.codice, token=x.token)); await self.fino_a(ws, 'stato'); fili.append((ws, asyncio.create_task(ascolta(i, ws))))
+            await asyncio.sleep(.7); self.assertEqual([copie[i] for i in range(6)], [1] * 6)  # chi arriva ne ha subito una
+            copie.clear(); await fili[4][0].send_json(dict(t='scegli', passo=p.passo, id=p.azione(g[4])['bersagli'][0])); await asyncio.sleep(1); self.assertFalse(copie); await asyncio.sleep(2.5); self.assertEqual(set(copie), {0, 1})
+            copie.clear(); p.fase = 'visioni'; await server.diffondi(p); await asyncio.sleep(.7); self.assertEqual([copie[i] for i in range(6)], [1] * 6)
+            copie.clear(); await server.metti_in_salvo(p, tutti=True); await asyncio.sleep(.2); self.assertEqual([copie[i] for i in range(6)], [1] * 6)
+            for ws, t in fili: await ws.close(); await t
+        self.prova(giro)
+
+    def test_a_chi_non_cambia_niente_non_arriva_niente(self):
+        import asyncio, server
+        async def giro(c):
+            async with c.ws_connect('/ws') as a, c.ws_connect('/ws') as b:
+                await a.send_json(dict(t='crea', brevi=True, nome='Ada')); io = await self.fino_a(a, 'benvenuto'); s = (await self.fino_a(a, 'stato'))['s']
+                await b.send_json(dict(t='entra', brevi=True, nome='Bea', codice=io['codice'])); self.assertEqual(len((await self.fino_a(b, 'stato'))['s']['giocatori']), 2)
+                m = await self.fino_a(a, 'cambia'); self.assertIn('giocatori', m['s']); self.assertNotIn('regole', m['s']); self.assertEqual(m['via'], [])
+                while True:
+                    try: await asyncio.wait_for(b.receive_json(), .6)
+                    except asyncio.TimeoutError: break
+                await b.send_json(dict(t='avanti', passo=-1)); self.assertEqual(set((await self.fino_a(b, 'cambia'))['s']), {'adesso'})  # a chi tocca si risponde sempre
+                with self.assertRaises(asyncio.TimeoutError): await asyncio.wait_for(self.fino_a(a, 'cambia'), .5)
+        self.prova(giro)
+
+    def test_difese_del_server(self):
+        import server
+        from aiohttp import WSServerHandshakeError
+        async def giro(c):
+            r = await c.get('/'); h = r.headers
+            for k in ('X-Content-Type-Options', 'X-Frame-Options', 'Strict-Transport-Security', 'Permissions-Policy', 'Content-Security-Policy', 'Cross-Origin-Resource-Policy'): self.assertIn(k, h)
+            self.assertIn('noindex', h['X-Robots-Tag']); self.assertIn("frame-ancestors 'none'", h['Content-Security-Policy']); self.assertNotIn("'unsafe-inline'", h['Content-Security-Policy'].split('style-src')[0])
+            self.assertNotRegex(await r.text() + (server.PUB / 'app.js').read_text('utf8'), r'\son(click|error|load)="')  # la pagina non li eseguirebbe
+            for che in ('media-src', 'img-src'): self.assertRegex(h['Content-Security-Policy'], che + r" 'self' data: blob:")  # il silenzio che sblocca la musica, le foto appena scattate
+            casa = str(c.make_url('/')).rstrip('/')
+            async with c.ws_connect('/ws', headers={'Origin': casa}) as ws:
+                for brutto in ('[' * 50000, '[1]', '"x"', '{"t":"crea","nome":{"a":1},"foto":5}', '{"t":["x"]}', 'null'): await ws.send_str(brutto)
+                await ws.send_json(dict(t='ping')); await self.fino_a(ws, 'pong')  # niente l'ha buttato giù
+            for altro in ('https://altrove.example', 'null'):
+                with self.assertRaises(WSServerHandshakeError) as e: await c.ws_connect('/ws', headers={'Origin': altro})
+                self.assertEqual(e.exception.status, 403)
+            for via in ('/static/../server.py', '/static/%2e%2e/server.py', '/static/..%2fserver.py', '/audio/%2e%2e/%2e%2e/.env', '/.env', '/.git/config', '/server.py'): self.assertIn((await c.get(server.web.Request and __import__('yarl').URL(via, encoded=True))).status, (400, 404), via)
+            js = await c.get('/static/app.js', headers={'Accept-Encoding': 'gzip'}); self.assertEqual(js.headers['Content-Encoding'], 'gzip'); self.assertEqual(await js.read(), (server.PUB / 'app.js').read_bytes())
+            self.assertIn('immutable', (await c.get('/api/ruoli' + server.prepara_ruoli()[1])).headers['Cache-Control']); self.assertEqual((await c.get('/api/ruoli')).headers['Cache-Control'], 'no-cache')
+        self.prova(giro)
+
+    def test_codici_a_caso_e_tetto_di_traffico(self):
+        import server
+        async def giro(c):
+            h = {'CF-Connecting-IP': '9.9.9.9'}; veri = [(await (await c.get(f'/api/stanza/Z{i:03}', headers=h)).json()) for i in range(41)]
+            self.assertEqual(veri[39], {'esiste': False}); self.assertIn('errore', veri[40])
+            async with c.ws_connect('/ws', headers=h) as ws: await ws.send_json(dict(t='entra', nome='Ada', codice='ZZZZ')); self.assertEqual((await ws.receive_json())['t'], 'errore')
+            self.assertEqual(await (await c.get('/api/stanza/ZZZZ', headers={'CF-Connecting-IP': '8.8.8.8'})).json(), {'esiste': False})  # gli altri non ne risentono
+            a, b = ({'CF-Connecting-IP': f'2001:db8:1:2::{x}'} for x in (1, 2)); self.assertEqual(*(server.chi_chiama(type('R', (), dict(headers=x, remote=''))) for x in (a, b)))  # una casa sola, tanti indirizzi
+            server.altrove['app.js'] = 'https://altrove.example/app.js'; server.speso['7.7.7.7'] = server.AL_GIORNO + 1; h = {'CF-Connecting-IP': '7.7.7.7'}
+            r = await c.get('/static/app.js', headers=h, allow_redirects=False); self.assertEqual((r.status, r.headers['Location']), (302, 'https://altrove.example/app.js')); self.assertEqual((await c.get('/', headers=h)).status, 429); self.assertEqual((await c.get('/')).status, 200)
+            self.assertGreater(server.speso['127.0.0.1'], 2000); self.assertEqual(await (await c.get('/robots.txt')).text(), 'User-agent: *\nAllow: /$\nDisallow: /\n')
+        try: self.prova(giro)
+        finally: server.sbagli.clear(); server.speso.clear()
+
+    def test_a_distanza_si_sente_solo_chi_puo_parlare(self):
+        import asyncio, server
+        async def giro(c):
+            p, g = crea('lupo', 'veggente', *['contadino'] * 4); server.stanze[p.codice] = p; fili = []
+            for x in g[:3]: ws = await c.ws_connect('/ws'); fili.append(ws); await ws.send_json(dict(t='torna', brevi=True, codice=p.codice, token=x.token)); await self.fino_a(ws, 'stato')
+            a, b, x = fili
+            async def arriva(ws, t, entro=.5):
+                try: return await asyncio.wait_for(self.fino_a(ws, t), entro)
+                except asyncio.TimeoutError: return None
+            # nella stessa stanza niente segnali, niente voci, e l'audio resta a chi conduce
+            await a.send_json(dict(t='segnale', a=g[1].id, d=dict(ciao='x'))); await a.send_json(dict(t='parla', su=True)); await a.send_json(dict(t='ponti')); self.assertIsNone(await arriva(b, 'segnale')); self.assertIsNone(await arriva(a, 'ponti')); self.assertFalse(server.parlano)
+            p.regole['dove'] = 'distanza'; await server.diffondi(p); self.assertTrue((await arriva(b, 'cambia'))['s']['narr']['voci'][0]['clip'])
+            await a.send_json(dict(t='ponti')); self.assertIn('stun:', (await arriva(a, 'ponti'))['ponti'][0]['urls'][0])
+            await a.send_json(dict(t='segnale', a=g[1].id, d=dict(ciao='x'))); self.assertEqual(await arriva(b, 'segnale'), dict(t='segnale', da=g[0].id, d=dict(ciao='x')))
+            for d in ('testo', None, dict(o='x' * 9001), ['x']): await a.send_json(dict(t='segnale', a=g[1].id, d=d))
+            for chi in ('boh', None, g[0].id, ['x']): await a.send_json(dict(t='segnale', a=chi, d=dict(ciao='x')))
+            self.assertIsNone(await arriva(b, 'segnale')); self.assertIsNone(await arriva(a, 'segnale', .1))
+            # di notte si tace; di giorno parlano i vivi; un morto non si sente mai, e al tramonto si spengono tutti
+            await a.send_json(dict(t='parla', su=True)); self.assertEqual((await arriva(b, 'parla'))['chi'], [])
+            p.fase = 'giorno'; p.scadenza = p.ora() + 60; await server.diffondi(p); g[2].vivo = False
+            await x.send_json(dict(t='parla', su=True)); self.assertEqual((await arriva(b, 'parla'))['chi'], [])
+            await a.send_json(dict(t='parla', su=True)); self.assertEqual((await arriva(b, 'parla'))['chi'], [g[0].id]); await b.send_json(dict(t='parla', su=True)); self.assertEqual([(await arriva(x, 'parla'))['chi'] for _ in range(3)], [[], [], [g[0].id]]); self.assertEqual((await arriva(x, 'parla'))['chi'], [g[0].id, g[1].id])
+            await b.close(); self.assertEqual((await arriva(x, 'parla'))['chi'], [g[0].id]); p.fase = 'notte'; await server.diffondi(p); self.assertEqual((await arriva(x, 'parla'))['chi'], [])
+            await a.close(); await x.close()
+        try: self.prova(giro)
+        finally: server.parlano.clear()
+
+    def test_presentazione_aggiornata(self):
+        import subprocess
+        from strumenti import presentazione as pr
+        casa = Path(pr.CASA); mappa = (casa / 'sitemap.xml').read_text('utf8'); prima = {x: (casa / x / 'index.html').read_bytes() for x in ('', 'en', 'regole')}
+        pr.presentazione('it'); pr.presentazione('en'); pr.regole()
+        for x, v in prima.items():
+            self.assertEqual((casa / x / 'index.html').read_bytes(), v, 'lancia: python strumenti/presentazione.py'); t = v.decode(); self.assertIn(f'<loc>{pr.SITO}{x and x + "/"}</loc>', mappa)
+            self.assertIn(f'rel="canonical" href="{pr.SITO}{x and x + "/"}"', t); self.assertNotIn('noindex', t); json.loads(re.search(r'ld\+json">(.*?)</script>', t)[1])
+            for u in re.findall(r'(?:href|src)="(?!https?:|#)([^"?]+)"', t): self.assertTrue((casa / x / u).resolve().exists(), (x, u))
+
     def test_un_villaggio_fermo_si_addormenta_e_si_risveglia(self):
         import asyncio, server, time
         async def giro(c):
@@ -639,7 +749,7 @@ class Rete(unittest.TestCase):
             server.stanze.clear(); server.MASSIMO = 1
             async with c.ws_connect('/ws') as a: await a.send_json(dict(t='crea', nome='Ada')); await a.receive_json(); self.assertEqual(await crea_da('4.4.4.4'), 'errore')  # ma mai uno dove c'è gente
             async with c.ws_connect('/ws') as a:
-                for _ in range(200): await a.send_json(dict(t='ping'))
+                for _ in range(260): await a.send_json(dict(t='ping'))
                 while not (m := await a.receive()).type.name.startswith('CLOS'): self.assertEqual(m.json()['t'], 'pong')
         vero = server.MASSIMO
         try: self.prova(giro)

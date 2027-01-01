@@ -1,7 +1,8 @@
 'use strict'
 const $ = s => document.querySelector(s), app = $('#app')
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
-const casa = document.documentElement.dataset, IMG = casa.cartella || '/static/img/', EDIZIONE = casa.img || '?0', ICONE = casa.icone || '/static/icone.svg'  // le impronte le scrive il server: cambiano solo quando cambia un file
+let ICONE = document.documentElement.dataset.icone || '/static/icone.svg'
+const casa = document.documentElement.dataset, IMG = casa.cartella || '/static/img/', EDIZIONE = casa.img || '?0'  // le impronte le scrive il server: cambiano solo quando cambia un file
 const nomeDi = c => { const v = c.split('-')[1]; return v[0].toUpperCase() + v.slice(1) }  // il personaggio di una carta: «lupo-aldrico» è Aldrico
 const SALVA = 'lupus-in-fabula'
 // voci, musica e carte possono arrivare da GitHub Pages (vedi DEPOSITO in server.py). Al primo che non arriva, da lì in poi si chiede tutto al nostro server
@@ -10,7 +11,7 @@ const qui = u => { if (!lontano(u)) return u; const r = u.slice(LONTANO.length);
 const dove = u => dove.rotto ? qui(u) : u
 const guasto = u => lontano(u) && (dove.rotto = navigator.onLine !== false, true)
 const immagine = n => dove(`${IMG}${n}.webp${EDIZIONE}`)
-addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && guasto(im.src)) { e.stopImmediatePropagation(); im.src = qui(im.src) } }, true)
+addEventListener('error', e => { const im = e.target; if (im.tagName !== 'IMG') return; if (guasto(im.src)) im.src = qui(im.src); else if (im.parentNode?.className === 'rit') im.remove() }, true)  // senza la foto resta l'iniziale
 let RUOLI = {}, EFFETTI = {}, LONTANI = {}, CADUTE = [], MUSICA = {}, REGOLE = {}, CARTE = []
 let S = null, noi = {}, ws = null, attesa = 0, scarto = 0
 let pag = { nome: 'casa' }       // schermate prima di entrare in un villaggio
@@ -27,7 +28,7 @@ const memoria = {
 }
 const invia = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else avvisa('Un attimo. Mi sto ricollegando.', 'luna') }
 const mossa = m => invia({ ...m, passo: S.passo })
-let tentativi = 0
+let tentativi = 0, intero = {}
 
 // dopo lo schermo bloccato una linea può sembrare viva ed essere morta, soprattutto su iPhone: la si saggia, e se tace si ricomincia
 function saggia(quanto = 6000) {
@@ -38,12 +39,12 @@ function saggia(quanto = 6000) {
 setInterval(saggia, 25000)  // tiene anche sveglio il server online
 
 function collega(primo) {
-  clearTimeout(attesa); clearTimeout(saggia.t); clearTimeout(collega.t)
+  clearTimeout(attesa); clearTimeout(saggia.t); clearTimeout(collega.t); Radio.smetti()
   if (ws) { ws.onclose = ws.onmessage = null; ws.close() }
   const w = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`)
   linea(false)
   collega.t = setTimeout(() => { if (w.readyState === 0) w.close() }, 9000)
-  w.onopen = () => w.send(JSON.stringify(primo || { t: 'torna', ...memoria.leggi(), copia: memoria.copia(), muta: voce.muta }))
+  w.onopen = () => w.send(JSON.stringify({ brevi: true, ...primo || { t: 'torna', ...memoria.leggi(), copia: memoria.copia(), muta: voce.muta } }))
   w.onmessage = e => { clearTimeout(saggia.t); ricevi(JSON.parse(e.data)) }
   w.onclose = () => {
     if (ws !== w) return
@@ -64,6 +65,12 @@ document.addEventListener('visibilitychange', risveglio); addEventListener('page
 
 function ricevi(m) {
   if (m.t === 'salva') return memoria.copia(m.copia)
+  if (m.t === 'segnale') return Radio.segnale(m.da, m.d)
+  if (m.t === 'ponti') return Radio.ponti(m.ponti)
+  if (m.t === 'parla') return Radio.parlano(m.chi)
+  // dopo il primo stato arrivano solo i cambiamenti: si ricompone qui, e da qui in poi è uno stato come gli altri
+  if (m.t === 'cambia') { const { via } = m; m = { t: 'stato', s: { ...intero, ...m.s } }; for (const k of via) delete m.s[k] }
+  if (m.t === 'stato') intero = m.s
   if (m.t === 'benvenuto') { noi = m; linea(true); memoria.scrivi({ codice: m.codice, token: m.token }); if (sel && S?.azione?.tipo === 'sbrana') mossa({ t: 'indica', id: sel }); history.replaceState(null, '', '/?v=' + m.codice); tieniSveglio(); if (m.foto_persa || scattata) invia({ t: 'foto', foto: memoria.io().foto }); scattata = false }
   if (m.t === 'errore' || m.t === 'avviso') avvisa(m.testo)
   // nessuno gioca da un pezzo: ci si stacca, e lo schermo può spegnersi. Il villaggio resta qui, e si sveglia con un tocco
@@ -79,13 +86,14 @@ function ricevi(m) {
     if ($('#carta-aperta .termina') && !chiudere()) chiudiCarta()  // intanto è finita da sola, o conduce un altro
     if (S.io.carta && S.io.carta !== prima?.io.carta) GL3.prepara(S.io.carta)  // la mia carta è pronta prima che la giri
     if (S.fase === 'ruoli' && nuova) setTimeout(() => S?.io.ruolo && Rito.prepara(S.io.ruolo, S.regole.notte === 'insieme' ? 'luna' : ''), 1200)
-    const m_ = memoria.leggi(), conduco = capo() && S.fase !== 'lobby'; if (m_ && !!m_.conduco !== conduco) memoria.scrivi({ ...m_, conduco })
-    // ogni suono esce da un telefono solo, quello di chi conduce: gli altri restano muti, sempre
-    if (S.pausa || !capo()) voce.silenzio()
-    else if (prima && (S.narr.n > prima.narr.n || prima.pausa || S.fase === 'notte' && prima.host !== S.host)) voce.narra(S)
+    const m_ = memoria.leggi(), conduco = suona() && S.fase !== 'lobby'; if (m_ && !!m_.conduco !== conduco) memoria.scrivi({ ...m_, conduco })
+    if (prima?.fase === 'lobby' && S.fase === 'lobby' && S.regole.dove !== prima.regole.dove) avvisa(lontani() ? 'Ora si gioca a distanza. Il narratore parla da ogni telefono.' : 'Di nuovo nella stessa stanza. Suona solo il telefono di chi conduce.', lontani() ? 'microfono' : 'trullo')
+    // nella stessa stanza ogni suono esce da un telefono solo, quello di chi conduce: gli altri restano muti, sempre
+    if (S.pausa || !suona()) voce.silenzio()
+    else if (prima && (S.narr.n > prima.narr.n || prima.pausa || S.fase === 'notte' && prima.host !== S.host && !lontani())) voce.narra(S)
     else voce.sfondo()
     if (S.sospesa && prima && !prima.sospesa) navigator.vibrate?.([200, 120, 200])  // chi ha gli occhi chiusi non vede che tutto si è fermato
-    voce.muta = false; if (capo() && !scorta.size) for (const u of CADUTE) { const p = carica(u); p.then(() => scorta.set(u, p), () => { }) }
+    voce.muta = false; if (suona() && !scorta.size) for (const u of CADUTE) { const p = carica(u); p.then(() => scorta.set(u, p), () => { }) }
     const ora = conteggio(S), poco = conteggio(prima)
     cresciuti = nuova ? [] : Object.keys(ora).filter(i => ora[i] > (poco[i] || 0))
     if (cresciuti.length && S.fase === 'voto' && !voce.parla) voce.effetto('tocco', voce.b)
@@ -152,7 +160,7 @@ class Canale {
 const voce = {
   a: new Canale(), e: new Canale(), b: new Canale(), m: new Audio(), pronta: false, parla: false, scena: null, punto: {},
   pref: { voce: null, effetti: null, musica: null, vol: .85, ...(() => { try { return JSON.parse(localStorage.getItem(SALVA + '-audio')) } catch { } })() },
-  si(cosa) { return !!S && capo() && (this.pref[cosa] ?? true) },
+  si(cosa) { return !!S && suona() && (this.pref[cosa] ?? true) },
   get attiva() { return ['voce', 'effetti', 'musica'].some(c => this.si(c)) },
   salva() { try { localStorage.setItem(SALVA + '-audio', JSON.stringify(this.pref)) } catch { } },
   // i telefoni permettono l'audio solo dopo un tocco. iPhone lo vuole quando il dito si alza: si riprova finché riesce
@@ -168,7 +176,7 @@ const voce = {
     }).catch(() => { })
   },
   // i telefoni degli altri non zittiscono la musica che stanno già ascoltando; quello di chi conduce si sente anche con la levetta del silenzioso
-  sessione() { const t = this.attiva ? 'playback' : 'ambient'; try { if (navigator.audioSession.type !== t) navigator.audioSession.type = t } catch { } },
+  sessione() { const t = Radio.mic ? 'play-and-record' : this.attiva ? 'playback' : 'ambient'; try { if (navigator.audioSession.type !== t) navigator.audioSession.type = t } catch { } },
   // chi conduce ha perso la linea: è il suo telefono a dirlo, con due frasi tenute da parte. Al ritorno il server riprende da dove si era
   caduta() {
     if (!S || !capo() || ['lobby', 'fine'].includes(S.fase) || S.pausa) return
@@ -209,8 +217,9 @@ const voce = {
   livello() {  // dove si può, la musica si abbassa ancora quando parla il narratore; altrove resta sotto la voce da sola
     if (!this.scena) return
     clearInterval(this.f)
-    if (this.regolabile === false) { if (this.m.paused) this.m.play().catch(() => { }); return }
-    const meta = this.pref.vol * (this.parla ? .6 : 1)
+    const zitti = lontani() && Radio.stato.voci.length  // qualcuno ha la parola
+    if (this.regolabile === false) { if (Radio.parlo) this.m.pause(); else if (this.m.paused) this.m.play().catch(() => { }); return }
+    const meta = this.pref.vol * (zitti || Radio.parlo ? .3 : this.parla ? .6 : 1)
     if (this.m.paused) { this.m.volume = 0; this.m.play().catch(() => { }) }
     this.f = setInterval(() => { const d = meta - this.m.volume; if (Math.abs(d) < .02) { this.m.volume = meta; clearInterval(this.f) } else this.m.volume = Math.max(0, Math.min(1, this.m.volume + d * .2)) }, 60)
   },
@@ -245,10 +254,12 @@ for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(
 // ---------- pezzi ----------
 const g = id => S.giocatori.find(x => x.id === id)
 const capo = () => S.host === S.io.id
+const lontani = () => S?.regole.dove === 'distanza', suona = () => capo() || lontani()  // a distanza ogni telefono racconta per sé
 const nomi = ids => ids.map(i => esc(g(i).nome)).join(', ')
 const pari = n => n === 1 ? '1 voto' : n + ' voti'
 const SEGNI = {
   trullo: '<path d="M12 6L4.500 14.500h15zM12 6V4.200M6.500 14.500V20.500h11v-6M10 20.500v-2.300a2 2 0 0 1 4 0v2.300"/><circle cx="12" cy="3" r="1.100"/>', attento: '<path d="M12 4.500v10M12 19.200v.3"/>',
+  microfono: '<path d="M12 3.500a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500v3"/>',
   luna: '<path d="M20 14.6A8.6 8.6 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6z"/>', sole: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>',
   alba: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4.8 10.2l1.9 1.9M19.2 10.2l-1.9 1.9"/>', fuoco: '<path d="M12 21c-4 0-6.6-2.7-6.6-6.2 0-3.2 2.2-4.8 3.2-7.4.4 1.4 1.1 2.2 2 2.7C10.4 7 11.6 4.6 14 3c-.2 3 4.6 6 4.6 11.3 0 4-2.7 6.7-6.6 6.7z"/>',
   true: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', false: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/>',
@@ -267,14 +278,14 @@ const sigillo = (r, c = '') => `<span class="sig ${parte(r)} ${c}" role="img" ar
 const TINTE = ['#a8323c', '#1f7f7c', '#7a45a8', '#c25a26', '#2d63ba', '#3b8db0', '#3f7f42', '#ad7f1f', '#7c882a', '#b23a86', '#8d5b3b', '#5d6f84', '#cf7489', '#4a40a6', '#4aa583', '#6d2b48', '#b99a63', '#27495f']
 const ritratto = dentro => `<span class="rit">${dentro}</span>`
 const faccia = x => x.foto ? `/foto/${S.codice}/${x.foto}.jpg` : x.volto ? immagine('ritratto-' + x.volto) : ''
-const rit = (x, dentro = '') => ritratto((x.volto ? '' : `<i style="--t:${TINTE[x.tinta]}"><b>${esc([...x.nome][0].toUpperCase())}</b></i>`) + (faccia(x) ? `<img src="${faccia(x)}" alt="" decoding="sync" onerror="this.remove()">` : '') + dentro)
+const rit = (x, dentro = '') => ritratto((x.volto ? '' : `<i style="--t:${TINTE[x.tinta]}"><b>${esc([...x.nome][0].toUpperCase())}</b></i>`) + (faccia(x) ? `<img src="${faccia(x)}" alt="" decoding="sync">` : '') + dentro)
 const sagoma = `<i style="--t:#2b4468"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="41" r="16"/><path d="M8 101c0-24 14-34 32-34s32 10 32 34z"/></svg></i><span class="corona">${seg('macchina')}</span>`
 const conteggio = s => s?.conta || {}  // i voti in piazza
 const voti = (id, n) => n ? `<span class="piu ${cresciuti.includes(id) ? 'su' : ''}" aria-label="${pari(n)}">+${n}</span>` : ''
-const persona = (x, o = {}) => `<${o.a ? 'button' : 'div'} class="p ${o.c || ''}" ${o.stile ? `style="${o.stile}"` : ''} ${o.a ? `data-a="${o.a}" data-id="${x.id}"` : ''} ${o.a === 'sel' ? `aria-pressed="${sel === x.id}"` : ''} ${o.fermo ? 'disabled' : ''}>${rit(x, o.d)}<span class="nome">${o.tu && x.id === S.io.id ? 'Tu' : esc(x.nome)}</span></${o.a ? 'button' : 'div'}>`
+const persona = (x, o = {}) => `<${o.a ? 'button' : 'div'} class="p ${o.c || ''}" ${o.stile ? `style="${o.stile}"` : ''} ${o.a ? `data-a="${o.a}" data-id="${x.id}"` : ''} ${o.a === 'sel' ? `aria-pressed="${sel === x.id}"` : ''} ${o.fermo ? 'disabled' : ''} ${lontani() ? `data-chi="${x.id}"` : ''}>${rit(x, o.d)}<span class="nome">${o.tu && x.id === S.io.id ? 'Tu' : esc(x.nome)}</span></${o.a ? 'button' : 'div'}>`
 const mini = (c, dentro = '') => `<span class="mini"><img src="${immagine('mini-' + c)}" alt="" loading="lazy">${dentro}</span>`
 const compagni = () => S.io.compagni?.length ? `<div class="compagni">${S.io.compagni.map(c => persona(g(c.id), { d: sigillo(c.ruolo) })).join('')}</div>` : ''
-const suono = () => capo() ? `<button class="tondo" data-a="suono" aria-label="Voce, suoni e musica">${seg(!!voce.attiva)}</button>` : ''
+const suono = () => suona() ? `<button class="tondo" data-a="suono" aria-label="Voce, suoni e musica">${seg(!!voce.attiva)}</button>` : ''
 const fregio = segno => `<span class="fregio" aria-hidden="true"><svg viewBox="0 0 92 14"><use href="#ramo"/></svg>${segno ? seg(segno) : '<i></i>'}<svg viewBox="0 0 92 14"><use href="#ramo"/></svg></span>`
 const chiudere = () => capo() && !['lobby', 'fine'].includes(S.fase)
 const barra = (segno, t, s = '') => `<header class="barra insegna">${chiudere() ? `<button class="tondo esce" data-a="termina" aria-label="Termina la partita">${seg('uscita')}</button>` : ''}<div><small>${s || '&nbsp;'}</small><b>${esc(t)}</b>${fregio(segno)}</div>${suono()}</header>`
@@ -291,7 +302,7 @@ const link = (t, a) => `<button class="link" data-a="${a}">${t}</button>`
 // in basso c'è sempre la propria carta, da sollevare tenendo premuto, e una sola azione principale
 const mia = () => S.io.ruolo ? `<button class="mia" data-tieni="carta" aria-label="Tieni premuto per vedere la tua carta">${mini('retro')}</button>` : ''
 const dock = (azione, sotto = '', carta = true) => `<div class="dock"><div class="riga">${carta ? mia() : ''}<div class="fare">${azione}</div></div>${sotto}</div>`
-const oltretomba = () => S.io.vivo || S.fase === 'fine' ? '' : `<div class="oltre">${seg('lapide')}<p>${S.regole.morti === 'guardano' ? 'Sei nell’oltretomba: guarda, e non parlare con i vivi.' : 'Sei nell’oltretomba. Di giorno voti ancora, ma non al ballottaggio.'}</p></div>`
+const oltretomba = () => S.io.vivo || S.fase === 'fine' ? '' : `<div class="oltre">${seg('lapide')}<p>${S.regole.morti === 'guardano' ? 'Sei nell’oltretomba: guarda, e non parlare con i vivi.' : 'Sei nell’oltretomba. Di giorno voti ancora, ma non al ballottaggio.'}${lontani() ? ' Senti tutti, ma nessuno sente te.' : ''}</p></div>`
 const conduce = etichetta => capo() ? bott(etichetta, 'avanti') : g(S.host)?.online ? `<p class="nota">Va avanti ${esc(g(S.host).nome)}, che conduce.</p>` : bott(`Conduci tu: ${esc(g(S.host)?.nome || 'chi conduceva')} è fuori`, 'comando', { c: 'pietra' })
 const aspetta = () => {
   if (!g(S.host)?.online && !capo()) return conduce('')
@@ -302,7 +313,7 @@ const lumini = () => `<div class="lumini" role="img" aria-label="${S.pronti} di 
 
 // ogni schermata dice che ora è nel villaggio e a che altezza sta l'orizzonte
 let vista = {}
-const alto = () => document.documentElement.clientHeight
+const alto = () => document.documentElement.clientHeight - (document.body.classList.contains('a-voce') ? 73 : 0)  // in fondo c'è il tasto per parlare
 const quota = () => `style="--orizzonte:${vista.orizzonte}px"`
 const cielo = (ora, quota, min, max, astro) => { vista = { ora, orizzonte: Math.round(Math.max(min, Math.min(max, alto() * quota))), astro }; return vista.orizzonte }
 
@@ -370,7 +381,7 @@ const prima = {
 const orario = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 const quanti = r => r === 'contadino' ? S.contadini : S.comp[r]
 const cartaDi = r => CARTE.find(c => c.ruolo === r)?.file || 'retro'
-const GRUPPI = { 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
+const GRUPPI = { 'Dove siete': ['dove'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
 const schede = {
   gente() {
     const io = capo(), posti = Math.max(0, 5 - S.giocatori.length)
@@ -378,7 +389,7 @@ const schede = {
       <p class="indirizzo">${esc((noi.indirizzo || '').replace(/^https?:\/\//, '')).replace(/\./g, '<wbr>.')}</p></section>
     <h2>${S.giocatori.length === 1 ? 'Per ora ci sei solo tu' : S.giocatori.length + ' nel villaggio'}</h2>
     <div class="griglia quattro">${S.giocatori.map(x => persona(x, { c: x.online ? '' : 'via', a: x.id === S.io.id ? 'mia-faccia' : io ? 'espelli' : '', d: x.id === S.host ? `<span class="corona" role="img" aria-label="Conduce">${seg('corona')}</span>` : '' })).join('')}${'<div class="p vuoto"><span class="rit"></span><span class="nome">Libero</span></div>'.repeat(posti)}</div>
-    <p class="nota">Tocca la tua faccia per cambiarla${io && S.giocatori.length > 1 ? ', o un giocatore per farlo uscire' : ''}.</p>${link('Lascia il villaggio', 'esci')}`
+    <p class="nota">Tocca la tua faccia per cambiarla${io && S.giocatori.length > 1 ? ', o un giocatore per farlo uscire' : ''}.</p>${io ? link(lontani() ? 'Siete nella stessa stanza?' : 'Siete lontani? Giocate a distanza', 'distanza') : ''}${link('Lascia il villaggio', 'esci')}`
   },
   mazzo() {
     const io = capo(), conta = (t, v, a, m, p) => `<div class="conta"><span>${t}</span>${io ? `<button data-a="${a}" data-id="-1" aria-label="${m}">−</button>` : ''}<b>${v}</b>${io ? `<button data-a="${a}" data-id="1" aria-label="${p}">+</button>` : ''}</div>`
@@ -544,6 +555,7 @@ const attesaHtml = (t, s) => {
 }
 
 function disegna(nuova) {
+  Radio.aggiorna()
   const sosta = !!S?.sospesa && !!S.pausa, buio = !!S && !sosta && !rituale && ['chiusi', 'fatto'].includes(S.occhi), html = S ? sosta ? ferma() : fasi[S.fase]() : prima[pag.nome]()
   if (tiene) { disegna.dopo = true; return }  // mai cambiare schermo sotto il dito
   if (html === disegna.html && !(nuova && !buio && !rituale)) return rito()
@@ -562,7 +574,7 @@ function disegna(nuova) {
   if (fuoco && $('#' + fuoco)) { const c = $('#' + fuoco); c.focus(); c.setSelectionRange?.(99, 99) }
   if (riga) $('.striscia')?.scrollTo(riga, 0)
   if (!nuova) scrollTo(0, y)
-  Carta3D.monta(app); rito()
+  Carta3D.monta(app); rito(); Radio.segna()
   orologio()
 }
 // il medaglione sta dove la schermata gli ha lasciato il posto, e guarda verso la persona scelta
@@ -640,7 +652,8 @@ async function cerca(codice) {
   if (codice.length !== 4) return avvisa('Il codice ha quattro lettere. Lo vede chi ha creato il villaggio.')
   try {
     const r = await (await fetch('/api/stanza/' + encodeURIComponent(codice))).json()
-    if (!r.esiste) { avvisa(`Nessun villaggio ${codice}. Controlla le lettere.`); pag = { nome: 'codice', codice, errato: true } }
+    if (r.errore) avvisa(r.errore)
+    else if (!r.esiste) { avvisa(`Nessun villaggio ${codice}. Controlla le lettere.`); pag = { nome: 'codice', codice, errato: true } }
     else pag = { nome: 'chi', codice, presi: r.nomi, assenti: r.iniziata ? r.assenti : null, ...ricordo() }
   } catch { avvisa('Il villaggio non risponde. Controlla la connessione e riprova.') }
   disegna(true); if (pag.errato) { pag.errato = false; const c = $('#codice'); c.classList.add('errato'); c.oninput = () => c.classList.remove('errato') }
@@ -652,9 +665,10 @@ async function inquadra(file) {
   const im = new Image(), u = URL.createObjectURL(file)
   try {
     await new Promise((si, no) => { im.onload = si; im.onerror = no; im.src = u })
-    const L = im.naturalWidth, A = im.naturalHeight, h = Math.min(A, L * 1.25) * .88, w = h * .8, c = Object.assign(document.createElement('canvas'), { width: 400, height: 500 })
-    c.getContext('2d').drawImage(im, (L - w) / 2, Math.max(0, Math.min(A - h, A * (A > L ? .45 : .5) - h / 2)), w, h, 0, 0, 400, 500)
-    for (const q of [.85, .72, .5]) { const d = c.toDataURL('image/jpeg', q); if (d.length < 110000) return d }
+    const L = im.naturalWidth, A = im.naturalHeight, h = Math.min(A, L * 1.25) * .88, w = h * .8, c = Object.assign(document.createElement('canvas'), { width: 320, height: 400 })
+    c.getContext('2d').drawImage(im, (L - w) / 2, Math.max(0, Math.min(A - h, A * (A > L ? .45 : .5) - h / 2)), w, h, 0, 0, 320, 400)
+    // WebP pesa un terzo in meno, ma Safari non lo sa scrivere e risponde con un PNG
+    for (const q of [.8, .65, .45]) { const w = c.toDataURL('image/webp', q), d = w.startsWith('data:image/webp') ? w : c.toDataURL('image/jpeg', q); if (d.length < 60000) return d }
   } finally { URL.revokeObjectURL(u) }
   throw Error('foto')
 }
@@ -666,6 +680,8 @@ $('#scatto').addEventListener('change', async e => {
   if (ws?.readyState === 1) invia({ t: 'foto', foto }); else scattata = true  // mentre la fotocamera era aperta può essere caduta la linea: parte al ritorno
 })
 const fai = {
+  distanza() { invia({ t: 'regola', chiave: 'dove', valore: lontani() ? 'insieme' : 'distanza' }) },
+  'chiudi-carta'() { chiudiCarta() },
   riparti() { collega(); setTimeout(() => { if (!S && pag.nome === 'bentornato') { pag.sveglia = true; disegna() } }, 2500) },
   casa() { pag = { nome: 'casa' }; history.replaceState(null, '', '/'); disegna(true) },
   'vai-crea'() { pag = { nome: 'chi', ...ricordo() }; disegna(true); scrollTo(0, 0) },
@@ -691,6 +707,7 @@ const fai = {
   info() {
     foglio(`<div class="pannello info"><h2>Privacy e crediti</h2><p><b>Nomi e foto restano nel villaggio.</b> Li vede solo chi ha il codice. Stanno nella memoria del server, mai su disco, e si cancellano quando il villaggio chiude: al più tardi sei ore dopo l’ultima mossa. Fotografa solo te, o chi è d’accordo.</p>
       <p><b>Sul tuo telefono</b> restano il nome, la foto e una copia cifrata della partita, così la volta dopo non ricominci da capo.</p>${link('Cancellali da questo telefono', 'scorda')}
+      <p><b>Se giocate a distanza</b> la voce va direttamente da un telefono all’altro, cifrata, e nessuno la registra. Per trovarsi i telefoni si scambiano l’indirizzo IP, con l’aiuto di Cloudflare: gioca a distanza solo con chi conosci.</p>
       <p><b>Niente iscrizione, pubblicità, cookie o statistiche.</b>${LONTANO ? ' Il gioco è ospitato da Render; voci, musica e carte arrivano da GitHub. Come per ogni sito, vedono l’indirizzo IP di chi si collega.' : ''}</p>
       <p>Lupus in Fabula – Narrator Edition è di Francy02. Musiche di pubblico dominio, personaggi inventati: <a href="https://github.com/Francy02/LupusInFabulaNarratorEdition" target="_blank" rel="noopener">il progetto e tutti i crediti</a>.</p>${bott('Chiudi', 'resta')}</div>`)
   },
@@ -733,8 +750,8 @@ const fai = {
   suono() {
     const o = $('#carta-aperta'), v = voce, riga = (k, t) => `<label class="int"><span>${t}</span><input type="checkbox" data-suono="${k}" ${v.si(k) ? 'checked' : ''}></label>`
     o.className = 'foglio'
-    o.innerHTML = `<div class="pannello"><h2>Voce, suoni e musica</h2><p class="nota">Escono solo da questo telefono, perché conduci tu. Alza il volume, oppure collega una cassa.</p><div class="gruppo">${riga('voce', 'Voce narrante')}${riga('effetti', 'Effetti sonori')}${riga('musica', 'Musica')}
-      <label class="int"><span>Volume della musica</span><input type="range" min="0" max="1" step=".05" value="${v.pref.vol}" data-suono="vol"></label></div>${v.regolabile === false ? '<p class="nota">Su questo telefono il volume si cambia con i tasti: musica e voce sono già in equilibrio.</p>' : ''}<p class="crediti">Musiche di Saint-Saëns, Grieg, Satie, Chopin e Dvořák. Philadelphia Orchestra (1925), United States Marine Band, Musopen (musopen.org), La Pianista, Aya Higuchi, Paul Pitman. Lupi: U.S. Fish &amp; Wildlife Service.</p><button class="bott" onclick="chiudiCarta()">Fatto</button></div>`
+    o.innerHTML = `<div class="pannello"><h2>Voce, suoni e musica</h2><p class="nota">${lontani() ? 'Giocate a distanza: ogni telefono ha il suo suono. Se siete in due nella stessa stanza, lasciane acceso uno solo.' : 'Escono solo da questo telefono, perché conduci tu. Alza il volume, oppure collega una cassa.'}</p><div class="gruppo">${riga('voce', 'Voce narrante')}${riga('effetti', 'Effetti sonori')}${riga('musica', 'Musica')}${lontani() ? riga('voci', 'Voci degli altri') : ''}
+      <label class="int"><span>Volume della musica</span><input type="range" min="0" max="1" step=".05" value="${v.pref.vol}" data-suono="vol"></label></div>${v.regolabile === false ? '<p class="nota">Su questo telefono il volume si cambia con i tasti: musica e voce sono già in equilibrio.</p>' : ''}<p class="crediti">Musiche di Saint-Saëns, Grieg, Satie, Chopin e Dvořák. Philadelphia Orchestra (1925), United States Marine Band, Musopen (musopen.org), La Pianista, Aya Higuchi, Paul Pitman. Lupi: U.S. Fish &amp; Wildlife Service.</p><button class="bott" data-a="chiudi-carta">Fatto</button></div>`
     o.hidden = false
   }
 }
@@ -750,6 +767,7 @@ $('#carta-aperta').addEventListener('input', e => {
   voce.pref[k] = k === 'vol' ? +e.target.value : e.target.checked; voce.salva()
   if (k === 'voce' && !voce.pref.voce) voce.zitta()
   if (k === 'effetti' && !voce.pref.effetti) voce.e.ferma(), voce.b.ferma()
+  if (k === 'voci') return Radio.parlano()
   if (k !== 'vol') voce.scena = null, voce.m.pause()
   voce.sfondo()
 })
@@ -759,8 +777,13 @@ app.addEventListener('keydown', e => { if (e.key === 'Enter') { if (e.target.id 
 app.addEventListener('toggle', e => { if (e.target.dataset?.id) aperti[e.target.dataset.id] = e.target.open }, true)
 
 // ---------- avvio ----------
+// i simboli dei ruoli, presi da GitHub, si copiano nella pagina: un <use> non può pescare da un altro sito. Se non arrivano restano quelli del nostro server
+async function disegni() {
+  if (!casa.disegni) return
+  try { const r = await fetch(casa.disegni, { integrity: casa.firma, signal: AbortSignal.timeout(8000) }); if (!r.ok) return; document.body.insertAdjacentHTML('beforeend', (await r.text()).replace('<svg', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"')); ICONE = '' } catch { }
+}
 ; (async () => {
-  try { const r = await (await fetch('/api/ruoli')).json(); RUOLI = r.ruoli; EFFETTI = r.effetti; LONTANI = r.lontani; CADUTE = r.cadute; MUSICA = r.musica; REGOLE = r.regole; CARTE = r.carte.map(c => ({ ...c, nome: nomeDi(c.file) })) } catch { return avvisa('Il villaggio non risponde. Ricarica la pagina tra qualche secondo.') }
+  try { const r = await (await fetch(casa.ruoli || '/api/ruoli')).json(); await disegni(); RUOLI = r.ruoli; EFFETTI = r.effetti; LONTANI = r.lontani; CADUTE = r.cadute; MUSICA = r.musica; REGOLE = r.regole; CARTE = r.carte.map(c => ({ ...c, nome: nomeDi(c.file) })) } catch { return avvisa('Il villaggio non risponde. Ricarica la pagina tra qualche secondo.') }
   const v = (new URLSearchParams(location.search).get('v') || '').toUpperCase(), m = memoria.leggi()
   if (m && (!v || v === m.codice)) { pag = m.conduco ? { nome: 'bentornato' } : pag; disegna(true); if (!m.conduco) collega() }  // a chi conduce serve un tocco: senza, la voce resterebbe muta
   else if (v.length === 4) cerca(v)  // un indirizzo copiato a metà porta alla prima schermata

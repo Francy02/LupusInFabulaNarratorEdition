@@ -11,6 +11,15 @@ VELOCI = '--veloci' in sys.argv or not CODICE
 URL = 'http://localhost:8080/ws'
 fasi = []
 
+def ricomponi(m, intero):
+    """Dopo il primo stato il server manda solo i cambiamenti: qui tornano a essere uno stato intero, come fa il telefono."""
+    if m['t'] == 'cambia':
+        intero.update(m['s'])
+        for k in m['via']: del intero[k]
+        return dict(t='stato', s=dict(intero))
+    if m['t'] == 'stato': intero.clear(); intero.update(m['s'])
+    return m
+
 def decidi(s, fatte, scegli=random.choice, bot=None):
     """Che cosa fa un finto giocatore davanti a questa schermata (niente, se ha già fatto). bot: gli id dei finti giocatori."""
     f, mossa = s['passo'], None
@@ -30,12 +39,12 @@ def decidi(s, fatte, scegli=random.choice, bot=None):
         fatte.update(passo=f, mossa=mossa); return mossa
 
 async def amico(sess, i, codice, pronto=None, capo=False):
-    fatte = {}
+    fatte, intero = {}, {}
     async with sess.ws_connect(URL) as ws:
         async def di(**k): await ws.send_str(json.dumps(k))
-        await di(t='crea' if capo else 'entra', codice=codice, nome=NOMI[i])
+        await di(brevi=True, t='crea' if capo else 'entra', codice=codice, nome=NOMI[i])
         async for msg in ws:
-            m = json.loads(msg.data)
+            m = ricomponi(json.loads(msg.data), intero)
             if m['t'] == 'benvenuto' and pronto: pronto.set_result(m['codice'])
             if m['t'] == 'errore': print(NOMI[i], '->', m['testo'])
             if m['t'] == 'fuori': print(NOMI[i], 'fuori:', m['testo']); return

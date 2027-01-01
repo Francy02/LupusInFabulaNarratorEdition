@@ -5,6 +5,7 @@ from pathlib import Path
 import aiohttp
 BASE = Path(__file__).resolve().parent.parent; PORTA = 8099
 sys.path.insert(0, str(BASE / 'prove'))
+from amici import ricomponi
 FOTO = 'data:image/jpeg;base64,' + base64.b64encode(b'\xff\xd8\xff' + bytes(900)).decode()
 def accendi(): return subprocess.Popen([sys.executable, '-X', 'utf8', 'server.py'], cwd=BASE, env=os.environ | dict(PORT=str(PORTA), SEGRETO='prova'), stdout=subprocess.DEVNULL)
 async def foto_di(sess, codice, s, chi):
@@ -16,10 +17,11 @@ class Telefono:
         for _ in range(60):
             try: self.ws = await self.sess.ws_connect(f'ws://localhost:{PORTA}/ws'); break
             except aiohttp.ClientError: await asyncio.sleep(.2)
-        await self.ws.send_str(json.dumps(primo or dict(t='torna', codice=self.noi['codice'], token=self.noi['token'], copia=self.copia))); self.compito = asyncio.create_task(self.ascolta())
+        await self.ws.send_str(json.dumps(dict(brevi=True) | (primo or dict(t='torna', codice=self.noi['codice'], token=self.noi['token'], copia=self.copia)))); self.compito = asyncio.create_task(self.ascolta())
     async def ascolta(self):
+        intero = {}
         async for m in self.ws:
-            m = json.loads(m.data)
+            m = ricomponi(json.loads(m.data), intero)
             if m['t'] == 'stato': self.s = m['s']
             elif m['t'] == 'salva': self.copia = m['copia']
             elif m['t'] == 'benvenuto': self.noi = m

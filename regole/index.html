@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Lupus in Fabula: regole, ruoli e quanti lupi servono</title>
+<meta name="description" content="Le regole di Lupus in Fabula in due minuti: la notte, il giorno, che cosa fanno gli undici ruoli, chi vince e quanti lupi servono da 5 a 18 giocatori.">
+<link rel="canonical" href="https://francy02.github.io/LupusInFabulaNarratorEdition/regole/">
+<meta property="og:site_name" content="Lupus in Fabula – Narrator Edition">
+<meta property="og:title" content="Lupus in Fabula: regole, ruoli e quanti lupi servono">
+<meta property="og:description" content="Le regole di Lupus in Fabula in due minuti: la notte, il giorno, che cosa fanno gli undici ruoli, chi vince e quanti lupi servono da 5 a 18 giocatori.">
+<meta property="og:image" content="https://francy02.github.io/LupusInFabulaNarratorEdition/docs/images/social.jpg">
+<meta property="og:url" content="https://francy02.github.io/LupusInFabulaNarratorEdition/regole/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1c">
+<link rel="icon" type="image/png" href="../public/img/icona.png">
+<link rel="apple-touch-icon" href="../public/img/icona.png">
+<link rel="stylesheet" href="../public/scena.css">
+<script type="application/ld+json">{"../context": "https://schema.org", "../graph": [{"../type": "BreadcrumbList", "itemListElement": [{"../type": "ListItem", "position": 1, "name": "Lupus in Fabula", "item": "https://francy02.github.io/LupusInFabulaNarratorEdition/"}, {"../type": "ListItem", "position": 2, "name": "Regole", "item": "https://francy02.github.io/LupusInFabulaNarratorEdition/regole/"}]}, {"../type": "Article", "headline": "Le regole di Lupus in Fabula", "inLanguage": "it", "image": "https://francy02.github.io/LupusInFabulaNarratorEdition/docs/images/social.jpg", "mainEntityOfPage": "https://francy02.github.io/LupusInFabulaNarratorEdition/regole/", "author": {"../type": "Person", "name": "Francy02", "url": "https://github.com/Francy02"}, "about": {"../id": "https://francy02.github.io/LupusInFabulaNarratorEdition/#gioco"}}]}</script>
+<style>
+@font-face{font-family:Libertinus;font-weight:700;font-display:swap;src:url(../public/font/libertinus-serif-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Libertinus;font-weight:400;font-display:swap;src:url(../public/font/libertinus-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Libertinus;font-weight:400;font-style:italic;font-display:swap;src:url(../public/font/libertinus-serif-latin-400-italic.woff2) format("woff2")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#e9dfca;font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;overflow-x:hidden}
+img{display:block;pointer-events:none;-webkit-user-drag:none}a{color:#f4c56b}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #f4c56b;outline-offset:3px}
+.lingua{position:absolute;z-index:3;right:calc(18px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-height:44px;padding:0 6px;display:grid;place-items:center;color:#f4c56b;font-weight:600;font-size:15px;text-decoration:none}.lingua.casa{right:auto;left:calc(18px + env(safe-area-inset-left))}
+main{max-width:1080px;margin:auto;padding:0 20px calc(40px + env(safe-area-inset-bottom));display:grid;justify-items:center;text-align:center}
+h1{margin:clamp(210px,50vw,262px) 0 0;font:700 clamp(74px,21vw,118px)/.86 Libertinus,serif;letter-spacing:-.02em;color:#ffe9c2;text-shadow:0 3px 0 #7a4413,0 8px 30px #040a18}
+h1 i{display:block;font-size:.5em;font-weight:400;letter-spacing:0;color:#f4c56b;margin-top:.14em;text-shadow:0 2px 0 #5b300c,0 6px 24px #040a18}
+h1 small{display:block;margin-top:.9em;font-size:max(13px,.15em);line-height:1;font-weight:700;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;text-shadow:0 2px 8px #040a18}
+.dice{max-width:26em;margin:clamp(118px,30vw,186px) 0 24px;font-size:19px;text-wrap:balance}
+.vai{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.vai a{min-height:54px;padding:0 26px;display:grid;place-items:center;border-radius:15px;font:700 20px/1 Libertinus,serif;text-decoration:none;color:#f5ead2;background:linear-gradient(#30384a,#222938);box-shadow:0 4px 0 #10141d,inset 0 1px #ffffff1a}
+.vai a:first-child{color:#2a1703;background:linear-gradient(#ffd083,#efa63c);box-shadow:0 4px 0 #9c6116,inset 0 1px #fff6}
+.vai a:active{transform:translateY(3px)}
+h2{margin:64px 0 6px;font:700 32px/1.15 Libertinus,serif;color:#f5ead2;text-wrap:balance}.nota{margin:0 0 22px;color:#a8acba;font-size:16px}
+.c3d{position:relative;width:min(72vw,310px);aspect-ratio:941/1672;perspective:1100px;touch-action:pan-y;cursor:grab}
+.dipinta{position:absolute;left:-14%;top:-9.12%;width:128%;height:118.24%;pointer-events:none}
+.ombra{position:absolute;inset:3% 4% 0;border-radius:10%;background:#000;filter:blur(20px);opacity:.62;pointer-events:none}
+.corpo{position:absolute;inset:0;transform-style:preserve-3d}.viva .corpo{visibility:hidden}.attesa .corpo,.attesa .ombra{opacity:0}
+.lato{position:absolute;inset:0;width:100%;height:100%;border-radius:3.4%/1.9%;-webkit-backface-visibility:hidden;backface-visibility:hidden}.lato.b{transform:rotateY(180deg)}
+.che{min-height:7.2em;margin:26px 0 0;max-width:25em}.che b{display:block;font:700 26px/1.2 Libertinus,serif;color:#f4c56b}
+.striscia{display:flex;gap:11px;max-width:min(100vw,1080px);overflow-x:auto;padding:12px 20px 16px;margin:6px -20px 0;scrollbar-width:none}.striscia::-webkit-scrollbar{display:none}
+.striscia button{flex:none;width:54px;opacity:.55;transition:opacity .2s,transform .2s;border-radius:4px}.striscia img{width:100%;height:auto;border-radius:7%/4%}
+.striscia [aria-pressed=true]{opacity:1;transform:translateY(-6px)}.striscia [aria-pressed=true] img{box-shadow:0 0 0 2.5px #e9a83f,0 8px 18px #000a}
+.passi{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px;counter-reset:n;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));width:100%;text-align:left}
+.passi li{counter-increment:n;padding:18px 20px;border-radius:18px;background:#1a2133;box-shadow:inset 0 0 0 1px #ffffff14}.passi li::before{content:counter(n);display:block;font:700 34px/1 Libertinus,serif;color:#f4c56b;margin-bottom:8px}
+.domande{width:100%;max-width:40em;text-align:left;margin-top:18px}.domande details{border-top:1px solid #ffffff1c}.domande details:last-child{border-bottom:1px solid #ffffff1c}
+.domande summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font:700 19px/1.25 Libertinus,serif;color:#f5ead2;list-style:none}.domande summary::-webkit-details-marker{display:none}
+.domande summary::after{content:"";flex:none;width:9px;height:9px;border:solid #f4c56b;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}.domande [open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.domande details p{margin:0 0 18px}
+footer{margin-top:60px;color:#a8acba;font-size:15px;max-width:36em}footer a{display:inline-block;padding:4px 0}
+.testo h1{font-size:clamp(40px,11vw,64px);line-height:1;margin:clamp(150px,38vw,190px) 0 clamp(132px,35vw,190px);text-wrap:balance}
+.testo section{width:100%;max-width:40em;text-align:left}.testo h2{margin-top:52px}.testo p{margin:10px 0}.testo .vai{justify-content:flex-start;margin:22px 0}
+.ruoli{list-style:none;margin:18px 0 0;padding:0}.ruoli li{display:grid;grid-template-columns:62px 1fr;gap:0 16px;align-items:center;padding:14px 0;border-top:1px solid #ffffff1c}.ruoli img{width:62px;height:auto;border-radius:7%/4%}
+.ruoli h3{margin:0;font:700 22px/1.2 Libertinus,serif;color:#f4c56b}.ruoli h3 small{font:600 14px/1 system-ui,sans-serif;color:#a8acba;margin-left:8px}.ruoli p{margin:4px 0 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums}th{color:#a8acba;font-size:14px;font-weight:600}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #ffffff1c;vertical-align:top}td:nth-child(-n+2){font-weight:700;color:#f5ead2}
+@media (min-width:820px){.carte{display:grid;grid-template-columns:330px 24em;gap:0 64px;align-items:center;justify-content:center;text-align:left}.carte .che{margin:0}.carte .c3d{justify-self:center}}
+</style>
+</head>
+<body>
+<div id="scena" aria-hidden="true"></div>
+<a class="lingua casa" href=".././">Lupus in Fabula</a>
+<main class="testo">
+<h1>Le regole di Lupus in Fabula</h1>
+<section>
+<p>Lupus in Fabula è un gioco di gruppo in cui pochi lupi si nascondono in un villaggio. I lupi sanno chi sono, gli altri no. Di notte i lupi eliminano qualcuno, di giorno il villaggio discute e vota chi mandare al rogo.</p>
+<p>Qui trovi le regole, tutti i ruoli e quanti lupi servono. Per giocare non hai bisogno di carte né di un narratore: bastano i telefoni.</p>
+<div class="vai"><a href="https://lupus-narrator-edition.onrender.com/">Gioca ora</a></div>
+</section>
+<section><h2>Prima di cominciare</h2>
+<p>Servono da 5 a 18 persone. Ognuno riceve una carta e la guarda da solo: dice chi è, e non la mostra a nessuno fino alla fine.</p>
+<p>Nella versione classica uno fa il narratore e non gioca. Con questo gioco la voce la mette un telefono, così giocate tutti.</p></section>
+<section><h2>La notte</h2>
+<p>Tutti chiudono gli occhi. Il narratore chiama i ruoli uno alla volta, e solo chi è chiamato li apre e fa la sua scelta in silenzio. I lupi si mettono d’accordo su una preda, il Veggente scruta una persona, il Cavaliere ne protegge un’altra.</p></section>
+<section><h2>Il giorno</h2>
+<p>All’alba si scopre chi è morto. Poi si parla: ci si difende, si accusa, si mente. Quando il tempo finisce si vota, e chi riceve più voti lascia il gioco. Di regola i più votati vanno al ballottaggio, e loro non votano.</p>
+<p>Chi muore non dice che ruolo aveva. Le carte si scoprono tutte insieme a partita finita.</p></section>
+<section><h2>Chi vince</h2>
+<p><b>Il villaggio</b> vince quando non resta nessun lupo. <b>I lupi</b> vincono quando sono almeno quanti tutti gli altri. Il Pazzo vince da solo se lo mandate al rogo, e il Criceto Mannaro ruba la vittoria a tutti se arriva vivo alla fine.</p></section>
+<section><h2>I ruoli</h2><ul class="ruoli"><li><img src="../public/img/mini-lupo-aldrico.webp" alt="La carta del ruolo Lupo" loading="lazy" width="62" height="110"><div><h3>Lupo<small>con i lupi</small></h3><p>Ogni notte scegli una preda insieme al branco. Vincete quando siete almeno quanti tutti gli altri.</p></div></li><li><img src="../public/img/mini-gufo-prospero.webp" alt="La carta del ruolo Gufo" loading="lazy" width="62" height="110"><div><h3>Gufo<small>con i lupi</small></h3><p>Giochi con i lupi: loro sanno chi sei, tu non sai chi sono. Ogni notte marchi una persona: per quella notte il veggente la vedrà cattiva.</p></div></li><li><img src="../public/img/mini-strega-malvina.webp" alt="La carta del ruolo Strega" loading="lazy" width="62" height="110"><div><h3>Strega<small>con i lupi</small></h3><p>Giochi con i lupi, ma non vi conoscete. Ogni notte scopri se una persona sta con i buoni.</p></div></li><li><img src="../public/img/mini-indemoniato-fosco.webp" alt="La carta del ruolo Indemoniato" loading="lazy" width="62" height="110"><div><h3>Indemoniato<small>con i lupi</small></h3><p>Vinci se vincono i lupi, ma nessuno sa chi sei. Al veggente sembri buono.</p></div></li><li><img src="../public/img/mini-veggente-selene.webp" alt="La carta del ruolo Veggente" loading="lazy" width="62" height="110"><div><h3>Veggente<small>con il villaggio</small></h3><p>Ogni notte scruti una persona e scopri se è buona o cattiva. Attenzione ai marchi del gufo.</p></div></li><li><img src="../public/img/mini-cavaliere-baldovino.webp" alt="La carta del ruolo Cavaliere" loading="lazy" width="62" height="110"><div><h3>Cavaliere<small>con il villaggio</small></h3><p>Ogni notte proteggi dai lupi te o un’altra persona, mai la stessa per due notti di fila.</p></div></li><li><img src="../public/img/mini-cacciatore-tancredi.webp" alt="La carta del ruolo Cacciatore" loading="lazy" width="62" height="110"><div><h3>Cacciatore<small>con il villaggio</small></h3><p>Hai un solo colpo in tutta la partita. Usalo nella notte che preferisci.</p></div></li><li><img src="../public/img/mini-massone-odilia.webp" alt="La carta del ruolo Massone" loading="lazy" width="62" height="110"><div><h3>Massone<small>con il villaggio</small></h3><p>Siete in due e vi conoscete: di almeno una persona puoi fidarti.</p></div></li><li><img src="../public/img/mini-contadino-bastiano.webp" alt="La carta del ruolo Contadino" loading="lazy" width="62" height="110"><div><h3>Contadino<small>con il villaggio</small></h3><p>Nessun potere, solo il tuo intuito. Trova i lupi e falli eliminare al voto.</p></div></li><li><img src="../public/img/mini-pazzo-zanni.webp" alt="La carta del ruolo Pazzo" loading="lazy" width="62" height="110"><div><h3>Pazzo<small>da solo</small></h3><p>Fatti eliminare al voto: se ci riesci vinci solo tu, contro tutti.</p></div></li><li><img src="../public/img/mini-criceto-nocciolo.webp" alt="La carta del ruolo Criceto Mannaro" loading="lazy" width="62" height="110"><div><h3>Criceto Mannaro<small>da solo</small></h3><p>Giochi solo per te: se sei vivo a fine partita rubi la vittoria a tutti. I lupi non possono sbranarti, ma se il veggente ti scruta muori.</p></div></li></ul></section>
+<section><h2>Quanti lupi servono</h2>
+<p>È il mazzo che il gioco consiglia per ogni numero di persone. Chi conduce lo può cambiare.</p>
+<table><thead><tr><th>Giocatori</th><th>Lupi</th><th>Gli altri</th></tr></thead><tbody><tr><td>5</td><td>1</td><td>Veggente, Cavaliere, 2 Contadini</td></tr><tr><td>6</td><td>1</td><td>Veggente, Cavaliere, 3 Contadini</td></tr><tr><td>7</td><td>1</td><td>Veggente, Cavaliere, Pazzo, 3 Contadini</td></tr><tr><td>8</td><td>2</td><td>Veggente, Cavaliere, 2 Massoni, Pazzo, 1 Contadino</td></tr><tr><td>9</td><td>2</td><td>Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, 1 Contadino</td></tr><tr><td>10</td><td>2</td><td>Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, 1 Contadino</td></tr><tr><td>11</td><td>2</td><td>Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 1 Contadino</td></tr><tr><td>12</td><td>2</td><td>Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 2 Contadini</td></tr><tr><td>13</td><td>2</td><td>Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 3 Contadini</td></tr><tr><td>14</td><td>2</td><td>Gufo, Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 3 Contadini</td></tr><tr><td>15</td><td>3</td><td>Gufo, Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 3 Contadini</td></tr><tr><td>16</td><td>3</td><td>Gufo, Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 4 Contadini</td></tr><tr><td>17</td><td>3</td><td>Gufo, Strega, Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 4 Contadini</td></tr><tr><td>18</td><td>3</td><td>Gufo, Strega, Indemoniato, Veggente, Cavaliere, Cacciatore, 2 Massoni, Pazzo, Criceto Mannaro, 5 Contadini</td></tr></tbody></table></section>
+<section><h2>Le varianti</h2>
+<p>Ogni gruppo ha le sue abitudini. Queste si scelgono prima di cominciare; la prima di ogni riga è quella di partenza.</p>
+<div class="domande"><details><summary>Chi muore</summary><p>Chiudono gli occhi di notte e votano ancora; oppure restano a guardare e non votano più.</p></details><details><summary>Ballottaggio</summary><p>Sempre, tra i più votati; oppure solo se c’è una parità.</p></details><details><summary>Se il ballottaggio è pari</summary><p>Si rivota finché non muore qualcuno; oppure non muore nessuno.</p></details><details><summary>Allo spoglio</summary><p>Si vede chi ha votato chi; oppure si vedono solo i numeri.</p></details><details><summary>La prima notte i lupi</summary><p>Uccidono; oppure si riconoscono e basta.</p></details><details><summary>Il cavaliere</summary><p>Può proteggere anche sé stesso; oppure può proteggere solo gli altri.</p></details><details><summary>L’indemoniato, al veggente</summary><p>Appare buono; oppure appare cattivo.</p></details><details><summary>Il criceto e i lupi</summary><p>Non possono sbranarlo; oppure possono sbranarlo.</p></details></div>
+<div class="vai"><a href="https://lupus-narrator-edition.onrender.com/">Gioca ora</a></div></section>
+<footer>Di Francy02 · <a href=".././">Presentazione</a> · <a href="https://github.com/Francy02/LupusInFabulaNarratorEdition/blob/main/README.it.md">Il progetto</a> · <a href="https://github.com/Francy02/LupusInFabulaNarratorEdition/blob/main/CREDITS.it.md">Crediti</a> · <a href="https://github.com/Francy02/LupusInFabulaNarratorEdition/blob/main/LICENSE">Licenza</a></footer>
+</main>
+<script src="../public/scena.js"></script>
+
+<script>
+// il gioco dorme quando nessuno lo usa, e per svegliarsi gli serve un minuto: appena qualcuno tocca la pagina lo si chiama, così è pronto prima
+addEventListener('pointerdown', () => fetch('https://lupus-narrator-edition.onrender.com/robots.txt', { mode: 'no-cors' }).catch(() => { }), { once: true })
+const villaggio = () => { const h = document.querySelector('h1').getBoundingClientRect(), w = innerWidth; Scena.mostra('crepuscolo', { n: w > 800 ? 18 : 11, orizzonte: Math.round(h.bottom + scrollY + Math.min(132, w * .24)), astro: { x: 50, y: w > 800 ? .24 : .25, w: Math.min(170, w * .4) } }) }
+villaggio(); document.fonts?.ready.then(villaggio); addEventListener('resize', villaggio)
+</script>
+</body>
+</html>

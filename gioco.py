@@ -54,6 +54,7 @@ AZIONI = {
 }
 # Regole che chi conduce può cambiare: etichetta, spiegazione, scelte (la prima è quella predefinita)
 REGOLE = {
+    'dove': ('I giocatori sono', {'insieme': 'Nella stessa stanza, con il suono da un telefono solo', 'distanza': 'Lontani, con il suono e le voci su ogni telefono'}),
     'notte': ('Come si gioca', {'occhi': 'Occhi chiusi, la voce chiama i ruoli', 'insieme': 'Tutti insieme, ognuno sul suo schermo'}),
     'tempo_ruolo': ('Tempo per ogni ruolo di notte', {'180': '3 minuti', '30': '30 secondi', '60': '1 minuto', '90': '1 minuto e mezzo', '120': '2 minuti'}),
     'morti': ('Chi muore', {'votano': 'Chiudono gli occhi di notte e votano ancora', 'guardano': 'Restano a guardare e non votano più'}),
@@ -194,6 +195,14 @@ class Partita:
     def a_occhi_chiusi(self):
         return self.regole['notte'] == 'occhi'
 
+    @property
+    def a_distanza(self):
+        return self.regole['dove'] == 'distanza'
+
+    def puo_parlare(self, g):
+        """Chi può accendere il microfono, quando si gioca a distanza: prima e dopo la partita tutti, di giorno i vivi. Di notte si tace."""
+        return self.a_distanza and (self.fase in ('lobby', 'fine') or g.vivo and self.fase in ('ruoli', 'alba', 'giorno', 'voto', 'esito'))
+
     def cambia_regola(self, chiave, valore):
         if self.fase != 'lobby' or chiave not in REGOLE or valore not in REGOLE[chiave][1]:
             raise Errore('Regola non valida.')
@@ -223,7 +232,7 @@ class Partita:
         return self.rng.choice([v for v in VOLTI if usate[v] == meno])
 
     def entra(self, nome, con_foto=False):
-        nome = ' '.join(str(nome or '').split())[:14]
+        nome = ''.join(c for c in ' '.join(str(nome or '').split()) if c.isprintable() or c in '\u200d\ufe0f')[:14].strip('\u200d\ufe0f ')  # niente caratteri invisibili, tranne quelli che tengono insieme le emoji
         if not nome:
             raise Errore('Scrivi il tuo nome.')
         if self.fase != 'lobby':
@@ -797,6 +806,7 @@ class Partita:
                    regole=self.regole, sospesa=bool(self.sospesa),
                    giocatori=[dict(id=x.id, nome=x.nome, volto=x.volto, foto=x.foto, tinta=x.tinta, vivo=x.vivo, online=x.online,
                                    **(dict(ruolo=x.ruolo, carta=x.carta) if finita else {})) for x in self.giocatori])
+        if self.a_distanza: out['parlo'] = self.puo_parlare(g)
         io = dict(id=g.id, nome=g.nome, vivo=g.vivo)
         if self.fase == 'lobby':
             n = len(self.giocatori)

@@ -2,6 +2,15 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 1.1.0
+
+- **You can play from different places.** The host turns it on before starting: the narrator speaks from every phone, and you hold
+  a button to be heard. At night everybody is silent, and the dead can only listen.
+- The game is online and ready to use: you no longer have to install it.
+- A website with the full rules (in Italian), the roles and a table that tells how many wolves to put in.
+- A game uses about a quarter of the data it used before.
+- More protections for those who play on a site open to everybody.
+
 ## 1.0.0
 
 The first edition for everybody, born from the game that I made for my friends.

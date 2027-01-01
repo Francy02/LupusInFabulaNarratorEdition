@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <b>Italiano</b><br>
+  <a href="https://francy02.github.io/LupusInFabulaNarratorEdition/">Sito</a> ·
   <a href="#che-cosa-fa">Che cosa fa</a> ·
   <a href="#i-ruoli">I ruoli</a> ·
   <a href="#installazione">Installazione</a> ·
@@ -20,6 +21,10 @@
 </p>
 
 <p align="center">
+  <a href="https://lupus-narrator-edition.onrender.com"><img src="https://img.shields.io/badge/Gioca%20ora-nel%20browser-C9822B?style=for-the-badge" alt="Gioca ora nel browser"></a>
+</p>
+
+<p align="center">
   <a href="https://dsc.gg/chillinroom"><img src="https://img.shields.io/badge/Discord-Entra%20in%20Chillin%27%20Room-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Entra in Chillin' Room su Discord"></a>
 </p>
 
@@ -27,9 +32,13 @@
   <a href="https://ko-fi.com/francy02"><img src="https://img.shields.io/badge/Sostienimi%20su%20Ko--fi-72a4f2" alt="Sostienimi su Ko-fi"></a>
 </p>
 
-**Lupus in Fabula – Narrator Edition è il gioco dei lupi e dei contadini da fare dal vivo, con un narratore che
+**Lupus in Fabula – Narrator Edition è il gioco dei lupi e dei contadini, con un narratore che
 non è uno di voi.** Ognuno tiene la sua carta sul telefono, e il telefono di chi conduce chiama la notte con una voce
-registrata, suoni e musica classica. Così nessuno resta fuori dalla partita.
+registrata, suoni e musica classica. Così nessuno resta fuori dalla partita. È nato per stare nella stessa stanza, ma funziona
+anche se siete lontani.
+
+**Vuoi giocare e basta? [Apri il gioco](https://lupus-narrator-edition.onrender.com)**, crea un villaggio e manda il link agli amici. Niente da installare,
+niente iscrizione, gratis. Se nessuno lo usa da un po' dorme: la prima volta aspetta circa un minuto.
 
 > [!NOTE]
 > Si gioca gratis, ma non è open source: puoi scaricarlo, modificarlo e usarlo con il tuo gruppo, non venderlo, ripubblicarlo o
@@ -70,6 +79,8 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 - **Le vostre facce.** Scrivi il nome e scatta una foto, oppure saltala e ricevi una faccia a caso.
 - **I ruoli restano segreti.** Quando qualcuno muore non si dice chi era. Le carte si scoprono tutte insieme, alla fine.
 - **Fa rumore un telefono solo.** Voce, suoni e musica escono da chi conduce, tutti allo stesso volume.
+- **Si gioca anche a distanza.** Chi conduce lo accende con un tocco: il narratore parla da ogni telefono, e per farsi sentire
+  si tiene premuto un tasto. Di notte i microfoni tacciono, e chi è morto ascolta soltanto.
 - **Le partite non si perdono.** Ogni telefono ne tiene una copia cifrata. Se il server si riavvia, il primo che torna la
   restituisce, e si riprende da lì.
 - **Dallo schermo non si imbroglia.** Le regole stanno sul server, che manda a ogni telefono solo ciò che quel giocatore può
@@ -93,21 +104,21 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Pazzo** | sé stesso | Vince da solo se il villaggio lo manda al rogo. |
 | **Criceto Mannaro** | sé stesso | Se arriva vivo alla fine, ruba la vittoria a tutti. |
 
-Chi conduce sceglie il mazzo e le regole: un ruolo alla volta a occhi chiusi o tutti insieme, ballottaggio, voto dei morti, voti in
+Chi conduce sceglie il mazzo e le regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti insieme, ballottaggio, voto dei morti, voti in
 diretta, tempi.
 
 ## Che cosa serve
 
 | Che cosa | Da sapere |
 |---|---|
-| **Gli amici** | Da 5 a 18, nella stessa stanza. |
+| **Gli amici** | Da 5 a 18, nella stessa stanza o ognuno a casa sua. |
 | **Un telefono a testa** | iPhone con iOS 16.4 o più recente, oppure Android con Chrome aggiornato. Niente da installare. |
 | **Uno che si senta** | Il telefono di chi conduce, o una cassa collegata. |
-| **Un posto per il gioco** | Un computer di casa, oppure un account gratuito su [Render](https://render.com). |
+| **Il gioco** | È già pronto [qui](https://lupus-narrator-edition.onrender.com). Oppure lo metti su un computer di casa, o su un tuo account gratuito di [Render](https://render.com). |
 
 ## Installazione
 
-Lo fa uno solo di voi. Gli altri aprono un link.
+Per giocare non serve: il gioco è già [online](https://lupus-narrator-edition.onrender.com). Se invece lo vuoi tutto tuo, lo installa uno solo di voi. Gli altri aprono un link.
 
 ### Su un computer di casa
 
@@ -145,6 +156,7 @@ quando nessuno lo usa, e per svegliarsi gli serve circa un minuto.
 | A qualcuno si è spento il telefono | Riapre il link e torna al suo posto. |
 | Chi conduce deve andare via | Un altro tocca **Conduci tu**, e il suono passa al suo telefono. |
 | Volete smettere | Chi conduce può terminare la partita quando vuole. |
+| Siete lontani | Chi conduce tocca **Siete lontani? Giocate a distanza**, prima di iniziare. Un tocco breve sul tasto lascia il microfono acceso. |
 
 ## Domande e risposte
 
@@ -157,8 +169,10 @@ Per ora no. I testi si possono tradurre, ma la voce è il cuore del gioco, e and
 <details>
 <summary><b>Si può giocare ognuno da casa sua?</b></summary>
 
-È fatto per stare nella stessa stanza: la voce esce da un telefono solo. Con una chiamata ci si arrangia, ma non è la stessa
-cosa.
+Sì. Prima di iniziare, chi conduce tocca **Siete lontani? Giocate a distanza**. Da quel momento il narratore parla da ogni
+telefono, e sotto lo schermo compare il tasto per parlare: tienilo premuto e ti sentono tutti. Le voci vanno direttamente da un
+telefono all'altro. Serve un indirizzo che comincia con `https`, come quello di Render: con il computer di casa il
+browser non concede il microfono.
 </details>
 
 <details>
@@ -188,7 +202,8 @@ delle carte invece sono artificiali. È scritto tutto nei [crediti](CREDITS.it.m
 |---|---|
 | In casa i telefoni non aprono l'indirizzo | Devono stare sullo stesso Wi-Fi del computer, non su quello degli ospiti. La prima volta Windows chiede se Python può usare la rete: rispondi di sì. |
 | La pagina ci mette un minuto ad aprirsi | Su Render il sito gratuito stava dormendo. Una volta sveglio resta sveglio, finché giocate. |
-| Non si sente niente | Il suono esce solo dal telefono di chi conduce. Alza il volume e tocca lo schermo una volta: i browser vogliono un tocco prima di suonare. |
+| Una voce non arriva | A distanza i telefoni si parlano direttamente, e qualche rete di cellulare non lo permette. Prova con il Wi-Fi. |
+| Non si sente niente | Nella stessa stanza il suono esce solo dal telefono di chi conduce. Alza il volume e tocca lo schermo una volta: i browser vogliono un tocco prima di suonare. |
 | Le carte sono piatte | Il browser ha WebGL spento. Si gioca lo stesso. |
 | La partita si è fermata | Chi conduce è uscito. Aspettatelo, oppure tocca **Conduci tu**. |
 
@@ -202,6 +217,9 @@ aperto, al più tardi sei ore dopo l'ultima mossa. Ogni telefono tiene il nome, 
 
 Se metti il gioco su Render, immagini, voci e musica possono arrivare da GitHub Pages, per far lavorare meno il server: come per ogni sito, Render e GitHub
 vedono l'indirizzo IP di chi si collega. In casa arriva tutto dal tuo computer.
+
+A distanza la voce va da un telefono all'altro, cifrata, e nessuno la registra. Per trovarsi, i telefoni si scambiano l'indirizzo IP con
+l'aiuto di Cloudflare: gioca a distanza solo con chi conosci. Il microfono si chiede al primo tocco sul tasto, mai prima.
 
 ## Per chi sviluppa
 

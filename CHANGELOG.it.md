@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 1.1.0
+
+- **Si gioca anche a distanza.** Chi conduce lo accende prima di iniziare: il narratore parla da ogni telefono, e si tiene premuto
+  un tasto per farsi sentire. Di notte tutti zitti, e i morti ascoltano soltanto.
+- Il gioco è online, pronto da usare: non serve più installarlo.
+- Un sito con le regole complete, i ruoli e una tabella che dice quanti lupi mettere.
+- Una partita consuma circa un quarto dei dati di prima.
+- Più protezioni per chi gioca su un sito aperto a tutti.
+
 ## 1.0.0
 
 La prima edizione per tutti, nata dal gioco che ho fatto per i miei amici.

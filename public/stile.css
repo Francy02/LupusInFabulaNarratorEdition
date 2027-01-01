@@ -351,3 +351,11 @@ body:has(.insegna) #avvisi{top:calc(var(--su) + 92px)}
 @media (max-height:700px){h1{font-size:29px}.terra{padding-top:24px}.terra.attesa{padding-top:34px}.segreto{padding-top:22px}.caduti .p:only-child{width:31vw}.oltre{margin-top:12px;padding:10px 14px}.titolo{margin-top:6%}.lumini{margin-top:16px}.griglia.tre{max-width:300px;gap:14px 12px}.caduti{margin:-60px 0 12px}.pira{width:29vw;margin-bottom:12px}.coda{font-size:20px}.narr{font-size:19px}.dock{padding-bottom:calc(10px + var(--giu))}.bott{min-height:50px}}
 @media (max-width:345px){.riga{gap:6px}.riga .bott{padding-inline:4px;font-size:17px}.bott.piccolo{padding-inline:10px;font-size:15px}.scritta{font-size:min(64px,calc((100vw - 44px)/var(--l)/.6))}}  /* schermi molto stretti, o con lo zoom del telefono attivo */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+/* a distanza: il tasto per parlare sta in fondo, sotto a tutto il resto */
+#radio{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:8px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--suolo)}
+#radio button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:444px;height:50px;padding:0 18px;border-radius:25px;font:600 16px/1.15 var(--testo-ui);color:var(--crema);background:#1c2a4a;box-shadow:inset 0 0 0 1.5px #ffd58a66;touch-action:none;transition:background .15s,box-shadow .15s}
+#radio b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#radio .seg{flex:none;width:22px;height:22px;color:var(--oro2)}
+#radio .ascolto{box-shadow:inset 0 0 0 1.5px #8fd0a0aa}#radio .ascolto .seg{color:var(--bene);animation:respira 1.2s ease-in-out infinite}
+#radio .parlo{color:#1a1108;background:linear-gradient(#ffd98f,#f0a93f);box-shadow:0 0 0 5px #f4b04d38,0 0 26px #f4b04d66}#radio .parlo .seg{color:inherit}
+.a-voce{--giu:0px}.a-voce #app{min-height:calc(100dvh - 70px - env(safe-area-inset-bottom,0px));margin-bottom:calc(70px + env(safe-area-inset-bottom,0px))}.a-voce .dock{bottom:calc(70px + env(safe-area-inset-bottom,0px));padding-bottom:17px}
+.p.parla .rit{box-shadow:0 0 0 3px var(--bene),0 0 18px 2px #8fd0a080}

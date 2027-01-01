@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent)); sys.path.insert
 import aiohttp
 from aiohttp import web
 import server
-from amici import NOMI, decidi
+from amici import NOMI, decidi, ricomponi
 from gioco import MAX_GIOCATORI
 
 QUANTI = max(4, min(MAX_GIOCATORI - 1, next((int(a) for a in sys.argv[1:] if a.isdigit()), 9)))
@@ -16,9 +16,9 @@ GENTE = [*NOMI, 'Zio Beppe', 'Lucia', 'Ugo', 'Sara']
 
 async def bot(sess, nome, codice, nati):
     """Guarda sempre l'ultima schermata arrivata, ci pensa qualche secondo e poi tocca."""
-    fatte, ultimo, nuovo = {}, {}, asyncio.Event()
+    fatte, ultimo, intero, nuovo = {}, {}, {}, asyncio.Event()
     async with sess.ws_connect(SITO.replace('http', 'ws') + '/ws') as ws:
-        await ws.send_str(json.dumps(dict(t='entra', codice=codice, nome=nome)))
+        await ws.send_str(json.dumps(dict(brevi=True, t='entra', codice=codice, nome=nome)))
         async def gioca():
             while True:
                 await nuovo.wait(); nuovo.clear(); await asyncio.sleep(random.uniform(1, 4.5)); s = ultimo['s']
@@ -30,7 +30,7 @@ async def bot(sess, nome, codice, nati):
         pensa = asyncio.create_task(gioca())
         try:
             async for msg in ws:
-                m = json.loads(msg.data)
+                m = ricomponi(json.loads(msg.data), intero)
                 if m['t'] == 'benvenuto': nati.add(m['id'])
                 elif m['t'] == 'stato': ultimo['s'] = m['s']; nuovo.set()
                 elif m['t'] == 'fuori': return

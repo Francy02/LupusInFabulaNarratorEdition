@@ -14,6 +14,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// codice, stile e caratteri arrivano da GitHub: se uno non arriva, si prende dal nostro server
+addEventListener('error', e => { const t = e.target, d = t.dataset; if (d?.qui) { t.removeAttribute('integrity'); t.href = d.qui; delete d.qui } }, true)
+</script>
 <link rel="icon" type="image/png" href="/static/img/icona.png">
 <link rel="apple-touch-icon" href="/static/img/icona.png">
 <link rel="preload" href="/static/font/libertinus-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,12 +32,20 @@
 <canvas id="polvere" aria-hidden="true" hidden></canvas>
 <main id="app"></main>
 <div id="carta-aperta" hidden></div>
+<div id="radio" hidden><button type="button" aria-pressed="false"></button></div>
 <input type="file" id="scatto" accept="image/*" capture="user" tabindex="-1" aria-hidden="true">
 <div id="avvisi" role="status" aria-live="polite"><div id="rete"></div><div id="avviso"></div></div>
 <noscript>Per giocare serve JavaScript.</noscript>
-<script src="/static/scena.js"></script>
-<script src="/static/carta3d.js"></script>
-<script src="/static/riti.js"></script>
-<script src="/static/app.js"></script>
+<script>
+(async (...file) => {
+  const metti = (src, integrity) => new Promise((si, no) => {
+    const s = document.createElement('script'); s.onload = si; s.onerror = no; s.src = src
+    if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; setTimeout(no, 8000) }
+    document.body.append(s)
+  })
+  const prendi = ([nostro, loro, firma]) => loro ? metti(loro, firma).catch(() => metti(nostro)) : metti(nostro)
+  const ultimo = file.pop(); await Promise.all(file.map(prendi)); await prendi(ultimo)  // app.js parte quando gli altri ci sono già
+})(...[/*CODICE*/])
+</script>
 </body>
 </html>
