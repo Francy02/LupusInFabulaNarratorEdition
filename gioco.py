@@ -27,6 +27,8 @@ RUOLI = {
                         testo='Vinci se vincono i lupi, ma nessuno sa chi sei. Al veggente sembri buono.'),
     'veggente': dict(nome='Veggente', squadra='buoni', malvagio=False, carte=['veggente-selene'],
                      testo='Ogni notte scruti una persona e scopri se è buona o cattiva. Attenzione ai marchi del gufo.'),
+    'medium': dict(nome='Medium', squadra='buoni', malvagio=False, carte=['medium-lazzaro'],
+                   testo='La notte dopo ogni rogo gli spiriti ti dicono se il condannato era un lupo. Gufo, strega e indemoniato non contano come lupi.'),
     'cavaliere': dict(nome='Cavaliere', squadra='buoni', malvagio=False, carte=['cavaliere-baldovino'],
                       testo='Ogni notte proteggi dai lupi te o un’altra persona, mai la stessa per due notti di fila.'),
     'cacciatore': dict(nome='Cacciatore', squadra='buoni', malvagio=False, carte=['cacciatore-tancredi'],
@@ -45,6 +47,14 @@ VOLTI = [c.split('-')[1] for r in RUOLI.values() for c in r['carte']] + ['anselm
 MIN_GIOCATORI, MAX_GIOCATORI = 5, 18
 _CRESCITA = ['lupo', 'veggente', 'cavaliere', 'contadino', 'contadino', 'contadino', 'pazzo', 'lupo', 'cacciatore', 'indemoniato',
              'criceto', 'contadino', 'contadino', 'gufo', 'lupo', 'contadino', 'strega', 'contadino']
+_ESPERTI = ['lupo', 'veggente', 'cavaliere', 'medium', 'pazzo', 'indemoniato', 'cacciatore', 'lupo', 'strega', 'contadino',
+            'contadino', 'gufo', 'criceto', 'contadino', 'contadino', 'lupo', 'contadino', 'contadino']
+# tre modi di cominciare senza toccare niente: il mazzo segue il numero dei giocatori, e con lui le regole che servono
+PARTENZE = {
+    'prima': dict(nome='Prima volta', testo='Pochi ruoli, il narratore spiega come si gioca, e la prima notte non muore nessuno.', regole=dict(spiega='si', prima_notte='guardano')),
+    'classica': dict(nome='Classica', testo='Il mazzo consigliato per quanti siete, con le regole di sempre.', regole=dict(spiega='no', prima_notte='uccidono')),
+    'esperti': dict(nome='Esperti', testo='Tutti i ruoli che ci stanno, medium compreso.', regole=dict(spiega='no', prima_notte='uccidono')),
+}
 
 AZIONI = {
     'lupo': ('sbrana', 'Scegli la preda', 'Il branco deve indicare la stessa persona.'),
@@ -57,6 +67,7 @@ AZIONI = {
 # Regole che chi conduce può cambiare: etichetta, spiegazione, scelte (la prima è quella predefinita)
 REGOLE = {
     'dove': ('I giocatori sono', {'insieme': 'Nella stessa stanza, con il suono da un telefono solo', 'distanza': 'Lontani, con il suono e le voci su ogni telefono'}),
+    'spiega': ('Prima di cominciare', {'no': 'Si parte subito', 'si': 'Il narratore spiega come si gioca'}),
     'notte': ('Come si gioca', {'occhi': 'Occhi chiusi, la voce chiama i ruoli', 'insieme': 'Tutti insieme, ognuno sul suo schermo'}),
     'tempo_ruolo': ('Tempo per ogni ruolo di notte', {'180': '3 minuti', '30': '30 secondi', '60': '1 minuto', '90': '1 minuto e mezzo', '120': '2 minuti'}),
     'morti': ('Chi muore', {'votano': 'Chiudono gli occhi di notte e votano ancora', 'guardano': 'Restano a guardare e non votano più'}),
@@ -75,7 +86,7 @@ REGOLE = {
     'criceto_lupi': ('Il criceto e i lupi', {'immune': 'Non possono sbranarlo', 'mortale': 'Possono sbranarlo'}),
     'criceto_veggente': ('Il criceto e il veggente', {'muore': 'Se scrutato muore', 'vive': 'Se scrutato sopravvive'}),
 }
-ORDINE_NOTTE = ['massone', 'gufo', 'lupo', 'cavaliere', 'veggente', 'strega', 'cacciatore']
+ORDINE_NOTTE = ['massone', 'gufo', 'lupo', 'cavaliere', 'veggente', 'medium', 'strega', 'cacciatore']
 AUDIO = BASE / 'public' / 'audio'
 
 def regole_valide(d):
@@ -92,9 +103,12 @@ SOSPETTO = ('sospetta', 'Chi ti insospettisce?', 'Resta segreto fino a fine part
 class Errore(Exception):
     pass
 
-def composizione_consigliata(n):
-    c = Counter(_CRESCITA[:max(n, MIN_GIOCATORI)])
-    if n >= 8:  # i massoni entrano in coppia al posto di due contadini
+def composizione_consigliata(n, partenza='classica'):
+    n = max(n, MIN_GIOCATORI)
+    if partenza == 'prima':  # pochi ruoli, facili da spiegare
+        return {r: 0 for r in SPECIALI} | dict(lupo=1 if n < 9 else 2 if n < 17 else 3, veggente=1, cavaliere=1, cacciatore=int(n >= 8))
+    c = Counter((_ESPERTI if partenza == 'esperti' else _CRESCITA)[:n])
+    if n >= (11 if partenza == 'esperti' else 8):  # i massoni entrano in coppia al posto di due contadini
         c['massone'], c['contadino'] = 2, c['contadino'] - 2
     return {r: c.get(r, 0) for r in SPECIALI}
 
@@ -117,6 +131,8 @@ class Partita:
         self.ora, self.regole = ora, regole_valide(regole)
         self.giocatori, self.host, self.partite = [], None, 0
         self.comp, self.comp_manuale, self.minuti = composizione_consigliata(5), False, 5
+        self.partenza = 'classica'
+        self.serata = {}  # nome -> partite, vittorie, voti ai lupi e roghi: vive quanto il villaggio
         self.narr = dict(n=0, testo='', voci=[])
         self.sacchi = {}  # le varianti non ancora sentite di ogni frase
         self.brivido = 0  # l'ultima notte in cui si è sentito un intermezzo
@@ -209,7 +225,7 @@ class Partita:
         """Chi può accendere il microfono, quando si gioca a distanza: prima e dopo la partita tutti, di giorno i vivi. Di notte si tace."""
         if self.fase == 'difesa':  # parla soltanto chi si difende
             return self.a_distanza and self.difesa['chi'] == g.id
-        return self.a_distanza and (self.fase in ('lobby', 'fine') or g.vivo and self.fase in ('ruoli', 'alba', 'giorno', 'voto', 'esito'))
+        return self.a_distanza and (self.fase in ('lobby', 'fine') or g.vivo and self.fase in ('spiega', 'ruoli', 'alba', 'giorno', 'voto', 'esito'))
 
     def cambia_regola(self, chiave, valore):
         if self.fase != 'lobby' or chiave not in REGOLE or valore not in REGOLE[chiave][1]:
@@ -270,7 +286,14 @@ class Partita:
 
     def _aggiorna_comp(self):
         if not self.comp_manuale:
-            self.comp = composizione_consigliata(len(self.giocatori))
+            self.comp = composizione_consigliata(len(self.giocatori), self.partenza)
+
+    def cambia_partenza(self, quale):
+        if self.fase != 'lobby' or str(quale) not in PARTENZE:
+            raise Errore('Scelta non valida.')
+        self.partenza, self.comp_manuale = quale, False
+        self.regole.update(PARTENZE[quale]['regole'])  # le altre regole restano come le ha messe chi conduce
+        self._aggiorna_comp()
 
     def cambia_comp(self, ruolo, delta):
         if self.fase != 'lobby' or ruolo not in SPECIALI or delta not in (1, -1):
@@ -308,6 +331,14 @@ class Partita:
                 if g.ruolo == r:
                     carte = carte or self.rng.sample(RUOLI[r]['carte'], len(RUOLI[r]['carte']))
                     g.carta = carte.pop()
+        if self.regole['spiega'] == 'si':
+            self.regole['spiega'] = 'no'  # basta una volta: alla rivincita lo sanno già tutti
+            self.fase = 'spiega'
+            self.narra('spiega_carte', 'spiega_notte', 'spiega_giorno', 'spiega_voto', 'spiega_fine')
+        else:
+            self._carte()
+
+    def _carte(self):
         self.fase = 'ruoli'
         self.narra('ruoli_rivincita' if self.partite else 'ruoli')
         self.partite += 1
@@ -415,6 +446,8 @@ class Partita:
     def avanti(self):
         if self.fase in ('alba', 'esito') and self.fine:
             self._fine()
+        elif self.fase == 'spiega':
+            self._carte()
         elif self.fase == 'alba':
             self.fase, self.scadenza, self.avvisato = 'giorno', self.ora() + self.minuti * 60, self.minuti <= 1
             self.narra('giorno_pochi' if len(self.vivi()) <= 4 else 'giorno')
@@ -533,7 +566,7 @@ class Partita:
 
     # --- la copia da salvare sui telefoni
     _DA_SALVARE = ('codice nascita versione host partite comp comp_manuale minuti regole narr brivido passo toccata fase turno giro cronaca visioni morti_alba candidati esito difesa fine '
-                   'scadenza avvisato coda chiamata pausa morti_avvisati candidati_avvisati sospesa interrotta carica').split()
+                   'scadenza avvisato coda chiamata pausa morti_avvisati candidati_avvisati sospesa interrotta carica partenza serata').split()
 
     def copia(self):
         """Tutta la partita in forma di testo, ruoli compresi: esce dal server solo cifrata."""
@@ -545,8 +578,9 @@ class Partita:
         if not isinstance(d, dict) or d.get('formato') != 1 or self.ora() - d['toccata'] > 6 * 3600:
             raise Errore('Salvataggio non valido.')
         for k in self._DA_SALVARE:
-            setattr(self, k, d.get(k) if k in ('carica', 'difesa') else d[k])
+            setattr(self, k, d.get(k) if k in ('carica', 'difesa', 'partenza', 'serata') else d[k])  # possono mancare, nelle copie più vecchie
         self.regole, self.fatti = regole_valide(self.regole), set(d['fatti'])
+        self.comp, self.partenza, self.serata = {r: self.comp.get(r, 0) for r in SPECIALI}, self.partenza or 'classica', self.serata or {}
         self.scelte = {k: tuple(v) for k, v in d['scelte'].items()}
         self.indicati = dict(d.get('indicati', {}))  # le copie di prima non l'hanno
         self.sacchi = {k: (v[0], v[1]) for k, v in d['sacchi'].items()}
@@ -593,7 +627,7 @@ class Partita:
             return
         morti = self.regole['morti'] == 'votano' and len(self.vivi()) < len(self.giocatori)
         # si chiamano tutti i ruoli in gioco, anche quelli già morti: il silenzio sarebbe un indizio
-        self.coda = [r for r in ORDINE_NOTTE if self.comp[r] and (r != 'massone' or self.turno == 1)]
+        self.coda = [r for r in ORDINE_NOTTE if self.comp[r] and (r != 'massone' or self.turno == 1) and (r != 'medium' or self.al_rogo)]  # al medium serve uno spirito: se nessuno è bruciato, e lo sanno tutti, non lo si chiama
         self.chiamata = None
         self.scadenza = self.ora() + self.narra(prima, 'chiudete_morti' if morti else 'chiudete') + 5  # l'ululato precede la voce
 
@@ -615,10 +649,24 @@ class Partita:
                 altri = [self.g(c['id']) for c in self.compagni(g)]
                 self.visioni[g.id] = dict(titolo=' e '.join(x.nome for x in altri) or 'Sei solo', volto=altri[0].id if altri else None,
                                           testo='Ti puoi fidare: è massone come te.' if ruolo == 'massone' else 'Questo è il tuo branco.' if altri else 'Nessun altro lupo in questo villaggio.')
+        elif ruolo == 'medium':
+            self.visioni.update({g.id: self._spirito() for g in self.vivi('medium')})
         if self.attesi():
             self.scadenza = self.ora() + parla + int(self.regole['tempo_ruolo'])
         else:  # nessuno risponderà: si finge un'attesa credibile
             self.scadenza = self.ora() + parla + self.rng.uniform(7, 14)
+
+    @property
+    def al_rogo(self):
+        """Chi è bruciato l'ultimo giorno: di notte il medium ne sente la voce."""
+        ultimo = self.cronaca[-1] if self.cronaca else {}
+        return self.g(ultimo['eliminato']) if ultimo.get('eliminato') else None
+
+    def _spirito(self):
+        """L'unico caso in cui si sa qualcosa di un morto prima della fine: lo sa soltanto il medium, e solo se era un lupo oppure no."""
+        x = self.al_rogo
+        lupo = x.ruolo == 'lupo'
+        return dict(titolo=x.nome, volto=x.id, esito='cattivo' if lupo else 'buono', testo='Era un lupo.' if lupo else 'Non era un lupo.')
 
     def _responso(self, g, b):
         if g.ruolo == 'veggente':
@@ -670,6 +718,9 @@ class Partita:
         if letto:
             v = self.visioni[strega.id] = self._responso(strega, letto)
             log['eventi'].append(dict(ruolo='strega', testo=f'{strega.nome} legge {letto.nome}: {"buono" if v["esito"] == "buono" else "non buono"}.'))
+        for g in self.vivi('medium') if self.al_rogo else ():
+            self.visioni[g.id] = self._spirito()
+            log['eventi'].append(dict(ruolo='medium', testo=f'{g.nome} ascolta gli spiriti: {self.al_rogo.nome} {"era" if self.al_rogo.ruolo == "lupo" else "non era"} un lupo.'))
         if colpito:
             cacc.colpo = False
             parato = colpito is protetto and self.regole['protegge_colpo'] == 'si'
@@ -792,7 +843,22 @@ class Partita:
 
     def _fine(self):
         self.fase = 'fine'
+        self._segna()
         self.narra('vince_' + self.fine)
+
+    def _segna(self):
+        """Aggiorna la classifica della serata. Segue il nome, così chi esce e rientra ritrova i suoi punti."""
+        giusti, roghi = Counter(), Counter()
+        for e in self.cronaca:
+            if e['tipo'] == 'voto':
+                roghi[e['eliminato']] += 1
+                giusti.update(chi for chi, su in e['voti'].items() if self.g(su).ruolo == 'lupo' and RUOLI[self.g(chi).ruolo]['squadra'] != 'lupi')
+        for g in self.giocatori:
+            r = self.serata.setdefault(g.nome.lower(), dict(partite=0, vinte=0, lupi=0, roghi=0))
+            r['partite'] += 1
+            r['vinte'] += RUOLI[g.ruolo]['squadra'] == self.fine
+            r['lupi'] += giusti[g.id]
+            r['roghi'] += roghi[g.id]
 
     def termina(self):
         """Chi conduce chiude la partita prima del finale: nessuno vince, e solo adesso si scoprono i ruoli."""
@@ -851,10 +917,12 @@ class Partita:
         if self.fase == 'lobby':
             n = len(self.giocatori)
             out.update(comp=self.comp, contadini=max(0, n - sum(self.comp.values())), manuale=self.comp_manuale,
-                       minuti=self.minuti, problema=self.problema())
-        else:
+                       minuti=self.minuti, problema=self.problema(), partenza=self.partenza)
+        elif self.fase != 'spiega':  # mentre si spiega, nessuno ha ancora la carta
             io.update(ruolo=g.ruolo, carta=g.carta, colpo=g.colpo, compagni=self.compagni(g))
         out['io'] = io
+        if self.fase in ('lobby', 'fine') and self.serata:
+            out['serata'] = [dict(id=x.id, **self.serata[x.nome.lower()]) for x in self.giocatori if x.nome.lower() in self.serata]
         chiusi = self.fase == 'notte' and self.a_occhi_chiusi
         if chiusi:  # il telefono si accende solo a chi è stato chiamato
             c = self.chiamata

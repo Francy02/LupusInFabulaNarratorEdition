@@ -5,6 +5,7 @@ let ICONE = document.documentElement.dataset.icone || '/static/icone.svg'
 const casa = document.documentElement.dataset, IMG = casa.cartella || '/static/img/', EDIZIONE = casa.img || '?0'  // le impronte le scrive il server: cambiano solo quando cambia un file
 const nomeDi = c => { const v = c.split('-')[1]; return v[0].toUpperCase() + v.slice(1) }  // il personaggio di una carta: «lupo-aldrico» è Aldrico
 const SALVA = 'lupus-in-fabula'
+const FIRMA = { edizione: 'Narrator Edition', sito: location.protocol === 'https:' ? location.host : '' }  // in fondo all'immagine della partita: chi la riceve può provare il gioco
 // voci, musica e carte possono arrivare da GitHub Pages (vedi DEPOSITO in server.py). Al primo che non arriva, da lì in poi si chiede tutto al nostro server
 const LONTANO = casa.deposito || '', lontano = u => !!LONTANO && u.startsWith(LONTANO)
 const qui = u => { if (!lontano(u)) return u; const r = u.slice(LONTANO.length); return (r.startsWith('audio/') ? '/' : '/static/') + r }
@@ -12,7 +13,7 @@ const dove = u => dove.rotto ? qui(u) : u
 const guasto = u => lontano(u) && (dove.rotto = navigator.onLine !== false, true)
 const immagine = n => dove(`${IMG}${n}.webp${EDIZIONE}`)
 addEventListener('error', e => { const im = e.target; if (im.tagName !== 'IMG') return; if (guasto(im.src)) im.src = qui(im.src); else if (im.parentNode?.className === 'rit') im.remove() }, true)  // senza la foto resta l'iniziale
-let RUOLI = {}, EFFETTI = {}, LONTANI = {}, CADUTE = [], MUSICA = {}, REGOLE = {}, CARTE = []
+let RUOLI = {}, EFFETTI = {}, LONTANI = {}, CADUTE = [], MUSICA = {}, REGOLE = {}, PARTENZE = {}, CARTE = []
 let S = null, noi = {}, ws = null, attesa = 0, scarto = 0
 let pag = { nome: 'casa' }       // schermate prima di entrare in un villaggio
 let sel = null, visto = false, tiene = false, chiedi = false, passo = -1, aperti = {}, scheda = 'gente', cresciuti = []
@@ -126,12 +127,12 @@ function pesca(chiave, lista) {
 const SUONI = [
   [/^(prima_notte|notte|notte_tutti)-/, ['ululato', 'ululato', 'ululato', 'tuono', 'vento', 'civetta'], 3], [/^alba_nessuno-/, ['campana', 'uccelli', 'festa'], 1.6], [/^alba_/, ['lutto', 'lutto', 'corvo'], 2],
   [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
-  [/^apre_massone-/, ['scalpello'], 1.2], [/^apre_gufo-/, ['ali', 'civetta'], 1.4], [/^apre_(lupo|branco)/, ['ringhio'], 1.6], [/^apre_cavaliere-/, ['passi', 'chiavi'], 1.5], [/^apre_veggente-/, ['sfera'], 1.4], [/^apre_strega-/, ['calderone'], 1.5], [/^apre_cacciatore-/, ['balestra'], 1.2],
+  [/^apre_massone-/, ['scalpello'], 1.2], [/^apre_gufo-/, ['ali', 'civetta'], 1.4], [/^apre_(lupo|branco)/, ['ringhio'], 1.6], [/^apre_cavaliere-/, ['passi', 'chiavi'], 1.5], [/^apre_veggente-/, ['sfera'], 1.4], [/^apre_medium-/, ['vento', 'porta'], 1.5], [/^apre_strega-/, ['calderone'], 1.5], [/^apre_cacciatore-/, ['balestra'], 1.2],
   [/^vince_buoni-/, ['festa'], 2], [/^vince_lupi-/, ['ululato'], 3], [/^vince_pazzo-/, ['sonagli'], 1.6], [/^vince_criceto-/, ['ruota'], 1.8], [/^(vince_nessuno|interrotta)-/, ['vento'], 2.2]
 ]
 // rumori lontani che capitano ogni tanto, a caso: non dicono nulla di ciò che accade
 const INTORNO = { notte: { da: 9, a: 22, che: ['civetta', 'vento', 'ramo', 'porta', 'passi', 'lontano', 'tuono'] }, giorno: { da: 28, a: 60, che: ['corvo', 'uccelli', 'martello', 'rintocco'] } }
-const SCENA = { lobby: 'attesa', ruoli: 'attesa', notte: 'notte', visioni: 'notte', alba: 'giorno', giorno: 'giorno', voto: 'voto', esito: 'voto', difesa: 'voto', fine: 'finale' }
+const SCENA = { lobby: 'attesa', spiega: 'attesa', ruoli: 'attesa', notte: 'notte', visioni: 'notte', alba: 'giorno', giorno: 'giorno', voto: 'voto', esito: 'voto', difesa: 'voto', fine: 'finale' }
 const MUTO = 'data:audio/wav;base64,' + btoa('RIFF\x44\x03\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x20\x03\0\0' + '\x80'.repeat(800))  // un decimo di secondo di silenzio
 // voce ed effetti passano dal mixer del browser: su iPhone due file audio normali possono zittirsi a vicenda.
 // La musica resta un file: è lunga, e così suona mentre si scarica
@@ -381,22 +382,39 @@ const prima = {
 const orario = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 const quanti = r => r === 'contadino' ? S.contadini : S.comp[r]
 const cartaDi = r => CARTE.find(c => c.ruolo === r)?.file || 'retro'
-const GRUPPI = { 'Dove siete': ['dove'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'difesa', 'candidati', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
+const GRUPPI = { 'Dove siete': ['dove'], 'L’inizio': ['spiega'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'difesa', 'candidati', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
+// tre modi di cominciare senza toccare mazzo e regole; chi non conduce vede solo quale è stato scelto
+const SIMBOLO = { prima: 'contadino', classica: 'lupo', esperti: 'medium' }
+const partenze = () => {
+  const io = capo(), q = S.manuale ? null : S.partenza, r = S.regole
+  const che = !q ? 'Il mazzo è fatto a mano, carta per carta.' : q !== 'prima' ? PARTENZE[q].testo : elenca(['Pochi ruoli', r.spiega === 'si' && 'la spiegazione del narratore', r.prima_notte === 'guardano' && 'una prima notte senza morti'].filter(Boolean)) + '.'
+  return `<h2>Che partita si gioca?</h2><div class="partenze">${Object.entries(PARTENZE).map(([k, x]) => `<${io ? `button data-a="partenza" data-id="${k}" aria-pressed="${k === q}"` : `div ${k === q ? 'aria-current="true"' : ''}`}>${ico(SIMBOLO[k])}<b>${x.nome}</b></${io ? 'button' : 'div'}>`).join('')}</div><p class="nota">${che}</p>`
+}
+// la classifica della serata: i tre primati, e sotto tutti quanti
+const serata = () => {
+  const v = S.serata; if (!v?.length) return ''
+  const n = Math.max(...v.map(r => r.partite)), conta = (q, uno, tanti) => `${q} ${q === 1 ? uno : tanti}`
+  const primo = (k, segno, t, uno, tanti) => { const m = Math.max(...v.map(r => r[k])), chi = v.filter(r => r[k] === m).map(r => esc(g(r.id).nome)); return `<div>${segno}<small>${t}</small><b>${!m ? 'Nessuno' : chi.length > 2 ? chi.length + ' alla pari' : elenca(chi)}</b><span>${m ? conta(m, uno, tanti) : 'per ora'}</span></div>` }
+  return `<h2>La serata</h2><p class="nota">${n === 1 ? 'Una partita finora' : n + ' partite finora'}. La classifica sparisce quando il villaggio chiude.</p>
+    <div class="podio">${primo('vinte', seg('corona'), 'Ha vinto di più', 'vittoria', 'vittorie')}${primo('lupi', ico('lupo'), 'Fiuta i lupi', 'voto giusto', 'voti giusti')}${primo('roghi', seg('fuoco'), 'Sempre al rogo', 'volta', 'volte')}</div>
+    <details data-id="serata" ${aperti.serata ? 'open' : ''}><summary>Tutta la classifica${seg('giu')}</summary><div class="gruppo tutti">${[...v].sort((a, b) => b.vinte - a.vinte || b.lupi - a.lupi || a.roghi - b.roghi).map(r => `<div>${rit(g(r.id))}<p><b>${esc(g(r.id).nome)}</b>${conta(r.lupi, 'voto giusto', 'voti giusti')}, ${conta(r.roghi, 'rogo', 'roghi')}</p><em>${conta(r.vinte, 'vittoria', 'vittorie')}</em></div>`).join('')}</div></details>`
+}
 const schede = {
   gente() {
     const io = capo(), posti = Math.max(0, 5 - S.giocatori.length)
     return `<section class="invito"><div class="qr"><img src="/qr/${S.codice}.svg" alt="QR code per entrare"></div><div><p>Inquadra il QR o scrivi il codice</p><b class="cod">${S.codice}</b><button class="bott pietra piccolo" data-a="invita">${seg('invita')}Invia il link</button></div>
       <p class="indirizzo">${esc((noi.indirizzo || '').replace(/^https?:\/\//, '')).replace(/\./g, '<wbr>.')}</p></section>
+    ${partenze()}
     <h2>${S.giocatori.length === 1 ? 'Per ora ci sei solo tu' : S.giocatori.length + ' nel villaggio'}</h2>
     <div class="griglia quattro">${S.giocatori.map(x => persona(x, { c: x.online ? '' : 'via', a: x.id === S.io.id ? 'mia-faccia' : io ? 'espelli' : '', d: x.id === S.host ? `<span class="corona" role="img" aria-label="Conduce">${seg('corona')}</span>` : '' })).join('')}${'<div class="p vuoto"><span class="rit"></span><span class="nome">Libero</span></div>'.repeat(posti)}</div>
-    <p class="nota">Tocca la tua faccia per cambiarla${io && S.giocatori.length > 1 ? ', o un giocatore per farlo uscire' : ''}.</p>${io ? link(lontani() ? 'Siete nella stessa stanza?' : 'Siete lontani? Giocate a distanza', 'distanza') : ''}${link('Lascia il villaggio', 'esci')}`
+    <p class="nota">Tocca la tua faccia per cambiarla${io && S.giocatori.length > 1 ? ', o un giocatore per farlo uscire' : ''}.</p>${io ? link(lontani() ? 'Siete nella stessa stanza?' : 'Siete lontani? Giocate a distanza', 'distanza') : ''}${serata()}${link('Lascia il villaggio', 'esci')}`
   },
   mazzo() {
     const io = capo(), conta = (t, v, a, m, p) => `<div class="conta"><span>${t}</span>${io ? `<button data-a="${a}" data-id="-1" aria-label="${m}">−</button>` : ''}<b>${v}</b>${io ? `<button data-a="${a}" data-id="1" aria-label="${p}">+</button>` : ''}</div>`
     return `<div class="gruppo">${conta('Lupi', S.comp.lupo, 'lupi', 'Un lupo in meno', 'Un lupo in più')}${conta('Minuti per discutere', S.minuti, 'minuti', 'Un minuto in meno', 'Un minuto in più')}${S.regole.notte === 'occhi' ? conta('Tempo per ogni ruolo', orario(+S.regole.tempo_ruolo), 'tempo', 'Meno tempo', 'Più tempo') : ''}</div>
-    <h2>Le carte in gioco</h2><p class="nota">${io ? (S.manuale ? '' : 'È il mazzo consigliato per il vostro numero. ') + 'Tocca una carta per aggiungerla o toglierla: i contadini riempiono i posti liberi.' : `Il mazzo lo prepara ${esc(g(S.host)?.nome || 'chi conduce')}.`}</p>
+    <h2>Le carte in gioco</h2><p class="nota">${io ? (S.manuale ? '' : `È il mazzo «${PARTENZE[S.partenza].nome}» per il vostro numero. `) + 'Tocca una carta per aggiungerla o toglierla: i contadini riempiono i posti liberi.' : `Il mazzo lo prepara ${esc(g(S.host)?.nome || 'chi conduce')}.`}</p>
     <div class="mazzo">${Object.keys(RUOLI).map(r => { const n = quanti(r), a = io && r !== 'contadino' && r !== 'lupo', c = cartaDi(r); return `<${a ? `button data-a="ruolo" data-id="${r}" aria-pressed="${!!n}"` : 'div'} class="${n ? '' : 'no'} ${n > 1 ? 'molte' : ''}">${mini(c, (c === 'retro' ? sigillo(r) : '') + (n > 1 || r === 'contadino' && n ? `<b class="q">${n}</b>` : ''))}<span>${RUOLI[r].nome}</span></${a ? 'button' : 'div'}>` }).join('')}</div>
-    ${io && S.manuale ? link('Torna al mazzo consigliato', 'consigliata') : ''}`
+    ${io && S.manuale ? link(`Torna al mazzo «${PARTENZE[S.partenza].nome}»`, 'consigliata') : ''}`
   },
   regole() {
     const io = capo()
@@ -438,12 +456,24 @@ const esitoMio = () => {
   cielo('notte', .62, 330, 620, { x: 50, y: -.5, w: 80 }); vista.rito = { ruolo: S.io.ruolo, fase: 'esito', chiave: 'mio' + S.turno, volto: medaglione(x), esito: x ? 'fatto' : '', quanti: branco(), uniti: 1 }
   return `${barra('luna', RUOLI[S.io.ruolo].nome, capitolo('notte'))}${scheletro(x ? esc(x.nome) : 'Arma carica', x ? FATTO[rituale.tipo] : 'Aspetti una notte migliore.')}`
 }
+const EPILOGHI = { buoni: ['aurora', 'Vince', 'Il villaggio'], lupi: ['sangue', 'Vincono', 'I lupi'], pazzo: ['follia', 'Vince', 'Il Pazzo'], criceto: ['bosco', 'Vince', 'Il Criceto'], nessuno: ['cenere', 'Non vince', 'Nessuno'], interrotta: ['cenere', 'La partita è stata', 'Interrotta'] }
 const fasi = {
   lobby() {
     cielo('crepuscolo', .2, 130, 175)
     return `${barra('', 'Il villaggio', 'Si raduna')}<div class="aria" ${quota()}></div><nav class="schede">${Object.entries({ gente: 'Giocatori', mazzo: 'Mazzo', regole: 'Regole' }).map(([k, t]) => `<button data-a="scheda" data-id="${k}" aria-pressed="${scheda === k}">${t}</button>`).join('')}</nav>
     <div class="terra">${schede[scheda]()}</div>
     <div class="dock">${capo() ? `${S.problema ? `<p class="nota">${S.problema}</p>` : ''}${bott('Inizia la partita', 'inizia', { fermo: S.problema })}` : `<p class="nota">${S.problema && S.giocatori.length < 5 ? S.problema : `Aspettiamo che ${esc(g(S.host)?.nome)} inizi la partita.`}</p>`}</div>`
+  },
+  spiega() {
+    cielo('crepuscolo', .16, 110, 150)
+    const r = S.regole, passo = (segno, t, s) => `<div><span class="passo">${seg(segno)}</span><p><b>${t}</b>${s}</p></div>`
+    return `${barra('', 'Come si gioca', 'In un minuto')}<div class="aria" ${quota()}></div><div class="terra"><div class="gruppo guida">
+      ${passo('occhio', 'La carta', 'Dice chi sei. Guardala da solo, e non mostrarla a nessuno.')}
+      ${passo('luna', 'La notte', (r.notte === 'occhi' ? 'Tutti chiudono gli occhi. Chi è chiamato dalla voce li apre, e sceglie sul telefono.' : 'Ognuno sceglie in silenzio sul suo telefono. I lupi cercano una preda.') + (r.prima_notte === 'guardano' ? ' La prima notte non muore nessuno.' : ''))}
+      ${passo('sole', 'Il giorno', 'Si scopre chi manca. Poi si parla, si accusa e, se serve, si mente.')}
+      ${passo('fuoco', 'Il voto', (r.difesa === 'no' ? 'Uno dei più votati' : 'I più votati si difendono, e uno di loro') + ' finisce al rogo. Chi era davvero, si saprà solo alla fine.')}
+      ${passo('corona', 'Chi vince', 'Il villaggio, se brucia tutti i lupi. I lupi, quando sono tanti quanti gli altri.')}</div></div>
+    ${dock(conduce('Date le carte'), '', false)}`
   },
   ruoli() {
     if (S.fatto) return attesaHtml('Tieni il viso fermo', 'Gli altri stanno guardando la loro carta.')
@@ -519,14 +549,16 @@ const fasi = {
     ${dock(conduce(e.prossimi ? e.ballottaggio ? 'Si rivota' : S.regole.difesa === 'no' ? 'Al ballottaggio' : 'Sentiamo la difesa' : 'Prosegui'))}`
   },
   fine() {
-    const T = { buoni: ['aurora', 'Vince', 'Il villaggio'], lupi: ['sangue', 'Vincono', 'I lupi'], pazzo: ['follia', 'Vince', 'Il Pazzo'], criceto: ['bosco', 'Vince', 'Il Criceto'], nessuno: ['cenere', 'Non vince', 'Nessuno'], interrotta: ['cenere', 'La partita è stata', 'Interrotta'] }[S.vince], tronca = S.vince === 'interrotta'
+    const T = EPILOGHI[S.vince], tronca = S.vince === 'interrotta'
     const w = S.vincitori.map(g).sort((a, b) => b.vivo - a.vivo), n = w.length, ord = [...S.giocatori].sort((a, b) => S.vincitori.includes(b.id) - S.vincitori.includes(a.id))
     cielo({ buoni: 'alba', lupi: 'sangue', pazzo: 'follia', criceto: 'bosco' }[S.vince] || 'notte', .27, 180, 260)
     const gente = n ? `<div class="trionfo" style="--per:${n > 10 ? 6 : n > 4 ? 5 : n}">${w.map((x, i) => `<div class="p ${x.vivo ? '' : 'caduto'}" style="--i:${i}">${rit(x, sigillo(x.ruolo))}<span class="nome">${esc(x.nome)}</span><small>${RUOLI[x.ruolo].nome}</small></div>`).join('')}</div>` : ''
     return `${barra('', 'Epilogo', tronca ? 'Senza finale' : S.turno === 1 ? 'Dopo una notte' : `Dopo ${S.turno} notti`)}<div class="aria" ${quota()}></div>
     <div class="terra fine">${annuncio(T[0], T[1], T[2], tronca ? 'nessuno vince, nessuno perde' : w.some(x => x.vivo) && w.some(x => !x.vivo) ? 'in grigio, chi non ha visto la vittoria' : '', tronca ? 'lapide' : 'corona', gente)}<p class="narr">${esc(S.narr.testo)}</p>
+    ${tronca ? '' : bott(seg('invita') + 'Manda il finale agli amici', 'ricordo', { c: 'pietra' })}
     <h2>Chi era chi</h2><div class="gruppo tutti">${ord.map(x => `<div class="${S.vincitori.includes(x.id) ? 'vinto' : ''}">${rit(x)}<p><b>${esc(x.nome)}</b>${RUOLI[x.ruolo].nome}</p>${S.vincitori.includes(x.id) ? `<em>${seg('corona')}Vince</em>` : ''}${sigillo(x.ruolo)}</div>`).join('')}</div>
     ${S.premi.length ? `<h2>Menzioni</h2><div class="gruppo tutti">${S.premi.map(p => `<div>${rit(g(p.id))}<p><b>${p.titolo}: ${esc(g(p.id).nome)}</b>${p.testo}</p></div>`).join('')}</div>` : ''}
+    ${serata()}
     ${S.cronaca.length ? `<details data-id="cronaca" ${aperti.cronaca ? 'open' : ''}><summary>La cronaca della partita${seg('giu')}</summary><div class="cron">${S.cronaca.map(cronaca).join('')}</div></details>` : ''}</div>
     <div class="dock">${capo() ? bott(tronca ? 'Torna al villaggio' : 'Rivincita', 'rivincita') : g(S.host)?.online ? `<p class="nota">${esc(g(S.host).nome)} può far partire ${tronca ? 'un’altra partita' : 'la rivincita'}.</p>` : conduce('')}</div>`
   }
@@ -650,7 +682,7 @@ function lascia() {
   if (disegna.dopo) { disegna.dopo = false; disegna() }
 }
 for (const e of ['pointerup', 'pointercancel', 'blur']) addEventListener(e, lascia)
-addEventListener('contextmenu', e => { if (e.target.closest('[data-tieni],.c3d,img')) e.preventDefault() })
+addEventListener('contextmenu', e => { if (e.target.closest('[data-tieni],.c3d,img') && !e.target.closest('.quadro')) e.preventDefault() })
 addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && document.activeElement?.dataset?.tieni) { e.preventDefault(); document.activeElement.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })) } })
 addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') lascia() })
 
@@ -687,6 +719,7 @@ $('#scatto').addEventListener('change', async e => {
   memoria.io({ ...memoria.io(), foto }); chiudiCarta()
   if (ws?.readyState === 1) invia({ t: 'foto', foto }); else scattata = true  // mentre la fotocamera era aperta può essere caduta la linea: parte al ritorno
 })
+const quadro = { file: null, url: '', va: () => { try { return !!navigator.canShare?.({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }) } catch { return false } } }
 const fai = {
   distanza() { invia({ t: 'regola', chiave: 'dove', valore: lontani() ? 'insieme' : 'distanza' }) },
   'chiudi-carta'() { chiudiCarta() },
@@ -736,6 +769,19 @@ const fai = {
     catch (e) { if (e.name !== 'AbortError') avvisa('Il link non si è copiato. Usa il QR o il codice.') }
   },
   riprendi(n) { collega({ t: 'entra', codice: pag.codice, nome: n }) },
+  partenza(quale) { invia({ t: 'partenza', quale }) },
+  // l'immagine si prepara qui e si condivide con un secondo tocco: così si vede prima che cosa si manda, e l'iPhone lo permette
+  async ricordo() {
+    foglio(`<div class="pannello ricordo"><h2>Il ricordo della partita</h2><div class="quadro"><p class="nota">Un attimo, la sto dipingendo.</p></div><p class="nota">La prepara il tuo telefono: finché non la mandi tu, non la vede nessuno.</p><div class="due">${bott('Chiudi', 'resta', { c: 'pietra' })}${bott(quadro.va() ? 'Condividi' : 'Salva', 'manda', { fermo: true })}</div></div>`)
+    try {
+      quadro.file = await Ricordo.fai(S); URL.revokeObjectURL(quadro.url); quadro.url = URL.createObjectURL(quadro.file)
+      const q = $('.quadro'); if (q) { q.innerHTML = `<img src="${quadro.url}" alt="Chi ha vinto e chi era chi">`; $('[data-a=manda]').disabled = false }
+    } catch (e) { console.error('Ricordo:', e); if ($('.quadro')) { chiudiCarta(); avvisa('L’immagine non si è formata. Riprova.') } }
+  },
+  async manda() {
+    if (quadro.va()) try { return await navigator.share({ files: [quadro.file] }) } catch (e) { if (e.name === 'AbortError') return }
+    Object.assign(document.createElement('a'), { href: quadro.url, download: quadro.file.name }).click(); avvisa('Immagine salvata. Se non la trovi, tienila premuta e salvala da lì.', 'spunta')
+  },
   espelli(id) { if (confirm(`Far uscire ${g(id).nome} dal villaggio?`)) invia({ t: 'espelli', id }) },
   ruolo(id) { invia({ t: 'comp', ruolo: id, delta: S.comp[id] ? -1 : 1 }) },
   lupi(d) { invia({ t: 'comp', ruolo: 'lupo', delta: +d }) },
@@ -791,7 +837,7 @@ async function disegni() {
   try { const r = await fetch(casa.disegni, { integrity: casa.firma, signal: AbortSignal.timeout(8000) }); if (!r.ok) return; document.body.insertAdjacentHTML('beforeend', (await r.text()).replace('<svg', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"')); ICONE = '' } catch { }
 }
 ; (async () => {
-  try { const r = await (await fetch(casa.ruoli || '/api/ruoli')).json(); await disegni(); RUOLI = r.ruoli; EFFETTI = r.effetti; LONTANI = r.lontani; CADUTE = r.cadute; MUSICA = r.musica; REGOLE = r.regole; CARTE = r.carte.map(c => ({ ...c, nome: nomeDi(c.file) })) } catch { return avvisa('Il villaggio non risponde. Ricarica la pagina tra qualche secondo.') }
+  try { const r = await (await fetch(casa.ruoli || '/api/ruoli')).json(); await disegni(); RUOLI = r.ruoli; EFFETTI = r.effetti; LONTANI = r.lontani; CADUTE = r.cadute; MUSICA = r.musica; REGOLE = r.regole; PARTENZE = r.partenze; CARTE = r.carte.map(c => ({ ...c, nome: nomeDi(c.file) })) } catch { return avvisa('Il villaggio non risponde. Ricarica la pagina tra qualche secondo.') }
   const v = (new URLSearchParams(location.search).get('v') || '').toUpperCase(), m = memoria.leggi()
   if (m && (!v || v === m.codice)) { pag = m.conduco ? { nome: 'bentornato' } : pag; disegna(true); if (!m.conduco) collega() }  // a chi conduce serve un tocco: senza, la voce resterebbe muta
   else if (v.length === 4) cerca(v)  // un indirizzo copiato a metà porta alla prima schermata

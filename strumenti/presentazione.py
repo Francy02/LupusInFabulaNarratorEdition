@@ -105,13 +105,14 @@ GIOCO = {'@type': ['VideoGame', 'WebApplication'], '@id': SITO + '#gioco', 'name
          'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': MIN_GIOCATORI, 'maxValue': MAX_GIOCATORI}, 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR', 'url': GIOCA},
          'author': {'@type': 'Person', 'name': 'Francy02', 'url': 'https://github.com/Francy02'}, 'sameAs': REPO}
 
-CARTE = ['lupo-aldrico', 'veggente-selene', 'strega-malvina', 'cavaliere-baldovino', 'pazzo-zanni', 'gufo-prospero', 'cacciatore-tancredi', 'indemoniato-fosco', 'massone-odilia', 'massone-ermete', 'lupo-ysolda', 'contadino-ginevra', 'criceto-nocciolo', 'lupo-griselda', 'contadino-bastiano']
+CARTE = ['lupo-aldrico', 'veggente-selene', 'strega-malvina', 'medium-lazzaro', 'cavaliere-baldovino', 'pazzo-zanni', 'gufo-prospero', 'cacciatore-tancredi', 'indemoniato-fosco', 'massone-odilia', 'massone-ermete', 'lupo-ysolda', 'contadino-ginevra', 'criceto-nocciolo', 'lupo-griselda', 'contadino-bastiano']
 BREVI = {
     'lupo': ('Lupo', 'Ogni notte il branco sceglie una preda.', 'Wolf', 'Every night the pack chooses a prey.'),
     'gufo': ('Gufo', 'Marchia una persona: per quella notte il Veggente la vede cattiva.', 'Owl', 'Marks a person: for that night the Seer sees them as bad.'),
     'strega': ('Strega', 'Sta con i lupi, e ogni notte scopre se una persona è dei buoni.', 'Witch', 'Plays for the wolves, and every night finds out if a person is on the good side.'),
     'indemoniato': ('Indemoniato', 'Vince se vincono i lupi, che però non sanno chi è.', 'Possessed', 'Wins if the wolves win, but they do not know who it is.'),
     'veggente': ('Veggente', 'Ogni notte scopre se una persona è buona o cattiva.', 'Seer', 'Every night finds out if a person is good or bad.'),
+    'medium': ('Medium', 'La notte dopo un rogo, uno spirito gli dice se il condannato era un lupo.', 'Medium', 'The night after somebody is burnt, a spirit tells them if it was a wolf.'),
     'cavaliere': ('Cavaliere', 'Ogni notte protegge qualcuno, mai la stessa persona due volte di fila.', 'Knight', 'Every night protects somebody, never the same person twice in a row.'),
     'cacciatore': ('Cacciatore', 'Ha un colpo solo in tutta la partita, e lo spara di notte.', 'Hunter', 'Has only one shot in the whole game, and fires it at night.'),
     'massone': ('Massone', 'Sono due, e la prima notte si riconoscono.', 'Mason', 'There are two, and they recognise each other on the first night.'),
@@ -122,10 +123,11 @@ BREVI = {
 T = {
   'it': dict(dove='', altra='English', la='en', titolo='Lupus in Fabula online: gratis sul telefono, con narratore',
     descrive='Gioca a Lupus in Fabula con gli amici, gratis e senza scaricare niente: la carta è sul telefono e una voce chiama la notte. Da 5 a 18 persone, anche a distanza.',
-    dice='Ognuno tiene la sua carta sul telefono, e una voce chiama la notte. Nessuno resta fuori a fare il narratore.', gioca='Gioca ora', leggi='Regole e ruoli', carte='Quindici carte, undici ruoli', gira='Trascina la carta per girarla.', come='Com’è una serata',
+    dice='Ognuno tiene la sua carta sul telefono, e una voce chiama la notte. Nessuno resta fuori a fare il narratore.', gioca='Gioca ora', leggi='Regole e ruoli', carte='Sedici carte, dodici ruoli', gira='Trascina la carta per girarla.', come='Com’è una serata',
     passi=['Uno crea il villaggio. Gli altri inquadrano un codice ed entrano, senza installare niente.', 'Ognuno scopre in segreto chi è: lupo, veggente, contadino…', 'Di notte gli occhi si chiudono. La voce chiama i ruoli, e chi è chiamato sceglie.', 'All’alba manca qualcuno. Si parla, si accusa, si vota.'],
     domande='Domande', d=[
       ('Serve un narratore?', 'No. Il telefono di chi conduce chiama la notte con una voce registrata, e chi conduce gioca come gli altri.'),
+      ('Va bene per chi non ha mai giocato?', 'Sì. Chi conduce sceglie «Prima volta»: pochi ruoli, la voce spiega le regole in un minuto, e la prima notte non muore nessuno.'),
       ('In quanti si gioca?', f'Da {MIN_GIOCATORI} a {MAX_GIOCATORI}. Da otto in su ci sono più ruoli speciali, e il mazzo si adatta da solo al numero di persone.'),
       ('Si può giocare a distanza?', 'Sì. Chi conduce accende il gioco a distanza: la voce del narratore esce da tutti i telefoni, e per parlare si tiene premuto un tasto.'),
       ('Quanto costa?', 'Niente. Non c’è pubblicità e non serve iscriversi.'),
@@ -134,10 +136,11 @@ T = {
     fondo=f'In italiano, per iPhone, Android e computer.<br>Di Francy02 · <a href="@regole/">Regole</a> · <a href="{REPO}/blob/main/README.it.md">Il progetto</a> · <a href="{REPO}/blob/main/README.it.md#installazione">Sul tuo computer</a> · <a href="{REPO}/blob/main/CREDITS.it.md">Crediti</a> · <a href="{REPO}/blob/main/LICENSE">Licenza</a>'),
   'en': dict(dove='en/', altra='Italiano', la='it', titolo='Lupus in Fabula: Werewolf on your phones, with a narrator',
     descrive='The Italian party game of wolves and villagers, free in the browser: your card is on your phone and a recorded voice calls the night. From 5 to 18 players.',
-    dice='Everybody holds their card on their phone, and a voice calls the night. Nobody has to stay out to be the narrator.', gioca='Play now', leggi='How to host it', carte='Fifteen cards, eleven roles', gira='Drag the card to turn it.', come='What an evening looks like',
+    dice='Everybody holds their card on their phone, and a voice calls the night. Nobody has to stay out to be the narrator.', gioca='Play now', leggi='How to host it', carte='Sixteen cards, twelve roles', gira='Drag the card to turn it.', come='What an evening looks like',
     passi=['One of you creates the village. The others scan a code and come in, with nothing to install.', 'Everybody finds out in secret who they are: wolf, seer, villager…', 'At night all eyes are closed. The voice calls the roles, and who is called chooses.', 'At dawn somebody is missing. You talk, accuse and vote.'],
     domande='Questions', d=[
       ('Do we need a narrator?', 'No. The host’s phone calls the night with a recorded voice, and the host plays like everybody else.'),
+      ('Is it good for beginners?', 'Yes. The host chooses «Prima volta»: few roles, the voice explains the rules in a minute, and nobody dies on the first night.'),
       ('How many players?', f'From {MIN_GIOCATORI} to {MAX_GIOCATORI}. From eight up there are more special roles, and the deck adapts to the number of people.'),
       ('Can we play from different places?', 'Yes. The host turns on remote play: the narrator speaks from every phone, and you hold a button to talk.'),
       ('Which language is it in?', 'The game and the voice are in Italian.'),
@@ -200,15 +203,15 @@ def regole():
 <p>Servono da {MIN_GIOCATORI} a {MAX_GIOCATORI} persone. Ognuno riceve una carta e la guarda da solo: dice chi è, e non la mostra a nessuno fino alla fine.</p>
 <p>Nella versione classica uno fa il narratore e non gioca. Con questo gioco la voce la mette un telefono, così giocate tutti.</p></section>
 <section><h2>La notte</h2>
-<p>Tutti chiudono gli occhi. Il narratore chiama i ruoli uno alla volta, e solo chi è chiamato li apre e fa la sua scelta in silenzio. I lupi si mettono d’accordo su una preda, il Veggente scruta una persona, il Cavaliere ne protegge un’altra.</p></section>
+<p>Tutti chiudono gli occhi. Il narratore chiama i ruoli uno alla volta, e solo chi è chiamato li apre e fa la sua scelta in silenzio. I lupi si mettono d’accordo su una preda, il Veggente scruta una persona, il Cavaliere ne protegge un’altra. Se di giorno qualcuno è finito al rogo, il Medium scopre se era un lupo.</p></section>
 <section><h2>Il giorno</h2>
 <p>All’alba si scopre chi è morto. Poi si parla: ci si difende, si accusa, si mente. Quando il tempo finisce si vota, e chi riceve più voti lascia il gioco. Di regola i più votati vanno al ballottaggio: prima ognuno ha 30 secondi per difendersi, poi votano gli altri.</p>
-<p>Chi muore non dice che ruolo aveva. Le carte si scoprono tutte insieme a partita finita.</p></section>
+<p>Chi muore non dice che ruolo aveva. Le carte si scoprono tutte insieme a partita finita. Solo il Medium sa qualcosa prima, e può dirlo o tenerselo.</p></section>
 <section><h2>Chi vince</h2>
 <p><b>Il villaggio</b> vince quando non resta nessun lupo. <b>I lupi</b> vincono quando sono almeno quanti tutti gli altri. Il Pazzo vince da solo se lo mandate al rogo, e il Criceto Mannaro ruba la vittoria a tutti se arriva vivo alla fine.</p></section>
 <section><h2>I ruoli</h2><ul class="ruoli">{ruoli}</ul></section>
 <section><h2>Quanti lupi servono</h2>
-<p>È il mazzo che il gioco consiglia per ogni numero di persone. Chi conduce lo può cambiare.</p>
+<p>È il mazzo «Classica», quello da cui si parte. Ce ne sono altri due già pronti: «Prima volta», con pochi ruoli, ed «Esperti», con il Medium e tutti quelli che ci stanno. Chi conduce può cambiare ogni carta.</p>
 <table><thead><tr><th>Giocatori</th><th>Lupi</th><th>Gli altri</th></tr></thead><tbody>{''.join(riga(n) for n in range(MIN_GIOCATORI, MAX_GIOCATORI + 1))}</tbody></table></section>
 <section><h2>Le varianti</h2>
 <p>Ogni gruppo ha le sue abitudini. Queste si scelgono prima di cominciare; la prima di ogni riga è quella di partenza.</p>
@@ -217,7 +220,7 @@ def regole():
 <footer>Di Francy02 · <a href="@./">Presentazione</a> · <a href="{REPO}/blob/main/README.it.md">Il progetto</a> · <a href="{REPO}/blob/main/CREDITS.it.md">Crediti</a> · <a href="{REPO}/blob/main/LICENSE">Licenza</a></footer>
 </main>'''
     briciole = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Lupus in Fabula', 'item': SITO}, {'@type': 'ListItem', 'position': 2, 'name': 'Regole', 'item': SITO + 'regole/'}]}
-    pagina('it', 'regole/', 'Lupus in Fabula: regole, ruoli e quanti lupi servono', 'Le regole di Lupus in Fabula in due minuti: la notte, il giorno, che cosa fanno gli undici ruoli, chi vince e quanti lupi servono da 5 a 18 giocatori.',
+    pagina('it', 'regole/', 'Lupus in Fabula: regole, ruoli e quanti lupi servono', 'Le regole di Lupus in Fabula in due minuti: la notte, il giorno, che cosa fanno i dodici ruoli, chi vince e quanti lupi servono da 5 a 18 giocatori.',
            corpo, '', [briciole, {'@type': 'Article', 'headline': 'Le regole di Lupus in Fabula', 'inLanguage': 'it', 'image': SITO + 'docs/images/social.jpg', 'mainEntityOfPage': SITO + 'regole/', 'author': GIOCO['author'], 'about': {'@id': SITO + '#gioco'}}], 'crepuscolo')
 
 if __name__ == '__main__':

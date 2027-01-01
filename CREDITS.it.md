@@ -31,7 +31,7 @@ Il narratore è una voce sintetica registrata in anticipo con [ElevenLabs](https
 
 ## Immagini
 
-- I diciassette personaggi sono inventati: disegnati con un modello di intelligenza artificiale (Seedream 5.5, tramite Higgsfield) partendo da descrizioni scritte, senza fotografie. Ogni somiglianza con persone vere è casuale.
+- I diciotto personaggi sono inventati: disegnati con un modello di intelligenza artificiale (Seedream 5.5, tramite Higgsfield) partendo da descrizioni scritte, senza fotografie. Ogni somiglianza con persone vere è casuale.
 - Le cornici nascono da carte fatte in passato per lo stesso gioco, ripulite e ricomposte.
 - Il rilievo delle carte è stimato con [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) (Apache 2.0). Il modello non è incluso.
 - Il villaggio, i medaglioni dei ruoli e i simboli dell'interfaccia sono disegnati dal codice.

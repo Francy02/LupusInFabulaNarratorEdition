@@ -106,8 +106,8 @@ const Scena = (() => {
     for (let i = 0; i < 150; i++) { const a = r() * 6.3, d = Math.sqrt(r()), px = x + s * .06 + Math.cos(a) * d * s * .56, py = base - s * .72 + Math.sin(a) * d * s * .34, k = Math.cos(a) * da * .5 - Math.sin(a) * .6 + (r() - .5) * .7; c.fillStyle = css(k > .28 ? chiaro : scuro, k > .28 ? .75 : .9); c.beginPath(); c.ellipse(px, py, s * .055, s * .03, r() * 3, 0, 7); c.fill() }
   }
 
-  function dipingi(tela, o, n) {
-    const dpr = Math.min(2, devicePixelRatio || 1), W = largo, c = tela.getContext('2d'), r = caso(4242)
+  function dipingi(tela, o, n, dpr = Math.min(2, devicePixelRatio || 1)) {
+    const W = largo, c = tela.getContext('2d'), r = caso(4242)
     tela.width = W * dpr; tela.height = ALTO * dpr; tela.style.width = W + 'px'; tela.style.height = ALTO + 'px'
     c.scale(dpr, dpr)
     const cx = W / 2, mezzo = Math.min(W, 620) / 2
@@ -199,7 +199,12 @@ const Scena = (() => {
     accendi(vivi)
     const brucia = nome === 'rogo'; if (brucia !== !!faville.children.length) faville.innerHTML = brucia ? Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;--t:${3 + i * 7 % 5}s;--d:${-(i * 1.7 % 6)}s;--s:${2 + i % 3}px;--v:${(i % 2 ? 1 : -1) * (12 + i * 5 % 40)}px"></i>`).join('') : ''
   }
+  // un paesaggio tutto suo, per l'immagine da mandare agli amici
+  function quadro(nome, n, W) {
+    const era = [largo, posti], tela = telaNuova(1, 1), o = ORE[nome]; largo = W; dipingi(tela, o, stretto(n), 2); const dipinte = posti; [largo, posti] = era
+    return { tela, luci: dipinte, cielo: o.cielo, suolo: o.suolo, orizzonte: ORIZZ, alto: ALTO, luna: o.astro.startsWith('luna') && astro.firstChild, rossa: o.astro === 'luna rossa' }
+  }
   luna()
   let fermo; addEventListener('resize', () => { clearTimeout(fermo); fermo = setTimeout(() => { if (ora && ora !== 'buio' && document.documentElement.clientWidth !== largo) Scena.rifai?.() }, 200) })
-  return { mostra, prepara }
+  return { mostra, prepara, quadro }
 })()

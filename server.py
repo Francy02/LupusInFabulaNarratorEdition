@@ -7,7 +7,7 @@ from urllib.parse import quote, urlsplit
 import segno
 from aiohttp import ClientError, ClientSession, ClientTimeout, WSMsgType, web
 import salvataggio
-from gioco import AUDIO, BASE, REGOLE, RUOLI, Errore, Partita
+from gioco import AUDIO, BASE, PARTENZE, REGOLE, RUOLI, Errore, Partita
 
 PUB = BASE / 'public'
 PORTA = int(os.environ.get('PORT', 8080))
@@ -131,7 +131,7 @@ def impronte():
     pesanti = [f for c in ('audio', 'musica', 'suoni', 'img', 'font') for f in sorted((PUB / c).rglob('*')) if f.suffix in ('.mp3', '.webp', '.png', '.woff2')]
     return {f.relative_to(PUB).as_posix(): edizione(f)[1:] for f in [*pesanti, *(PUB / x for x in CODICE)]}
 
-CODICE = 'scena.css', 'stile.css', 'scena.js', 'carta3d.js', 'riti.js', 'radio.js', 'app.js', 'icone.svg'
+CODICE = 'scena.css', 'stile.css', 'scena.js', 'carta3d.js', 'riti.js', 'radio.js', 'ricordo.js', 'app.js', 'icone.svg'
 @functools.lru_cache(None)
 def firma(f, modificato):
     """Il telefono la ricalcola: se da GitHub arrivasse un file diverso da questo, non lo eseguirebbe."""
@@ -406,6 +406,8 @@ async def canale(req):
                         p._aggiorna_comp()
                     elif t == 'minuti' and p.fase == 'lobby':
                         p.minuti = min(15, max(1, p.minuti + (1 if m.get('delta') == 1 else -1)))
+                    elif t == 'partenza':
+                        p.cambia_partenza(m.get('quale'))
                     elif t == 'regola':
                         p.cambia_regola(m.get('chiave'), m.get('valore'))
                     elif t == 'pausa':
@@ -552,7 +554,7 @@ def prepara_ruoli():
         musica[m] = [indirizzo_di(f) for f in brani(PUB / 'musica' / m)]
     t = scrivi(dict(ruoli={k: dict(nome=v['nome'], squadra=v['squadra'], testo=v['testo']) for k, v in RUOLI.items()}, effetti=effetti, lontani=lontani, musica=musica, cadute=[indirizzo_di(f) for f in sorted(AUDIO.glob('caduta-*.mp3'))],
                                   carte=[dict(file=c, ruolo=k) for k, v in RUOLI.items() for c in v['carte'] if c != 'retro'],
-                                  regole={k: dict(nome=v[0], scelte=v[1]) for k, v in REGOLE.items()}))
+                                  partenze={k: dict(nome=v['nome'], testo=v['testo']) for k, v in PARTENZE.items()}, regole={k: dict(nome=v[0], scelte=v[1]) for k, v in REGOLE.items()}))
     return t, f'?{zlib.crc32(t.encode()):x}'
 
 def fisso(percorso, chiesta):

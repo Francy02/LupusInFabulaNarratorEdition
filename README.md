@@ -64,24 +64,32 @@ mine. This is the edition for everybody: the characters on the cards are invente
 | <img src="docs/images/home.webp" width="244" alt="The first screen, a village of stone huts under the moon"> | <img src="docs/images/card.webp" width="244" alt="The card of the Wolf"> | <img src="docs/images/wolves.webp" width="244" alt="The wolves see whom the others are pointing at"> |
 | **The Seer looks** | **The verdict** | **The ending** |
 | <img src="docs/images/seer.webp" width="244" alt="The crystal ball of the Seer"> | <img src="docs/images/verdict.webp" width="244" alt="The result of a vote"> | <img src="docs/images/ending.webp" width="244" alt="The village wins and every role is revealed"> |
+| **Which game to play** | **The Medium listens** | **The keepsake** |
+| <img src="docs/images/starts.webp" width="244" alt="Three ways to start: first time, classic, experts"> | <img src="docs/images/medium.webp" width="244" alt="A spirit tells the Medium that it was a wolf"> | <img src="docs/images/memory.webp" width="244" alt="The picture with winners and roles, to send to your friends"> |
 
 <p align="center"><sub>The players are made up: those who skip the photo get one of these faces. Names are random too.</sub></p>
 
 ## What it does
 
-- **It narrates.** 310 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
+- **It narrates.** 325 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
   all the others, and a shout never follows a whisper. They are all in this repository: to play you need no key and no
   paid service.
 - **Every role has its own scene.** The crystal ball of the Seer, the shield of the Knight, the cauldron of the Witch: they
   move, and react to whom you touch.
+- **You start with a touch.** *Prima volta* (first time) has few roles, and the narrator explains the rules in a minute. *Classica* is
+  the usual deck. *Esperti* (experts) brings in every role that fits.
 - **The wolves agree in silence.** When a wolf touches somebody, the others see it on their phones. No nods, no
   hands, no noise.
-- **Three-dimensional cards.** Fifteen characters in layers, with a raised frame and gold leaf that
+- **Three-dimensional cards.** Sixteen characters in layers, with a raised frame and gold leaf that
   catches the light when you turn them.
 - **A village that lives.** One house for each player, with the window lit as long as they are alive. The sky follows the
   hour of the game.
 - **Your faces.** Write your name and take a photo, or skip it and get a face by chance.
 - **Roles stay secret.** When somebody dies, nobody is told who they were. The cards are all turned together, at the end.
+- **The evening has its own ranking.** Who won the most, who can smell a wolf, who always ends up at the stake. It disappears when the
+  village closes.
+- **A keepsake to send to your friends.** At the end of a game a button makes a picture with the winners and the role of everybody.
+  Your phone makes it, and nobody sees it until you send it.
 - **Only one phone makes noise.** Voice, sounds and music come from the host, all at the same volume.
 - **You can play from different places too.** The host turns it on with a touch: the narrator speaks from every phone, and you
   hold a button to be heard. At night the microphones are silent, and the dead can only listen.
@@ -90,7 +98,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 - **Nobody can cheat from the screen.** The rules are on the server, which sends to each phone only what that player
   may know.
 
-![Seven of the fifteen cards](docs/images/cards.webp)
+![Seven of the sixteen cards](docs/images/cards.webp)
 
 ## The roles
 
@@ -101,6 +109,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 | **Witch** (*Strega*) | the wolves | Every night finds out if a person is on the good side. |
 | **Possessed** (*Indemoniato*) | the wolves | Wins if the wolves win, but they do not know who it is. |
 | **Seer** (*Veggente*) | the village | Every night finds out if a person is good or bad. |
+| **Medium** (*Medium*) | the village | The night after somebody is burnt, finds out if it was a wolf. Nobody else knows. |
 | **Knight** (*Cavaliere*) | the village | Every night protects somebody, never the same person twice in a row. |
 | **Hunter** (*Cacciatore*) | the village | Has only one shot in the whole game, and fires it at night. |
 | **Masons** (*Massoni*) | the village | There are two, and they recognise each other on the first night. |
@@ -150,7 +159,8 @@ asleep when nobody uses it, and takes about a minute to wake up.
 
 ## How to play
 
-1. One of you creates the village. The others scan the QR code, or write its four letters.
+1. One of you creates the village. The others scan the QR code, or write its four letters. If somebody has never played, choose
+   **Prima volta**.
 2. Everybody presses and holds their card to find out who they are. Keep it to yourself.
 3. At night everybody closes their eyes. The voice calls one role at a time, and who is called chooses on their phone.
 4. At dawn you find out who is missing. Talk, accuse, vote: somebody goes to the stake. Who ends up in the

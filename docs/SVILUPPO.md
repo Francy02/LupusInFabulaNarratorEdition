@@ -7,7 +7,10 @@ Che cosa si può fare con il codice: vedi [LICENSE](../LICENSE).
 - **Avvio in casa (Windows):** doppio clic su `avvia.bat`, poi tutti aprono dal telefono l'indirizzo che appare (stesso Wi-Fi). Altrove: `pip install -r requirements.txt`, poi `python server.py` (Python 3.12).
 - **Provare da soli sul PC:** doppio clic su `prova-con-bot.bat`, poi crea un villaggio: entrano da soli 9 finti giocatori che giocano a caso. Per averne di più o di meno: `prova-con-bot.bat 14` (da 4 a 17). Funziona solo su quel computer.
 - **Regole:** in `gioco.py`. Ogni villaggio nuovo parte dalla prima scelta di ogni regola; chi conduce può cambiarle nella stanza, sotto «Regole», e valgono finché quel villaggio resta aperto.
-- **Ruoli segreti:** il ruolo di chi muore non si dice e non si mostra mai; tutti i ruoli si scoprono insieme, a partita finita.
+- **Ruoli segreti:** il ruolo di chi muore non si dice e non si mostra mai; tutti i ruoli si scoprono insieme, a partita finita. L'unica eccezione è il Medium: la notte dopo un rogo sa, lui solo, se il condannato era un lupo. La voce lo chiama anche se è morto, per non dare indizi.
+- **Partenze pronte:** sono in `PARTENZE`, in `gioco.py`. Ognuna sceglie il mazzo e poche regole; le altre restano come le ha messe chi conduce. La spiegazione del narratore (`spiega_…`) si sente una volta sola per villaggio.
+- **Classifica della serata:** `serata`, in `gioco.py`, segue il nome dei giocatori e vive quanto il villaggio. Le partite interrotte non contano.
+- **Ricordo della partita:** [`public/ricordo.js`](../public/ricordo.js) dipinge l'immagine finale sul telefono, con lo stesso villaggio di `scena.js`. Non passa dal server.
 - **I lupi si accordano indicando:** un tocco manda `indica`, che arriva solo al branco e non conferma niente. La conferma è `scegli`. Chi cambia idea la ritira.
 - **Ballottaggio:** chi è al ballottaggio non vota (regola «Chi è al ballottaggio»). Se ci finiscono tutti i vivi votano loro, altrimenti la partita resterebbe ferma.
 - **Nomi e facce:** ognuno scrive il proprio nome e, se vuole, si scatta una foto. Chi la salta riceve una faccia a caso fra quelle in `public/img/ritratto-*.webp` (i personaggi delle carte più Anselmo e Melusina, i due narratori): non dice nulla sul ruolo.

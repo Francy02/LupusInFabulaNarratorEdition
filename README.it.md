@@ -61,24 +61,32 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | <img src="docs/images/home.webp" width="244" alt="La prima schermata, un villaggio di trulli sotto la luna"> | <img src="docs/images/card.webp" width="244" alt="La carta del Lupo"> | <img src="docs/images/wolves.webp" width="244" alt="I lupi vedono chi stanno indicando gli altri"> |
 | **Il Veggente guarda** | **La sentenza** | **Il finale** |
 | <img src="docs/images/seer.webp" width="244" alt="La sfera di cristallo del Veggente"> | <img src="docs/images/verdict.webp" width="244" alt="Il risultato di una votazione"> | <img src="docs/images/ending.webp" width="244" alt="Vince il villaggio e si scoprono tutti i ruoli"> |
+| **Che partita si gioca** | **Il Medium ascolta** | **Il ricordo** |
+| <img src="docs/images/starts.webp" width="244" alt="Tre partenze: prima volta, classica, esperti"> | <img src="docs/images/medium.webp" width="244" alt="Uno spirito dice al Medium che era un lupo"> | <img src="docs/images/memory.webp" width="244" alt="L'immagine con vincitori e ruoli, da mandare agli amici"> |
 
 <p align="center"><sub>I giocatori sono finti: chi salta la foto riceve una di queste facce. Anche i nomi sono a caso.</sub></p>
 
 ## Che cosa fa
 
-- **Racconta.** 310 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
+- **Racconta.** 325 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
   le altre, e un grido non segue mai un sussurro. Sono tutte in questo archivio: per giocare non servono chiavi né servizi
   a pagamento.
 - **Ogni ruolo ha la sua scena.** La sfera del Veggente, lo scudo del Cavaliere, il calderone della Strega: si
   muovono, e reagiscono a chi tocchi.
+- **Si parte con un tocco.** «Prima volta» ha pochi ruoli, e il narratore spiega le regole in un minuto. «Classica» è il mazzo di
+  sempre. «Esperti» mette in gioco tutti i ruoli che ci stanno.
 - **I lupi si accordano in silenzio.** Quando un lupo tocca qualcuno, gli altri lo vedono sul loro telefono. Niente
   cenni, niente mani, niente rumori.
-- **Carte tridimensionali.** Quindici personaggi divisi in strati, con la cornice in rilievo e la foglia d'oro che prende la
+- **Carte tridimensionali.** Sedici personaggi divisi in strati, con la cornice in rilievo e la foglia d'oro che prende la
   luce quando le giri.
 - **Un villaggio che vive.** Una casa per ogni giocatore, con la finestra accesa finché è vivo. Il cielo segue l'ora della
   partita.
 - **Le vostre facce.** Scrivi il nome e scatta una foto, oppure saltala e ricevi una faccia a caso.
 - **I ruoli restano segreti.** Quando qualcuno muore non si dice chi era. Le carte si scoprono tutte insieme, alla fine.
+- **La serata ha la sua classifica.** Chi ha vinto di più, chi fiuta i lupi, chi finisce sempre al rogo. Sparisce quando il villaggio
+  chiude.
+- **Un ricordo da mandare agli amici.** A fine partita un tasto crea un'immagine con i vincitori e i ruoli di tutti. La prepara il
+  telefono, e non la vede nessuno finché non la mandi.
 - **Fa rumore un telefono solo.** Voce, suoni e musica escono da chi conduce, tutti allo stesso volume.
 - **Si gioca anche a distanza.** Chi conduce lo accende con un tocco: il narratore parla da ogni telefono, e per farsi sentire
   si tiene premuto un tasto. Di notte i microfoni tacciono, e chi è morto ascolta soltanto.
@@ -87,7 +95,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 - **Dallo schermo non si imbroglia.** Le regole stanno sul server, che manda a ogni telefono solo ciò che quel giocatore può
   sapere.
 
-![Sette delle quindici carte](docs/images/cards.webp)
+![Sette delle sedici carte](docs/images/cards.webp)
 
 ## I ruoli
 
@@ -98,6 +106,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Strega** | i lupi | Ogni notte scopre se una persona sta con i buoni. |
 | **Indemoniato** | i lupi | Vince se vincono i lupi, che però non sanno chi è. |
 | **Veggente** | il villaggio | Ogni notte scopre se una persona è buona o cattiva. |
+| **Medium** | il villaggio | La notte dopo un rogo scopre se il condannato era un lupo. Lo sa soltanto lui. |
 | **Cavaliere** | il villaggio | Ogni notte protegge qualcuno, mai la stessa persona due volte di fila. |
 | **Cacciatore** | il villaggio | Ha un colpo solo in tutta la partita, e lo spara di notte. |
 | **Massoni** | il villaggio | Sono due, e la prima notte si riconoscono. |
@@ -105,7 +114,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Pazzo** | sé stesso | Vince da solo se il villaggio lo manda al rogo. |
 | **Criceto Mannaro** | sé stesso | Se arriva vivo alla fine, ruba la vittoria a tutti. |
 
-Chi conduce sceglie il mazzo e le regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti
+Il Medium è nel mazzo «Esperti», oppure lo aggiungi a mano. Chi conduce sceglie carte e regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti
 insieme, ballottaggio, tempo per difendersi, voto dei morti, voti in diretta, tempi.
 
 ## Che cosa serve
@@ -147,7 +156,8 @@ quando nessuno lo usa, e per svegliarsi gli serve circa un minuto.
 
 ## Come si gioca
 
-1. Uno crea il villaggio. Gli altri inquadrano il codice QR, o scrivono le sue quattro lettere.
+1. Uno crea il villaggio. Gli altri inquadrano il codice QR, o scrivono le sue quattro lettere. Se qualcuno non ha mai giocato, scegliete
+   **Prima volta**.
 2. Ognuno tiene premuto sulla sua carta per scoprire chi è. E se lo tiene per sé.
 3. Di notte tutti chiudono gli occhi. La voce chiama un ruolo alla volta, e chi è chiamato sceglie dal suo telefono.
 4. All'alba si scopre chi manca. Si parla, si accusa, si vota: qualcuno finisce al rogo. Chi va al

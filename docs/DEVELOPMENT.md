@@ -7,7 +7,10 @@ What you may do with the code: see [LICENSE](../LICENSE). Names, comments and me
 - **Start it at home (Windows):** double-click `avvia.bat`, then everybody opens the address that appears (same Wi-Fi). Elsewhere: `pip install -r requirements.txt`, then `python server.py` (Python 3.12).
 - **Try it alone:** double-click `prova-con-bot.bat`, then create a village: 9 made-up players come in and play at random. For more or fewer: `prova-con-bot.bat 14` (from 4 to 17). It works on that computer only.
 - **Rules:** in `gioco.py`. A new village starts from the first choice of every rule; the host can change them in the room, under "Regole", and they last as long as that village stays open.
-- **Secret roles:** the role of a dead player is never said and never shown; all of them are revealed together, when the game is over.
+- **Secret roles:** the role of a dead player is never said and never shown; all of them are revealed together, when the game is over. The only exception is the Medium: the night after somebody is burnt, they alone know if it was a wolf. The voice calls them even when they are dead, so as not to give hints.
+- **Ready-made starts:** they are in `PARTENZE`, in `gioco.py`. Each one sets the deck and a few rules; the others stay as the host left them. The explanation of the narrator (`spiega_…`) is heard only once in a village.
+- **Ranking of the evening:** `serata`, in `gioco.py`, follows the names of the players and lasts as long as the village. Games that were stopped do not count.
+- **Keepsake of the game:** [`public/ricordo.js`](../public/ricordo.js) paints the final picture on the phone, with the same village of `scena.js`. It does not go through the server.
 - **The wolves agree by pointing:** a touch sends `indica`, which reaches only the pack, without a confirmation. The confirmation is `scegli`. Whoever changes their mind withdraws it.
 - **Runoff:** who is in the runoff does not vote. If all the living are in it they do vote, otherwise the game would be stuck.
 - **Names and faces:** everybody writes their name and, if they like, takes a photo. Those who skip it get one of the faces in `public/img/ritratto-*.webp` by chance (the characters of the cards, plus Anselmo and Melusina, the two narrators): it says nothing about the role.

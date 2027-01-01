@@ -77,6 +77,25 @@ const Rito = (() => {
       if (es>0.) for (int i=0;i<7;i++){ float k = float(i), v = fract(t*.3+caso(vec2(k,2.))); c += f*vec3(1.,.95,.75)*goccia(p-vec2(cos(k*2.4),sin(k*2.4))*(.35+.5*caso(vec2(k,3.))),1300.)*sin(v*3.14)*1.8; }
       c *= 1.-.72*fra(.80,1.,r); c += vec3(.35,.38,.42)*fra(.035,0.,abs(r-.955))*(.35+.65*fra(-.4,.9,dot(p,vec2(-.5,.8))))*.6; return c; }`,
 
+    // la candela del medium: dalla nebbia esce il volto di chi è bruciato, che poi si schiarisce o si riempie di brace
+    medium: `
+    float fin(){ return fra(1.15,2.0,sv); }
+    vec3 colore(){ return fin()*(es>0. ? vec3(.46,.80,1.) : vec3(.95,.15,.07)); }
+    vec3 alone(vec2 p, float r){ float v = nube(p*2.1+vec2(0.,-t*.5)); return mix(vec3(.14,.34,.60),colore(),fin())*exp(-(r-1.)*5.2)*(.28+v*.8+fra(0.,1.2,sv)*.3); }
+    vec3 scena(vec2 p, float r){
+      float su = fra(0.,1.25,sv), f = fin(), lampo = fra(1.0,1.3,sv)*(1.-fra(1.3,2.2,sv));
+      vec2 q = vec2(p.x*(1.55-.40*p.y)+.20*sin(p.y*3.1+t*.6), p.y*1.15-t*.22-su*su*.8); float n = nube(q*1.9), m = nube(q*3.3+n*2.1+vec2(t*.05,-t*.15));
+      vec3 a2 = mix(vec3(.10,.26,.45), es>0. ? vec3(.20,.42,.62) : vec3(.42,.05,.03), f), a3 = mix(vec3(.64,.88,1.), es>0. ? vec3(.86,.97,1.) : vec3(1.,.42,.12), f);
+      vec3 c = mix(vec3(.010,.020,.058),a2,fra(.30,.80,m)); c = mix(c,a3,pow(fra(.56,.98,m),2.)*.75);
+      float vela = fra(.32,.76, m*.95+(1.-sc)*.9+su*(1.-f)*.40-f*.42+.05); vec3 v = viso(p/.88); float l = dot(v,vec3(.30,.59,.11));
+      vec3 spirito = mix(vec3(.02,.06,.15),vec3(.78,.95,1.10),pow(l,.85)), brace = mix(vec3(.10,.01,.02),vec3(1.05,.62,.46),l);
+      c = mix(c, mix(spirito, es>0. ? v*vec3(.96,1.02,1.08) : brace, f*.75), sc*fra(.98,.58,r)*(1.-vela));
+      if (es < 0.) { float k = nube(p*3.8-vec2(t*.05,t*.55)); c = mix(c, vec3(.05,.004,.010), f*fra(.45,1.,r+k*.25-.12)); c += f*vec3(1.,.24,.05)*pow(1.-abs(2.*k-1.),9.)*fra(.40,1.,r)*1.1; }
+      else if (es > 0.) c += f*vec3(.50,.82,1.)*fra(.55,1.,r)*.38;
+      for (int i=0;i<8;i++){ float k = float(i), u = fract(t*(.13+.07*caso(vec2(k,4.)))+k*.29); vec2 b = vec2(sin(t*.5+k*2.3)*.18+(caso(vec2(k,8.))-.5)*1.1*u, -.62+1.5*u); c += a3*(goccia(p-b,900.)*1.2+goccia(p-b,60.)*.16)*sin(u*3.14)*(1.-f*fra(1.,.45,r)); }
+      vec2 b = p-vec2(.02*sin(t*5.3)*sin(t*2.1),-.72); float fl = length(vec2(b.x*3.2,b.y*(b.y>0. ? 1.05 : 2.8))), tr = .86+.14*sin(t*11.)*sin(t*4.3); vec3 fu = mix(vec3(.42,.74,1.), es>0. ? vec3(.80,.94,1.) : vec3(1.,.36,.10), f);
+      c += fu*(fra(.21,.02,fl)*1.3+goccia(b,8.)*.42*tr)+vec3(1.)*fra(.10,.0,fl)*.6; c += .30*lampo*fu*(1.25-r*.7); return c*(1.-.35*fra(.78,1.02,r)); }`,
+
     // il branco nel buio: un paio d'occhi per lupo, che s'arrossano man mano che si è d'accordo; poi tre artigli di luce
     lupo: `
     vec3 colore(){ return vec3(.92,.16,.07)*max(fra(.85,1.1,sv)*.85, un*.35*sc); }
@@ -330,12 +349,12 @@ const Polvere = (() => {
     stella: 'M0-1Q.1-.1 1 0Q.1 .1 0 1Q-.1 .1-1 0Q-.1-.1 0-1Z', bolla: 'M.8 0A.8 .8 0 1 1-.8 0A.8 .8 0 1 1 .8 0ZM.62 0A.62 .62 0 1 0-.62 0A.62 .62 0 1 0 .62 0ZM-.1-.5A.12 .12 0 1 1-.34-.5A.12 .12 0 1 1-.1-.5Z',
     occhi: 'M-1-.28Q-.5-.34-.14 .2Q-.72 .34-1-.28ZM1-.28Q.5-.34 .14 .2Q.72 .34 1-.28Z', piuma: 'M0 1Q-.03 .72-.06 .6Q-.46 .3-.34-.3Q-.2-.8 .12-1Q.42-.5 .32 0Q.26 .4 .04 .6Q.03 .75 .04 1Z', scudo: 'M-.72-.78Q0-.6 .72-.78V.02Q.66 .64 0 1Q-.66 .64-.72 .02ZM-.5-.53V.02Q-.46 .48 0 .74Q.46 .48 .5 .02V-.53Q0-.4-.5-.53Z',
     dardo: 'M0-1L.24-.5L.06-.56V.6L.26 .95L0 .8L-.26 .95L-.06 .6V-.56L-.24-.5Z', squadra: 'M0-.9L.95 .75H-.95ZM0-.56L-.68 .59H.68Z', lucciola: 'M.34 0A.34 .34 0 1 1-.34 0A.34 .34 0 1 1 .34 0Z', chicco: 'M0-.95Q.5-.2 .3 .5Q.15 .85 0 .95Q-.15 .85-.3 .5Q-.5-.2 0-.95Z',
-    rombo: 'M0-.95L.6 0L0 .95L-.6 0Z', fiamma: 'M0-1Q.1-.5 .44-.1Q.72 .4 .3 .8Q0 1-.3 .8Q-.72 .4-.4-.05Q-.3 .2-.16 .22Q-.3-.4 0-1Z', scintilla: 'M0-1Q.13 0 0 1Q-.13 0 0-1Z'
+    spettro: 'M0-1Q.66-.96 .62-.2V.92L.31 .64L0 .96L-.31 .64L-.62 .92V-.2Q-.66-.96 0-1ZM-.38-.32A.14 .2 0 1 0-.1-.32A.14 .2 0 1 0-.38-.32ZM.1-.32A.14 .2 0 1 0 .38-.32A.14 .2 0 1 0 .1-.32Z', rombo: 'M0-.95L.6 0L0 .95L-.6 0Z', fiamma: 'M0-1Q.1-.5 .44-.1Q.72 .4 .3 .8Q0 1-.3 .8Q-.72 .4-.4-.05Q-.3 .2-.16 .22Q-.3-.4 0-1Z', scintilla: 'M0-1Q.13 0 0 1Q-.13 0 0-1Z'
   }
   // figura, moto, quante, grandezza
   const RUOLI = {
     veggente: ['stella', 'giro', 26, 8], strega: ['bolla', 'sale', 22, 10], lupo: ['occhi', 'spunta', 12, 15], gufo: ['piuma', 'cade', 16, 13], cavaliere: ['scudo', 'cade', 18, 11], cacciatore: ['dardo', 'scatta', 12, 15],
-    massone: ['squadra', 'spunta', 14, 13], contadino: ['chicco', 'sale', 22, 8], pazzo: ['rombo', 'cade', 24, 8], indemoniato: ['fiamma', 'sale', 24, 10], criceto: ['scintilla', 'giro', 24, 9]
+    medium: ['spettro', 'sale', 16, 12], massone: ['squadra', 'spunta', 14, 13], contadino: ['chicco', 'sale', 22, 8], pazzo: ['rombo', 'cade', 24, 8], indemoniato: ['fiamma', 'sale', 24, 10], criceto: ['scintilla', 'giro', 24, 9]
   }
   const ORO = ['#ffd98f', '#ffc562', '#fff0c8']
   const FINALI = {

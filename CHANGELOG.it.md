@@ -2,6 +2,15 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 1.3.0
+
+- **Il Medium.** Un ruolo nuovo del villaggio: la notte dopo un rogo, uno spirito gli dice se il condannato era un lupo. Ha la sua
+  carta, la sua scena e le sue frasi. Sta nel mazzo «Esperti», oppure lo aggiungi a mano.
+- **Tre partenze pronte.** «Prima volta», «Classica» ed «Esperti»: con un tocco hai mazzo e regole. Con «Prima volta» il narratore
+  spiega come si gioca, e la prima notte non muore nessuno.
+- **La classifica della serata.** Chi ha vinto di più, chi ha votato più lupi, chi è finito più volte al rogo.
+- **Il ricordo della partita.** Alla fine puoi mandare agli amici un'immagine con i vincitori e i ruoli di tutti.
+
 ## 1.2.0
 
 - **L'ultima difesa.** Prima del ballottaggio ogni accusato ha 30 secondi per parlare, con il tempo sullo schermo. L'ultima

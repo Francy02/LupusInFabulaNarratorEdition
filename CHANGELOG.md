@@ -2,6 +2,15 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 1.3.0
+
+- **The Medium.** A new role for the village: the night after somebody is burnt, a spirit tells them if it was a wolf. It has its own
+  card, its own scene and its own lines. It is in the *Esperti* deck, or you can add it by hand.
+- **Three ready-made starts.** *Prima volta* (first time), *Classica* and *Esperti* (experts): one touch sets deck and rules. With
+  *Prima volta* the narrator explains how to play, and nobody dies on the first night.
+- **The ranking of the evening.** Who won the most, who voted the most wolves, who was burnt most often.
+- **The keepsake of the game.** At the end you can send your friends a picture with the winners and the role of everybody.
+
 ## 1.2.0
 
 - **The last defence.** Before the runoff each accused player has 30 seconds to speak, with the time on the screen. Who has more

@@ -164,7 +164,7 @@ class Regole(unittest.TestCase):
             self.assertEqual(set(p.esito['prossimi']), {g[0].id, g[1].id, g[2].id}); self.assertIsNone(p.esito['eliminato'])
 
     def test_regole_di_partenza_della_compagnia(self):
-        self.assertEqual(Partita('X').regole, dict(dove='insieme',
+        self.assertEqual(Partita('X').regole, dict(dove='insieme', spiega='no',
             notte='occhi', tempo_ruolo='180', prima_notte='uccidono', voto_diretto='si', voti='palesi', ballottaggio='sempre', difesa='30', candidati='fermi', pari_finale='rivota', morti='votano', gufo='ignora',
             indemoniato='buono', strega='cattivo', protegge_se='si', protegge_colpo='no', criceto_lupi='immune', criceto_veggente='muore'))
 
@@ -252,6 +252,95 @@ class Regole(unittest.TestCase):
         resta = p.scadenza - p.ora.t; p.linea(g[5], False); p.ora.t += 6; self.assertTrue(p.tempo()); self.assertTrue(p.sospesa and p.pausa); p.visto(g[0]); self.assertEqual(p.difesa['chi'], g[0].id)
         p.ora.t += 300; p.linea(g[5], True); p.ora.t += .3; self.assertTrue(p.tempo()); self.assertEqual((p.fase, p.difesa['chi'], p.pausa), ('difesa', g[0].id, None)); self.assertGreater(p.scadenza - p.ora.t, resta - 7)
 
+    def test_medium(self):
+        """Dopo un rogo il medium sa se il bruciato era un lupo. Lo sa soltanto lui, e solo questo."""
+        dette = lambda p: [v['file'].rsplit('-', 1)[0] for v in p.narr['voci']]
+        for bruciato, era in (('lupo', 'cattivo'), ('gufo', 'buono'), ('strega', 'buono'), ('indemoniato', 'buono'), ('contadino', 'buono')):
+            for come in ('insieme', 'occhi'):
+                ruoli = ['lupo', 'lupo', 'medium', bruciato, 'gufo', 'strega', *['contadino'] * 7]
+                p, g = crea(*ruoli, notte=come, morti='guardano', strega='cattivo', indemoniato='cattivo'); m, b = g[2], g[3]; chiamato = []
+                def buio(q):
+                    for _ in range(3000):
+                        if q.fase != 'notte': break
+                        q.ora.t += .5; q.tempo()
+                        if any(k == 'apre_medium' for k in dette(q)): chiamato.append(q.turno)
+                        for x in q.attesi():
+                            if x.id in q.visioni:
+                                if q.vista(x).get('visione'): viste[x] = q.vista(x)['visione']
+                                q.visto(x); continue
+                            a = q.azione(x); q.scegli(x, q.g(g[-q.turno].id).id if a['tipo'] == 'sbrana' else None if a['salta'] else a['bersagli'][0])
+                    while q.fase == 'visioni':
+                        for x in q.attesi(): viste[x] = q.vista(x).get('visione'); q.visto(x)
+                viste = {}; buio(p); self.assertEqual(p.fase, 'alba'); self.assertFalse('esito' in (viste.get(m) or {}) or chiamato, 'nessuno è ancora bruciato')
+                vota(p, {x: b for x in g if x is not b} | {b: g[6]}); self.assertEqual(p.esito['eliminato'], b.id)
+                viste = {}; p.avanti(); buio(p); self.assertEqual(p.fase, 'alba'); v = viste[m]
+                self.assertEqual((v['titolo'], v['volto'], v['esito'], v['testo']), (b.nome, b.id, era, 'Era un lupo.' if era == 'cattivo' else 'Non era un lupo.'), (bruciato, come))
+                for x, altra in viste.items():
+                    if x is not m and altra: self.assertNotIn('un lupo.', altra['testo'])
+                if come == 'occhi': self.assertEqual(set(chiamato), {2})
+                for x in g: self.assertFalse('era un lupo' in json.dumps(p.vista(x), ensure_ascii=False).lower(), 'all’alba non lo si rilegge più: nemmeno gli altri lo vedono')
+
+    def test_medium_morto_o_senza_roghi(self):
+        """Se il medium è morto la voce lo chiama lo stesso, e finge di aspettare; se nessuno è bruciato non lo chiama affatto."""
+        def sentite(vivo, rogo):
+            p, g = crea('lupo', 'medium', *['contadino'] * 7, notte='occhi'); g[1].vivo = vivo; g[2].vivo = False; p.turno = 1
+            p.cronaca = [dict(tipo='notte', turno=1, morti=[], eventi=[], sospetti={}), dict(tipo='voto', turno=1, voti={}, eliminato=g[2].id if rogo else None)]; p._notte(); dette, aperti = [], set()
+            while p.fase == 'notte':
+                p.ora.t += .3; p.tempo(); k = p.narr['voci'][-1]['file'].rsplit('-', 1)[0]; dette += [] if dette and dette[-1] == k else [k]
+                for x in p.attesi():
+                    aperti.add(x.ruolo); p.visto(x) if x.id in p.visioni else p.scegli(x, p.azione(x)['bersagli'][0])
+            return dette, aperti
+        for vivo in (True, False):
+            dette, aperti = sentite(vivo, True); self.assertIn('apre_medium', dette); self.assertIn('chiude_medium', dette); self.assertEqual('medium' in aperti, vivo)
+            self.assertNotIn('apre_medium', sentite(vivo, False)[0])
+
+    def test_partenze(self):
+        p = Partita('X', ora=Ora())
+        for i in range(5): p.entra(f'G{i}', None)
+        mie = dict(p.regole)
+        for n in range(5, 19):
+            while len(p.giocatori) < n: p.entra(f'G{len(p.giocatori)}', None)
+            for k in PARTENZE:
+                p.cambia_partenza(k); self.assertEqual(p.comp, composizione_consigliata(n, k)); self.assertIsNone(p.problema(), (n, k)); self.assertIn(p.comp['massone'], (0, 2)); self.assertEqual(set(p.comp), set(SPECIALI))
+                self.assertEqual((p.regole['spiega'], p.regole['prima_notte']), ('si', 'guardano') if k == 'prima' else ('no', 'uccidono'))
+                if k == 'prima': self.assertFalse({r for r, q in p.comp.items() if q} - {'lupo', 'veggente', 'cavaliere', 'cacciatore'})
+                if k == 'esperti' and n >= 8: self.assertTrue(p.comp['medium'])
+        p.cambia_partenza('classica'); self.assertEqual(p.regole, mie, 'le regole del gruppo tornano com’erano'); self.assertFalse(p.comp['medium'])
+        p.cambia_partenza('esperti'); self.assertTrue(all(p.comp[r] for r in SPECIALI), 'in diciotto ci sono tutti'); p.esci(p.giocatori[-1]); self.assertEqual(p.comp, composizione_consigliata(17, 'esperti'))
+        # una carta toccata a mano resta, finché non si sceglie di nuovo una partenza
+        p.cambia_comp('pazzo', -1); mio = dict(p.comp); p.entra('Ultimo', None); self.assertEqual(p.comp, mio); p.cambia_partenza('esperti'); self.assertEqual(p.comp, composizione_consigliata(18, 'esperti'))
+        for no in ('boh', None, ['prima']):
+            with self.assertRaises(Errore): p.cambia_partenza(no)
+        p.inizia(); self.assertEqual(p.fase, 'ruoli')
+        with self.assertRaises(Errore): p.cambia_partenza('prima')
+
+    def test_spiegazione_una_volta_sola(self):
+        p = Partita('X', ora=Ora())
+        for i in range(6): p.entra(f'G{i}', None)
+        p.cambia_partenza('prima'); p.inizia(); self.assertEqual(p.fase, 'spiega'); self.assertEqual([v['file'] for v in p.narr['voci']], [f'spiega_{k}-0' for k in ('carte', 'notte', 'giorno', 'voto', 'fine')])
+        for g in p.giocatori: v = json.dumps(p.vista(g)); self.assertNotIn(g.ruolo, json.dumps(p.vista(g)['io']), 'la carta si scopre dopo'); self.assertFalse(p.attesi() or p.azione(g))
+        q = Partita('X', ora=p.ora); q.riprendi_da(json.loads(json.dumps(p.copia()))); self.assertEqual((q.fase, q.partenza), ('spiega', 'prima'))
+        p.ora.t += 500; p.tempo(); self.assertEqual(p.fase, 'spiega'); p.avanti(); self.assertEqual(p.fase, 'ruoli'); self.assertEqual(p.vista(p.giocatori[0])['io']['ruolo'], p.giocatori[0].ruolo)
+        p.termina(); p.rivincita(); self.assertEqual((p.regole['spiega'], p.partenza), ('no', 'prima')); p.inizia(); self.assertEqual(p.fase, 'ruoli', 'alla rivincita lo sanno già')
+
+    def test_classifica_della_serata(self):
+        p, g = crea('lupo', 'veggente', *['contadino'] * 5, morti='guardano'); riga = lambda q, x: next(r for r in q.vista(x)['serata'] if r['id'] == x.id)
+        self.assertNotIn('serata', {k for k, v in p.vista(g[0]).items() if v}, 'durante la partita non c’è')
+        notte(p, {g[0]: g[2]}); alba(p); vota(p, {g[0]: g[3], g[1]: g[0], g[3]: g[0], g[4]: g[3], g[5]: g[3], g[6]: g[3]}); self.assertEqual(p.esito['eliminato'], g[3].id)
+        p.avanti(); notte(p, {g[0]: g[4]}); alba(p); vota(p, {g[0]: g[1], g[1]: g[0], g[5]: g[0], g[6]: g[0]}); p.avanti(); self.assertEqual((p.fase, p.fine), ('fine', 'buoni'))
+        atteso = {0: (1, 0, 0, 1), 1: (1, 1, 2, 0), 2: (1, 1, 0, 0), 3: (1, 1, 1, 1), 4: (1, 1, 0, 0), 5: (1, 1, 1, 0), 6: (1, 1, 1, 0)}
+        tutte = lambda q: {i: tuple(riga(q, x)[k] for k in ('partite', 'vinte', 'lupi', 'roghi')) for i, x in enumerate(q.giocatori)}
+        self.assertEqual(tutte(p), atteso); q = Partita('X', ora=p.ora); q.riprendi_da(json.loads(json.dumps(p.copia()))); self.assertEqual(tutte(q), atteso)
+        p.rivincita(); self.assertEqual(tutte(p), atteso); p.inizia(); p.termina(); self.assertEqual(tutte(p), atteso, 'una partita interrotta non conta')
+        # chi esce e rientra con lo stesso nome ritrova i suoi punti, chi è nuovo parte da zero senza comparire
+        p.rivincita(); p.esci(p.giocatori[5]); p.entra('g5', None); self.assertEqual(riga(p, p.giocatori[-1])['vinte'], 1); nuovo = p.entra('Nuovo', None); self.assertNotIn(nuovo.id, [r['id'] for r in p.vista(nuovo)['serata']])
+
+    def test_copie_di_prima_delle_novita(self):
+        p, g = crea('lupo', *['contadino'] * 6); d = json.loads(json.dumps(p.copia()))
+        for k in ('partenza', 'serata'): del d[k]
+        del d['comp']['medium'], d['regole']['spiega']; q = Partita('X', ora=p.ora); q.riprendi_da(d)
+        self.assertEqual((q.partenza, q.serata, q.comp['medium'], q.regole['spiega']), ('classica', {}, 0, 'no')); [q.linea(x, True) for x in q.giocatori]; q.ora.t += 1; q.tempo(); q.forza(); q.forza(); self.assertEqual(q.fase, 'alba'); [q.vista(x) for x in q.giocatori]
+
     def test_notte_a_occhi_chiusi(self):
         ruoli = ['lupo', 'lupo', 'gufo', 'veggente', 'cavaliere', 'cacciatore', 'massone', 'massone', 'contadino', 'contadino', 'contadino']
         p, g = crea(*ruoli, notte='occhi'); viste = lambda: {x: p.vista(x)['occhi'] for x in g}
@@ -338,7 +427,7 @@ class Regole(unittest.TestCase):
         attese = set()
         for k, testi in FRASI.items():
             if k == 'sogni': continue  # si leggono solo sullo schermo
-            self.assertGreaterEqual(len(testi), 2, k)
+            self.assertGreaterEqual(len(testi), 1 if k.startswith('spiega_') else 2, k)  # la spiegazione si sente una volta a serata
             for i in range(len(testi)): attese.add(f'{k}-{i}')
         pronte = {f.stem for f in AUDIO.glob('*.mp3') if f.stat().st_size > 16000}
         self.assertEqual(attese - pronte, set()); self.assertEqual(pronte - attese, set())
@@ -425,11 +514,11 @@ class Regole(unittest.TestCase):
         img = Path(__file__).parent.parent / 'public/img'; self.assertEqual({f.stem[9:] for f in img.glob('ritratto-*.webp')}, set(VOLTI))
         p = Partita('X'); p.entra('Bianca', True)
         for i in range(MAX_GIOCATORI - 1): p.entra(f'G{i}')
-        self.assertEqual({g.volto for g in p.giocatori}, {None, *VOLTI})  # facce a caso, mai due uguali finché bastano
+        facce = lambda: [g.volto for g in p.giocatori[1:]]; self.assertEqual((len(set(facce())), set(facce()) - set(VOLTI)), (MAX_GIOCATORI - 1, set()))  # facce a caso, mai due uguali finché bastano
         for g in p.giocatori[2:9]: p.esci(g)
         for i in range(7): p.entra(f'Z{i}')
         self.assertEqual(len({g.tinta for g in p.giocatori}), MAX_GIOCATORI)  # mai due iniziali dello stesso colore
-        p.inizia(); self.assertEqual({g.volto for g in p.giocatori}, {None, *VOLTI})
+        self.assertEqual(len(set(facce())), MAX_GIOCATORI - 1); p.inizia()
         for g in p.giocatori: self.assertEqual([x['volto'] for x in p.vista(g)['giocatori']], [x.volto for x in p.giocatori])  # le facce si vedono sempre
         self.assertGreater(len({Partita('X').entra('A').volto for _ in range(60)}), 8)
 

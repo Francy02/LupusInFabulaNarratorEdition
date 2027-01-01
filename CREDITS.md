@@ -31,7 +31,7 @@ The narrator is a synthetic voice, recorded in advance with [ElevenLabs](https:/
 
 ## Pictures
 
-- The seventeen characters are invented: they were drawn with an artificial intelligence model (Seedream 5.5, through Higgsfield) from written descriptions, without photographs. Any likeness to real people is a coincidence.
+- The eighteen characters are invented: they were drawn with an artificial intelligence model (Seedream 5.5, through Higgsfield) from written descriptions, without photographs. Any likeness to real people is a coincidence.
 - The frames come from cards made in the past for the same game, cleaned and put together again.
 - The relief of the cards is estimated with [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) (Apache 2.0). The model is not included.
 - The village, the medallions of the roles and the symbols of the interface are drawn by the code.

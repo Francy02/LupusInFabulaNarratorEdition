@@ -30,6 +30,7 @@ CARTE = {
     'strega-malvina': ('Malvina', 'La Strega', ['Legge i cuori come tarocchi', 'e tifa per chi ulula alla luna.', 'Se ti sorride, sei dei buoni.'], (262, 200), 135, 1, 250, 267),
     'indemoniato-fosco': ('Fosco', 'L’Indemoniato', ['Prega con molto fervore, ma nessuno', 'osa chiedergli chi. Il branco non sa', 'di avere un tifoso.'], (215, 180), 126, 1, 250, 263),
     'veggente-selene': ('Selene', 'La Veggente', ['La sfera non mente mai…', 'salvo quando ci si posa un gufo.', 'Chi la ascolta vede l’alba.'], (247, 215), 128, 1, 250, 225),
+    'medium-lazzaro': ('Lazzaro', 'Il Medium', ['La sua candela ha sempre ospiti:', 'chi finisce al rogo, la notte dopo,', 'passa a raccontargli tutto.'], (248, 172), 130, 1, 250, 262),
     'cavaliere-baldovino': ('Baldovino', 'Il Cavaliere', ['Ogni notte veglia su una porta,', 'mai la stessa due volte di fila.', 'I lupi ringhiano. Lui russa.'], (245, 160), 126, 1, 250, 235),
     'cacciatore-tancredi': ('Tancredi', 'Il Cacciatore', ['Un solo dardo, una sola occasione.', 'Il cane gli ha già detto chi è stato,', 'ma lui vuole esserne sicuro.'], (235, 170), 128, 1, 250, 243),
     'massone-odilia': ('Odilia', 'La Massona', ['Scolpisce segreti nella pietra', 'e riconosce un fratello al buio.', 'Di uno, almeno, si fida.'], (275, 165), 132, 1, 250, 270),
@@ -71,6 +72,16 @@ def svg_criceto(o=ORO, b=BLU):
 <path d="M74 136 L84 138 L79 152Z" stroke="none"/><path d="M126 136 L116 138 L121 152Z" stroke="none"/></g>
 <g fill="{o}"><circle cx="77" cy="94" r="4"/><circle cx="123" cy="94" r="4"/></g>
 <g fill="none" stroke="{b}" stroke-width="2.4" stroke-linecap="round"><path d="M92 50 L88 66"/><path d="M100 48 V68"/><path d="M108 50 L112 66"/><path d="M44 116 L60 120"/><path d="M42 134 L58 134"/><path d="M156 116 L140 120"/><path d="M158 134 L142 134"/></g>'''
+def svg_medium(o=ORO, b=BLU):
+    raggi = ''.join(f'<path d="M97 {12 if i % 2 else 4} L100 {-8 if i % 2 else -14} L103 {12 if i % 2 else 4}Z" transform="rotate({i * 24 - 108} 100 84)"/>' for i in (0, 1, 2, 3, 6, 7, 8, 9))
+    return f'''<g fill="{o}" stroke="{b}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g stroke="none">{raggi}</g>
+<path d="M104 14 C106 42 140 54 142 94 C143 122 124 138 100 138 C76 138 57 122 58 94 C59 72 72 64 78 46 C84 54 86 60 92 62 C90 44 94 28 104 14Z"/>
+<path d="M68 84 C78 78 90 84 93 98 C82 104 70 98 68 84Z" fill="{b}"/><path d="M132 84 C122 78 110 84 107 98 C118 104 130 98 132 84Z" fill="{b}"/>
+<path d="M100 108 C92 108 92 127 100 127 C108 127 108 108 100 108Z" fill="{b}"/>
+<path d="M80 144 Q100 150 120 144 V184 H80Z"/><path d="M52 182 Q100 174 148 182 Q142 199 100 199 Q58 199 52 182Z"/>
+<path d="M148 184 C168 176 170 196 150 192" fill="none" stroke="{o}" stroke-width="5"/></g>
+<g fill="none" stroke="{b}" stroke-width="2.8" stroke-linecap="round"><path d="M90 150 V166"/><path d="M99 151 V174"/><path d="M109 150 V160"/><path d="M103 30 Q101 46 110 58"/><path d="M78 62 Q72 72 71 78"/></g>'''
 def svg_cavaliere(o=ORO, b=BLU):
     spada = '<path d="M90 56 L100 -6 L110 56 V150 H90Z"/><path d="M100 14 V146" fill="none" stroke-width="2.4"/><path d="M72 148 Q100 139 128 148 L125 159 Q100 151 75 159Z"/><path d="M94 156 H106 V178 H94Z"/><circle cx="100" cy="184" r="8"/>'
     raggi = ''.join(f'<path d="M93 {70 if i % 2 else 68} L100 {58 if i % 2 else 50} L107 {70 if i % 2 else 68}Z" transform="rotate({i * 30} 100 96)"/>' for i in range(12))
@@ -80,7 +91,7 @@ def svg_cavaliere(o=ORO, b=BLU):
 <path d="M56 51 Q78 55 100 43 Q122 55 144 51 V98 Q142 136 100 164 Q58 136 56 98Z" fill="none" stroke-width="3"/>
 <g fill="{b}" stroke="none">{raggi}<circle cx="100" cy="96" r="24"/></g><circle cx="100" cy="96" r="16" stroke="none"/>
 <path d="M70 136 Q85 129 100 138 Q115 129 130 136" fill="none" stroke-width="4"/></g></g>'''
-DISEGNATI = {'strega': svg_strega, 'criceto': svg_criceto, 'cavaliere': svg_cavaliere}  # gli altri stemmi sono immagini
+DISEGNATI = {'strega': svg_strega, 'medium': svg_medium, 'criceto': svg_criceto, 'cavaliere': svg_cavaliere}  # gli altri stemmi sono immagini
 
 def disegna(corpo, px):
     s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="{px}" height="{px}">{corpo}</svg>'

@@ -262,6 +262,25 @@
     "(ironico) Adesso lo sai. Buona fortuna a convincere gli altri. Veggente, chiudi gli occhi.",
     "(severo) Copri la sfera. Veggente, chiudi gli occhi."
   ],
+  "apre_medium": [
+    "Medium... apri gli occhi. C'è qualcuno che ti vuole parlare.",
+    "La candela si piega, e non c'è vento. Medium, apri gli occhi, e ascolta.",
+    "(calmo) Tocca al medium. Apri gli occhi. Chi è finito sul rogo ha ancora una cosa da dirti.",
+    "(inquieto) Fa freddo, tutto a un tratto. Medium, apri gli occhi! Qualcuno è tornato.",
+    "(ironico) Medium, apri gli occhi. I morti non dormono mai, e hanno sempre voglia di parlare."
+  ],
+  "chiude_medium": [
+    "Medium, chiudi gli occhi. Ciò che hai sentito... resta fra te e lo spirito.",
+    "La voce si spegne. Medium, chiudi gli occhi.",
+    "(calmo) Soffia sulla candela. Medium, chiudi gli occhi.",
+    "(severo) Lascia riposare i morti. Medium, chiudi gli occhi.",
+    "(ironico) Che bella chiacchierata. Medium, chiudi gli occhi."
+  ],
+  "spiega_carte": ["(calmo) Benvenuti. Vi spiego come si gioca, ci vuole un minuto. Tra poco ognuno riceverà una carta, che dice chi siete. Guardatela da soli, e non mostratela a nessuno."],
+  "spiega_notte": ["(calmo) Tra di voi si nascondono i lupi. Ogni notte scelgono una preda, e chi ha un potere lo usa. Quando tocca a voi, scegliete in silenzio, sul telefono."],
+  "spiega_giorno": ["(calmo) All'alba si scopre chi manca. Poi si parla. Accusate, difendetevi, e se serve... mentite. Chi erano davvero i morti, lo saprete soltanto alla fine."],
+  "spiega_voto": ["(calmo) Quando il tempo finisce, si vota. I più sospettati si difendono, e uno di loro finisce al rogo."],
+  "spiega_fine": ["(calmo) Il villaggio vince se brucia tutti i lupi. I lupi vincono quando sono tanti quanti gli altri. Tutto chiaro? Allora... cominciamo."],
   "apre_strega": [
     "Strega... apri gli occhi. Quale cuore vuoi leggere, stanotte?",
     "Qualcosa ribolle, nel buio. Strega, apri gli occhi, e scegli chi leggere.",

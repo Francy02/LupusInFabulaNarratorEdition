@@ -306,6 +306,19 @@ option{color:#111;background:#fff}
 .ferma .p{width:min(34vw,132px);margin:-84px auto 18px}
 .terra.fine{padding-top:46px}.fine .narr{margin-top:16px}
 .vinto .rit{box-shadow:0 0 0 2.5px var(--oro)}
+/* tre modi di cominciare, e i primati della serata */
+.partenze,.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.partenze>*,.podio>*{display:grid;justify-items:center;align-content:start;gap:5px;min-width:0;padding:12px 6px 11px;border-radius:18px;text-align:center;color:var(--tenue);background:var(--pietra);box-shadow:inset 0 0 0 1px var(--filo)}
+.partenze .ico,.podio .ico,.podio .seg{width:34px;height:34px;fill:currentColor}.podio .ico,.podio .seg{width:26px;height:26px;color:var(--oro2)}.podio .seg{fill:none}
+.partenze b,.podio b{max-width:100%;font:700 18px/1.15 Libertinus,serif;overflow-wrap:anywhere}.podio b{color:var(--crema)}
+.partenze :is([aria-pressed=true],[aria-current]){color:var(--oro2);background:#f4b04d24;box-shadow:inset 0 0 0 2px var(--oro)}
+.partenze b{font-size:min(18px,4.4vw)}.partenze button:active{transform:scale(.97)}.partenze+.nota{margin-top:10px}
+.podio small,.podio span{font-size:13px;line-height:1.25}.podio span{color:var(--oro2)}
+.podio+details{margin-top:12px}[open]>summary+.gruppo{margin-top:10px}
+.passo{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--oro2);background:var(--pietra2)}.passo .seg{width:23px;height:23px}
+.fine .narr+.bott{margin-top:22px}
+.quadro{display:grid;place-items:center;min-height:min(56dvh,420px);margin:14px 0 12px}.quadro img{display:block;max-width:100%;max-height:60dvh;border-radius:14px;box-shadow:0 12px 34px -8px #000c;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;animation:sale .3s ease-out}
+.ricordo .due{margin-top:16px}
 details{margin-top:28px;text-align:left}
 summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px;border-radius:18px;background:var(--pietra);box-shadow:inset 0 0 0 1px var(--filo);font:700 19px/1.1 Libertinus,serif;list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}summary .seg{transition:transform .2s}[open]>summary .seg{transform:rotate(180deg)}

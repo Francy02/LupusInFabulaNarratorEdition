@@ -53,7 +53,7 @@ async def amico(sess, i, codice, pronto=None, capo=False):
             if capo and (not fasi or fasi[-1] != f):
                 if s['fase'] != 'lobby' or len(s['giocatori']) == QUANTI: fasi.append(f)
                 if s['fase'] == 'lobby' and len(s['giocatori']) == QUANTI: await di(t='inizia')
-                if s['fase'] in ('alba', 'giorno', 'esito', 'difesa'): await di(t='avanti', passo=f)
+                if s['fase'] in ('spiega', 'alba', 'giorno', 'esito', 'difesa'): await di(t='avanti', passo=f)
             if s['fase'] == 'fine' and not CODICE: return s
             await asyncio.sleep(0 if VELOCI else random.uniform(.6, 2.5))
             mossa = decidi(s, fatte)
