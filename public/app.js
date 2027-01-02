@@ -129,7 +129,7 @@ function pesca(chiave, lista) {
 // che suono precede ogni frase (più nomi = se ne pesca uno) e quanti secondi resta da solo prima della voce
 const SUONI = [
   [/^(prima_notte|notte|notte_tutti)-/, ['ululato', 'ululato', 'ululato', 'tuono', 'vento', 'civetta'], 3], [/^alba_nessuno-/, ['campana', 'uccelli', 'festa'], 1.6], [/^alba_/, ['lutto', 'lutto', 'corvo'], 2],
-  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^ultimo_voto-/, ['campana'], 1.4], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
+  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
   [/^apre_massone-/, ['scalpello'], 1.2], [/^apre_gufo-/, ['ali', 'civetta'], 1.4], [/^apre_(lupo|branco)/, ['ringhio'], 1.6], [/^apre_cavaliere-/, ['passi', 'chiavi'], 1.5], [/^apre_veggente-/, ['sfera'], 1.4], [/^apre_medium-/, ['vento', 'porta'], 1.5], [/^apre_strega-/, ['calderone'], 1.5], [/^apre_cacciatore-/, ['balestra'], 1.2],
   [/^vince_buoni-/, ['festa'], 2], [/^vince_lupi-/, ['ululato'], 3], [/^vince_pazzo-/, ['sonagli'], 1.6], [/^vince_criceto-/, ['ruota'], 1.8], [/^(vince_nessuno|interrotta)-/, ['vento'], 2.2]
 ]

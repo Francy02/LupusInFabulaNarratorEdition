@@ -382,9 +382,6 @@
 "audio/rapida_ruoli_rivincita-1.mp3": "59fb086d",
 "audio/rapida_solo_vivi-0.mp3": "ac59b08",
 "audio/rapida_solo_vivi-1.mp3": "2473e158",
-"audio/rapida_ultimo_voto-0.mp3": "6cd90b1d",
-"audio/rapida_ultimo_voto-1.mp3": "83af96ae",
-"audio/rapida_ultimo_voto-2.mp3": "3b5ba75b",
 "audio/rapida_verso_ballottaggio-0.mp3": "6a5ac5a8",
 "audio/rapida_verso_ballottaggio-1.mp3": "6eab0653",
 "audio/rapida_vince_buoni-0.mp3": "ec88dd09",
@@ -440,10 +437,6 @@
 "audio/spiega_giorno-0.mp3": "3bc331df",
 "audio/spiega_notte-0.mp3": "a9d131ed",
 "audio/spiega_voto-0.mp3": "3ebdcd30",
-"audio/ultimo_voto-0.mp3": "2b0afea",
-"audio/ultimo_voto-1.mp3": "d8e9ace8",
-"audio/ultimo_voto-2.mp3": "d22ac165",
-"audio/ultimo_voto-3.mp3": "ddfee47c",
 "audio/verso_ballottaggio-0.mp3": "aab9ce38",
 "audio/verso_ballottaggio-1.mp3": "9b8e1a63",
 "audio/verso_ballottaggio-2.mp3": "79aa5942",
@@ -734,6 +727,6 @@
 "riti.js": "f3d89f96",
 "radio.js": "d6815c4e",
 "ricordo.js": "c36996a8",
-"app.js": "5764cae6",
+"app.js": "f1e3c977",
 "icone.svg": "c0f1c7c7"
 }

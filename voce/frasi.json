@@ -466,12 +466,6 @@
     "(triste) Perdonaci... se abbiamo sbagliato.",
     "(ironico) Niente di personale. Forse."
   ],
-  "ultimo_voto": [
-    "(solenne) Le voci sono quasi finite. Manca soltanto chi è morto per ultimo.",
-    "(inquieto) I vivi hanno scelto. E adesso... ascoltiamo la tomba più fresca.",
-    "(severo) Silenzio. L'ultima parola spetta a chi ci ha lasciato per ultimo.",
-    "(ironico) Credevate di aver finito? C'è ancora un voto. Arriva dall'oltretomba."
-  ],
   "rapida_ruoli": [
     "Ecco le carte. Guardate la vostra, in silenzio.",
     "(inquieto) Prendete la carta. E nascondete ciò che siete.",
@@ -644,11 +638,6 @@
   "rapida_anche_morti": [
     "Votano anche i morti.",
     "I morti votano ancora."
-  ],
-  "rapida_ultimo_voto": [
-    "Ora vota chi è morto per ultimo.",
-    "(inquieto) Manca un voto, dall'oltretomba.",
-    "Ascoltiamo la tomba più fresca."
   ],
   "rapida_ballottaggio": [
     "Ballottaggio. Uno solo di loro brucerà.",

@@ -192,13 +192,12 @@ class Regole(unittest.TestCase):
         self.assertEqual(p.esito['eliminato'], g[1].id)
 
     def test_chi_e_morto_per_ultimo_vota_per_ultimo(self):
-        detta = lambda p: p.narr['voci'][-1]['file'].rsplit('-', 1)[0]
         def fino_al_voto(p, *morti): notte(p, dict(morti)); alba(p); p.avanti(); p.avanti(); self.assertEqual(p.fase, 'voto')
-        p, g = crea('lupo', *['contadino'] * 8); fino_al_voto(p, (g[0], g[8])); ultimo = g[8]; passo = p.passo
+        p, g = crea('lupo', *['contadino'] * 8); fino_al_voto(p, (g[0], g[8])); ultimo = g[8]; n = p.narr['n']
         self.assertEqual(p.vista(g[1])['ultimi'], dict(chi=[ultimo.id], ora=False)); self.assertEqual(p.vista(g[1])['totale'], 9)
         for x in g[:8]:
-            self.assertIsNone(p.azione(ultimo)); self.assertRaises(Errore, p.scegli, ultimo, g[1].id); self.assertNotEqual(detta(p), 'ultimo_voto'); p.scegli(x, (g[1] if x is not g[1] else g[2]).id)
-        self.assertEqual((p.fase, detta(p), p.passo), ('voto', 'ultimo_voto', passo)); self.assertEqual(p.vista(g[1])['ultimi'], dict(chi=[ultimo.id], ora=True)); self.assertIn('azione', p.vista(ultimo)); self.assertEqual(p.attesi(), [ultimo])
+            self.assertIsNone(p.azione(ultimo)); self.assertRaises(Errore, p.scegli, ultimo, g[1].id); p.scegli(x, (g[1] if x is not g[1] else g[2]).id)
+        self.assertEqual((p.fase, p.narr['n']), ('voto', n), 'il narratore non lo chiama: se ne accorge dal telefono'); self.assertEqual(p.vista(g[1])['ultimi'], dict(chi=[ultimo.id], ora=True)); self.assertIn('azione', p.vista(ultimo)); self.assertEqual(p.attesi(), [ultimo])
         q = Partita('X', ora=p.ora).riprendi_da(json.loads(json.dumps(p.copia()))); self.assertEqual([x.id for x in q.attesi()], [ultimo.id]); self.assertIsNotNone(q.azione(q.g(ultimo.id)))  # anche dopo un riavvio
         p.scegli(ultimo, g[1].id); self.assertEqual((p.fase, p.esito['eliminato']), ('esito', g[1].id))
         # la notte dopo non muore nessuno: l'ultimo è chi è finito sul rogo, e chi aspettava prima adesso vota con gli altri
@@ -207,8 +206,8 @@ class Regole(unittest.TestCase):
         # due morti nella stessa notte aspettano tutti e due. Se chi conduce salta chi manca, loro votano lo stesso
         p, g = crea('lupo', 'cacciatore', *['contadino'] * 8); fino_al_voto(p, (g[0], g[8]), (g[1], g[9])); self.assertEqual(set(p.vista(g[2])['ultimi']['chi']), {g[8].id, g[9].id})
         for x in g[:5]: p.scegli(x, g[7].id)
-        p.forza(); self.assertEqual((p.fase, detta(p)), ('voto', 'ultimo_voto')); self.assertEqual({x.id for x in p.attesi()}, {g[8].id, g[9].id}); self.assertTrue(p.vista(g[6])['fatto']); self.assertIsNone(p.vista(g[6])['scelta'])
-        n = p.narr['n']; p.scegli(g[9], g[7].id); self.assertEqual((p.fase, p.narr['n']), ('voto', n), 'non si ripete'); p.forza(); self.assertEqual((p.fase, p.esito['eliminato']), ('esito', g[7].id))
+        n = p.narr['n']; p.forza(); self.assertEqual((p.fase, p.narr['n']), ('voto', n)); self.assertEqual({x.id for x in p.attesi()}, {g[8].id, g[9].id}); self.assertTrue(p.vista(g[6])['fatto']); self.assertIsNone(p.vista(g[6])['scelta'])
+        p.scegli(g[9], g[7].id); self.assertEqual((p.fase, p.narr['n']), ('voto', n)); p.forza(); self.assertEqual((p.fase, p.esito['eliminato']), ('esito', g[7].id))
         # regola spenta, o morti che non votano: nessuna attesa
         p, g = crea('lupo', *['contadino'] * 7, ultimo='insieme'); fino_al_voto(p, (g[0], g[7])); self.assertIsNotNone(p.azione(g[7])); self.assertNotIn('ultimi', p.vista(g[1]))
         p, g = crea('lupo', *['contadino'] * 7, morti='guardano'); fino_al_voto(p, (g[0], g[7])); self.assertIsNone(p.azione(g[7])); self.assertNotIn('ultimi', p.vista(g[1])); self.assertNotIn(g[7], p.attesi())
@@ -500,7 +499,7 @@ class Regole(unittest.TestCase):
         p, g = crea('lupo', *['contadino'] * 7); notte(p, {g[0]: g[1]}); alba(p)
         # ai morti si ricorda una volta sola che votano ancora
         p.avanti(); p.avanti(); self.assertEqual(dette(p), ['voto', 'anche_morti'])
-        p.forza(); self.assertEqual((p.fase, dette(p)), ('voto', ['ultimo_voto'])); p.forza(); self.assertEqual(p.fase, 'esito'); p.avanti(); self.assertEqual(dette(p), ['notte']); notte(p, {g[0]: g[2]}); alba(p); p.avanti(); p.avanti(); self.assertEqual(dette(p), ['voto'])
+        p.forza(); self.assertEqual((p.fase, dette(p)), ('voto', ['voto', 'anche_morti'])); p.forza(); self.assertEqual(p.fase, 'esito'); p.avanti(); self.assertEqual(dette(p), ['notte']); notte(p, {g[0]: g[2]}); alba(p); p.avanti(); p.avanti(); self.assertEqual(dette(p), ['voto'])
         # se nessuno è morto non si dice che siete sempre di meno
         p, g = crea('lupo', *['contadino'] * 7); p.forza(); p.forza(); p.avanti(); p.avanti(); p.forza(); p.avanti(); self.assertEqual((p.turno, dette(p)), (2, ['notte_tutti']))
 

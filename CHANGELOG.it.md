@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 1.4.1
+
+- Il narratore non chiama più chi vota per ultimo: quando tocca a lui, glielo dice il suo telefono.
+
 ## 1.4.0
 
 - **Il narratore veloce.** Fra le regole chi conduce può scegliere un narratore di poche parole: 151 frasi nuove, brevi ma a tema.

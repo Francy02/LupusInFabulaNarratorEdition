@@ -2,6 +2,10 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 1.4.1
+
+- The narrator no longer calls whoever votes last: their own phone tells them when it is their turn.
+
 ## 1.4.0
 
 - **The quick narrator.** Under the rules (*Regole*) the host can choose a narrator of few words: 151 new lines, short but in tune with

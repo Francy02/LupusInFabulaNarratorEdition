@@ -71,7 +71,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 
 ## What it does
 
-- **It narrates.** 480 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
+- **It narrates.** 473 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
   all the others, and a shout never follows a whisper. They are all in this repository: to play you need no key and no
   paid service.
 - **Every role has its own scene.** The crystal ball of the Seer, the shield of the Knight, the cauldron of the Witch: they

@@ -68,7 +68,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 
 ## Che cosa fa
 
-- **Racconta.** 480 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
+- **Racconta.** 473 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
   le altre, e un grido non segue mai un sussurro. Sono tutte in questo archivio: per giocare non servono chiavi né servizi
   a pagamento.
 - **Ogni ruolo ha la sua scena.** La sfera del Veggente, lo scudo del Cavaliere, il calderone della Strega: si

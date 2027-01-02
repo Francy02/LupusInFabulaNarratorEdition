@@ -424,7 +424,7 @@ class Partita:
             raise Errore('Hai già scelto.')
         if bersaglio is None and not a['salta'] or bersaglio is not None and bersaglio not in a['bersagli']:
             raise Errore('Scelta non valida.')
-        self.scelte[g.id], fila = (a['tipo'], bersaglio), self.in_fila()
+        self.scelte[g.id] = a['tipo'], bersaglio
         if a['tipo'] == 'sbrana':
             self.indicati[g.id] = bersaglio
             branco = self.vivi('lupo')
@@ -435,8 +435,6 @@ class Partita:
             self.visioni[g.id] = self._responso(g, self.g(bersaglio))  # legge subito, poi richiude gli occhi
         else:
             self.fatti.add(g.id)
-            if fila and not self.in_fila():  # era l'ultimo degli altri: adesso la parola passa a chi aspettava
-                self.narra('ultimo_voto', nuovo_passo=False)
         self._se_completa()
 
     def indica(self, g, bersaglio):
@@ -472,7 +470,6 @@ class Partita:
         fila = self.in_fila()
         if fila:  # chi manca salta il turno, ma chi è morto per ultimo deve ancora votare
             self.fatti |= {g.id for g in self.attesi() if g not in fila}
-            self.narra('ultimo_voto', nuovo_passo=False)
             return
         self._chiudi()
 
