@@ -13,6 +13,8 @@ Che cosa si può fare con il codice: vedi [LICENSE](../LICENSE).
 - **Ricordo della partita:** [`public/ricordo.js`](../public/ricordo.js) dipinge l'immagine finale sul telefono, con lo stesso villaggio di `scena.js`. Non passa dal server.
 - **I lupi si accordano indicando:** un tocco manda `indica`, che arriva solo al branco e non conferma niente. La conferma è `scegli`. Chi cambia idea la ritira.
 - **Ballottaggio:** chi è al ballottaggio non vota (regola «Chi è al ballottaggio»). Se ci finiscono tutti i vivi votano loro, altrimenti la partita resterebbe ferma.
+- **Chi è morto per ultimo vota per ultimo** (regola «Chi è morto per ultimo»): sono i morti dell'ultima notte o, se non è morto nessuno, chi è finito sul rogo. `in_fila()` dice chi sta ancora aspettando. «Procedi senza chi manca» salta prima gli altri e dà il turno a loro; la seconda volta chiude il voto. Al ballottaggio votano solo i vivi, quindi la regola non conta.
+- **Voti in diretta:** con i voti palesi il server manda anche `voti` (chi ha votato chi), e `palline()`, in `public/app.js`, mette i votanti attorno al ritratto. Con i voti segreti partono solo i numeri.
 - **Nomi e facce:** ognuno scrive il proprio nome e, se vuole, si scatta una foto. Chi la salta riceve una faccia a caso fra quelle in `public/img/ritratto-*.webp` (i personaggi delle carte più Anselmo e Melusina, i due narratori): non dice nulla sul ruolo.
 - **Foto:** il telefono le rimpicciolisce prima di mandarle. Il server le tiene solo in memoria (`album`, in `server.py`), mai su disco né nelle copie della partita, e le butta quando il villaggio chiude. Dopo un riavvio ogni telefono rimanda la propria.
 
@@ -20,6 +22,7 @@ Che cosa si può fare con il codice: vedi [LICENSE](../LICENSE).
 
 - Le frasi sono in `voce/frasi.json`. Una frase può cominciare con il tono fra parentesi, per esempio `(ironico) …`: i toni sono in cima a `voce/registra.py`, e la parentesi non si legge né si dice.
 - Il narratore non dice mai i nomi dei giocatori: si leggono sullo schermo, e così va bene qualsiasi nome. Per chi muore ci sono un annuncio (`alba_uno`, `alba_molti`, `eliminato`) e un saluto (`addio_notte`, `addio_molti`, `addio_rogo`), scelti a caso. Le coppie che si ripeterebbero o si contraddirebbero sono in `STONANO`, in `gioco.py`: dopo aver aggiunto una frase, conviene rileggerla accanto alle altre.
+- **Narratore veloce:** ogni frase `chiave` può avere la versione corta `rapida_chiave`. Con la regola «Poche parole» il gioco usa quella, e se manca torna alla lunga.
 - Dopo una modifica: `python voce/registra.py conta` dice quanto manca, `tutte` registra solo le frasi nuove, `solo apre_gufo-3` rifà quella indicata. Solo per registrare serve una chiave di ElevenLabs nel file `.env` (`ELEVENLABS_API_KEY=…`), che resta fuori dall'archivio; per giocare non serve. Finché una frase non è registrata il gioco non la usa.
 - La voce cambia tono per gradi: `voce/carica.json` dice quanto è piena ogni registrazione (la misura `strumenti/livella.py`), e il gioco non accosta mai un grido a un sussurro.
 - **Dopo aver registrato frasi nuove** va lanciato `python strumenti/livella.py voci nome-frase`.

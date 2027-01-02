@@ -13,6 +13,8 @@ What you may do with the code: see [LICENSE](../LICENSE). Names, comments and me
 - **Keepsake of the game:** [`public/ricordo.js`](../public/ricordo.js) paints the final picture on the phone, with the same village of `scena.js`. It does not go through the server.
 - **The wolves agree by pointing:** a touch sends `indica`, which reaches only the pack, without a confirmation. The confirmation is `scegli`. Whoever changes their mind withdraws it.
 - **Runoff:** who is in the runoff does not vote. If all the living are in it they do vote, otherwise the game would be stuck.
+- **Whoever died last votes last** (rule "Chi è morto per ultimo"): they are the dead of the last night or, if nobody died, whoever was burnt. `in_fila()` says who is still waiting. "Procedi senza chi manca" first skips the others and gives them the turn; the second time it closes the vote. In the runoff only the living vote, so the rule does not apply.
+- **Live votes:** when votes are open the server also sends `voti` (who voted for whom), and `palline()`, in `public/app.js`, puts the voters around the portrait. With secret votes it sends only the numbers.
 - **Names and faces:** everybody writes their name and, if they like, takes a photo. Those who skip it get one of the faces in `public/img/ritratto-*.webp` by chance (the characters of the cards, plus Anselmo and Melusina, the two narrators): it says nothing about the role.
 - **Photos:** the phone makes them small before sending. The server keeps them in memory only (`album`, in `server.py`), never on a disk or in the copies of the game, and throws them away when the village closes. After a restart each phone sends its own again.
 
@@ -20,6 +22,7 @@ What you may do with the code: see [LICENSE](../LICENSE). Names, comments and me
 
 - The lines are in `voce/frasi.json`. A line can begin with its tone in brackets, such as `(ironico) …`: the tones are at the top of `voce/registra.py`, and what is in brackets is neither shown nor said.
 - The narrator never says the names of the players, so any name works. For the dead there are an announcement (`alba_uno`, `alba_molti`, `eliminato`) and a farewell (`addio_notte`, `addio_molti`, `addio_rogo`), chosen at random. Pairs that would repeat or contradict each other are in `STONANO`, in `gioco.py`: after adding a line, read it again next to the others.
+- **Quick narrator:** each line `key` can have a short version, `rapida_key`. With the rule "Poche parole" the game uses that one, and goes back to the long one if it is missing.
 - After a change, `python voce/registra.py conta` says what is missing, `tutte` records only the new lines, `solo apre_gufo-3` records that one again. Only recording needs a key of ElevenLabs in the file `.env` (`ELEVENLABS_API_KEY=…`), which stays out of the repository; to play you do not need it. Until a line is recorded, the game does not use it.
 - The voice changes tone by degrees: `voce/carica.json` says how full each recording is (`strumenti/livella.py` measures it), and the game never puts a shout next to a whisper.
 - **After recording new lines**, run `python strumenti/livella.py voci line-name`.

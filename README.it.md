@@ -68,15 +68,19 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 
 ## Che cosa fa
 
-- **Racconta.** 325 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
+- **Racconta.** 480 registrazioni con toni diversi: sussurri, ironia, annunci solenni. Ognuna torna solo dopo tutte
   le altre, e un grido non segue mai un sussurro. Sono tutte in questo archivio: per giocare non servono chiavi né servizi
   a pagamento.
 - **Ogni ruolo ha la sua scena.** La sfera del Veggente, lo scudo del Cavaliere, il calderone della Strega: si
   muovono, e reagiscono a chi tocchi.
+- **Sa anche essere breve.** Se volete fare più partite in una sera, chi conduce sceglie il narratore veloce: le stesse scene in
+  poche parole, e la notte dura meno.
 - **Si parte con un tocco.** «Prima volta» ha pochi ruoli, e il narratore spiega le regole in un minuto. «Classica» è il mazzo di
   sempre. «Esperti» mette in gioco tutti i ruoli che ci stanno.
 - **I lupi si accordano in silenzio.** Quando un lupo tocca qualcuno, gli altri lo vedono sul loro telefono. Niente
   cenni, niente mani, niente rumori.
+- **I voti si vedono mentre arrivano.** Attorno a ogni accusato compaiono le facce di chi lo ha votato. Chi è morto per ultimo
+  aspetta tutti gli altri e vota alla fine: il suo può essere il voto che decide.
 - **Carte tridimensionali.** Sedici personaggi divisi in strati, con la cornice in rilievo e la foglia d'oro che prende la
   luce quando le giri.
 - **Un villaggio che vive.** Una casa per ogni giocatore, con la finestra accesa finché è vivo. Il cielo segue l'ora della
@@ -115,7 +119,7 @@ della mia. Questa è l'edizione per tutti: i personaggi delle carte sono inventa
 | **Criceto Mannaro** | sé stesso | Se arriva vivo alla fine, ruba la vittoria a tutti. |
 
 Il Medium è nel mazzo «Esperti», oppure lo aggiungi a mano. Chi conduce sceglie carte e regole: nella stessa stanza o a distanza, un ruolo alla volta a occhi chiusi o tutti
-insieme, ballottaggio, tempo per difendersi, voto dei morti, voti in diretta, tempi.
+insieme, ballottaggio, tempo per difendersi, voto dei morti, voti in diretta, narratore lento o veloce, tempi.
 
 ## Che cosa serve
 

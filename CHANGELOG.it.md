@@ -2,6 +2,18 @@
 
 [English](CHANGELOG.md) · **Italiano**
 
+## 1.4.0
+
+- **Il narratore veloce.** Fra le regole chi conduce può scegliere un narratore di poche parole: 151 frasi nuove, brevi ma a tema.
+  Anche la notte dura meno.
+- **I voti in diretta si leggono.** Mentre si vota, attorno a ogni accusato compaiono le facce (o le iniziali) di chi lo ha votato.
+  Tocca un volto per leggere i nomi.
+- **Chi è morto per ultimo vota per ultimo.** Aspetta che abbiano votato tutti gli altri, poi il narratore lo chiama. Se nella stessa
+  notte muoiono in due, aspettano entrambi. Chi conduce può togliere questa regola.
+- L'avviso per chi è morto è più leggero, dice che cosa si può fare oggi e ha un'icona nuova.
+- Corretto: nelle liste dei votanti le iniziali di chi non ha la foto erano troppo grandi.
+- Quando cade la linea si legge soltanto «Connessione in corso...».
+
 ## 1.3.0
 
 - **Il Medium.** Un ruolo nuovo del villaggio: la notte dopo un rogo, uno spirito gli dice se il condannato era un lupo. Ha la sua

@@ -32,6 +32,8 @@ TONI = dict(calmo='calm, clear voice', racconto='warm storyteller', ironico='dry
 
 def tono(chiave, voluto=None):
     if voluto: return f'[{TONI[voluto]}] '
+    if chiave.startswith('rapida_'):  # il narratore di poche parole: stessi toni, senza lentezze
+        k = chiave[7:]; return '[hushed, ominous] ' if k.startswith(('apre_', 'chiude', 'visioni')) else '[grave] ' if k.startswith(('alba_uno', 'alba_molti', 'nome_', 'addio_')) else '[solemn] ' if k.startswith(('vince_', 'eliminato')) else '[storyteller voice] '
     if chiave.startswith(('apre_', 'chiude_', 'chiudete', 'visioni')): return '[low, hushed, ominous] '
     if chiave.startswith(('vince_', 'eliminato', 'voto', 'rivoto')): return '[solemn, dramatic] '
     if chiave.startswith(('addio_', 'alba_uno', 'alba_molti')): return '[grave, slow] '
@@ -101,7 +103,7 @@ async def tutte(s, voce, solo=None):
     async def una(n, come, t):
         nonlocal quante
         async with limite:
-            corpo = dict(text=come + t, model_id=MODELLO, language_code='it', voice_settings=dict(stability=.5, similarity_boost=.8, speed=.92))
+            corpo = dict(text=come + t, model_id=MODELLO, language_code='it', voice_settings=dict(stability=.5, similarity_boost=.8, speed=1.04 if n.startswith('rapida_') else .92))
             suono = await chiama(s, f'/text-to-speech/{voce}', corpo, output_format='mp3_44100_128')
             for dove in (ORIGINALI, AUDIO): (dove / f'{n}.mp3').write_bytes(suono)
             fatte[n] = impronta(come, t); quante += 1; f.write_text(json.dumps(fatte, indent=0), encoding='utf8')

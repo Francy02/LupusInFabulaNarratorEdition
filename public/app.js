@@ -16,7 +16,7 @@ addEventListener('error', e => { const im = e.target; if (im.tagName !== 'IMG') 
 let RUOLI = {}, EFFETTI = {}, LONTANI = {}, CADUTE = [], MUSICA = {}, REGOLE = {}, PARTENZE = {}, CARTE = []
 let S = null, noi = {}, ws = null, attesa = 0, scarto = 0
 let pag = { nome: 'casa' }       // schermate prima di entrare in un villaggio
-let sel = null, visto = false, tiene = false, chiedi = false, passo = -1, aperti = {}, scheda = 'gente', cresciuti = []
+let sel = null, visto = false, tiene = false, chiedi = false, passo = -1, aperti = {}, scheda = 'gente', cresciuti = [], nuovi = []
 
 // ---------- rete ----------
 const memoria = {
@@ -27,7 +27,7 @@ const memoria = {
   // come mi chiamo e che faccia ho: la volta dopo non si ricomincia da capo
   io(v) { try { if (v) localStorage.setItem(SALVA + '-io', JSON.stringify(this.mio = v)); return this.mio ??= JSON.parse(localStorage.getItem(SALVA + '-io')) || {} } catch { return this.mio || {} } }
 }
-const invia = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else avvisa('Un attimo. Mi sto ricollegando.', 'luna') }
+const invia = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else cerca_linea() }
 const mossa = m => invia({ ...m, passo: S.passo })
 let tentativi = 0, intero = {}
 
@@ -58,9 +58,10 @@ function linea(su) {  // l'avviso compare solo se l'interruzione si sente davver
   clearTimeout(linea.t); const r = $('#rete')
   if (su) { clearTimeout(linea.v); linea.v = null; r.replaceChildren(); tentativi = 0; return }
   if (!S) return
-  linea.t = setTimeout(() => { if (!r.firstChild) r.innerHTML = targa('Mi sto ricollegando. La partita è salva.', 'luna', 'cerca') }, 1500)
+  linea.t = setTimeout(cerca_linea, 1500)
   linea.v ??= setTimeout(() => voce.caduta(), 5000)  // da qui in poi anche il server ferma la partita
 }
+const cerca_linea = () => { const r = $('#rete'); if (!r.firstChild) r.innerHTML = '<div class="targa cerca"><p><b>Connessione in corso...</b></p></div>' }
 const risveglio = () => { if (document.hidden) return; tieniSveglio(); if (memoria.leggi() && S) ws?.readyState === 1 ? saggia(2500) : collega() }
 document.addEventListener('visibilitychange', risveglio); addEventListener('pageshow', e => { if (e.persisted) risveglio() }); addEventListener('online', risveglio)
 
@@ -96,7 +97,9 @@ function ricevi(m) {
     if (S.sospesa && prima && !prima.sospesa) navigator.vibrate?.([200, 120, 200])  // chi ha gli occhi chiusi non vede che tutto si è fermato
     voce.muta = false; if (suona() && !scorta.size) for (const u of CADUTE) { const p = carica(u); p.then(() => scorta.set(u, p), () => { }) }
     const ora = conteggio(S), poco = conteggio(prima)
-    cresciuti = nuova ? [] : Object.keys(ora).filter(i => ora[i] > (poco[i] || 0))
+    cresciuti = nuova ? [] : Object.keys(ora).filter(i => ora[i] > (poco[i] || 0)); nuovi = nuova ? [] : Object.keys(S.voti || {}).filter(i => !prima?.voti?.[i])
+    if (S.fase === 'voto' && S.azione && !prima?.azione) sel = null  // finora stava solo guardando i voti degli altri
+    if (S.ultimi?.ora && S.azione && !prima?.ultimi?.ora) navigator.vibrate?.([80, 80, 80])  // hanno votato tutti: adesso tocca a chi è morto per ultimo
     if (cresciuti.length && S.fase === 'voto' && !voce.parla) voce.effetto('tocco', voce.b)
     disegna(nuova)
   }
@@ -126,7 +129,7 @@ function pesca(chiave, lista) {
 // che suono precede ogni frase (più nomi = se ne pesca uno) e quanti secondi resta da solo prima della voce
 const SUONI = [
   [/^(prima_notte|notte|notte_tutti)-/, ['ululato', 'ululato', 'ululato', 'tuono', 'vento', 'civetta'], 3], [/^alba_nessuno-/, ['campana', 'uccelli', 'festa'], 1.6], [/^alba_/, ['lutto', 'lutto', 'corvo'], 2],
-  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
+  [/^eliminato-/, ['rogo'], 1.3], [/^(voto|ballottaggio|dopo_difesa|rivoto)-/, ['tamburi'], 1.6], [/^ultimo_voto-/, ['campana'], 1.4], [/^minuto-/, ['battito', 'orologio'], 1.3], [/^(pari|ancora_pari|verso_ballottaggio)-/, ['colpo'], 1], [/^difesa/, ['rintocco'], 1.2],
   [/^apre_massone-/, ['scalpello'], 1.2], [/^apre_gufo-/, ['ali', 'civetta'], 1.4], [/^apre_(lupo|branco)/, ['ringhio'], 1.6], [/^apre_cavaliere-/, ['passi', 'chiavi'], 1.5], [/^apre_veggente-/, ['sfera'], 1.4], [/^apre_medium-/, ['vento', 'porta'], 1.5], [/^apre_strega-/, ['calderone'], 1.5], [/^apre_cacciatore-/, ['balestra'], 1.2],
   [/^vince_buoni-/, ['festa'], 2], [/^vince_lupi-/, ['ululato'], 3], [/^vince_pazzo-/, ['sonagli'], 1.6], [/^vince_criceto-/, ['ruota'], 1.8], [/^(vince_nessuno|interrotta)-/, ['vento'], 2.2]
 ]
@@ -226,7 +229,7 @@ const voce = {
   },
   narra(s) {
     this.zitta(); this.sfondo()
-    const [, quali, prima] = s.narr.voci.map(v => SUONI.find(x => x[0].test(v.file))).find(Boolean) || []
+    const [, quali, prima] = s.narr.voci.map(v => SUONI.find(x => x[0].test(v.file.replace(/^rapida_/, '')))).find(Boolean) || [], passo = s.regole.narratore === 'veloce' ? 500 : 1000
     const suona = quali && this.effetto(pesca('scelta ' + quali, quali))
     if (!this.si('voce')) return
     const registrate = s.narr.voci.filter(v => v.clip), n = s.narr.n
@@ -240,7 +243,7 @@ const voce = {
       if (!v.clip) return this.leggi(v.testo, finito)
       this.a.via(v.clip, manca => { if (manca) this.leggi(v.testo, finito); else this.t = setTimeout(avanti, 350) })
     }
-    this.t = setTimeout(avanti, suona ? prima * 1000 : 200)
+    this.t = setTimeout(avanti, suona ? prima * passo : 200)
   },
   leggi(t, poi) {  // finché non ci sono le registrazioni di ElevenLabs parla la voce del telefono
     if (!window.speechSynthesis) return poi()
@@ -269,6 +272,7 @@ const SEGNI = {
   occhio: '<path d="M2.5 9.5c3.5 5.3 15.5 5.3 19 0M5.6 12.8l-2 2.7M9.7 14.3l-.9 3.2M14.3 14.3l.9 3.2M18.4 12.8l2 2.7"/>',
   pausa: '<path d="M9 5v14M15 5v14"/>', via: '<path d="M8 5l11 7-11 7z"/>', corona: '<path d="M4.5 18.5h15M4.5 15.5L3 7.5l5 3.5 4-6 4 6 5-3.5-1.5 8z"/>', giu: '<path d="M6 9.5l6 6 6-6"/>',
   macchina: '<path d="M3.500 8.500h4L9 6h6l1.500 2.500h4v10.500h-17z"/><circle cx="12" cy="13.300" r="3.400"/>',
+  spirito: '<path d="M6.200 20.500V10.800a5.800 5.800 0 0 1 11.600 0v9.700l-2.900-2.300-2.900 2.300-2.900-2.300z"/><path d="M9.900 10.600v1.300M14.100 10.600v1.300"/>',
   lapide: '<path d="M6.5 20V10.5a5.5 5.5 0 0 1 11 0V20M4 20h16M12 9.5v6M9.8 11.7h4.4"/>'
 }
 const seg = n => `<svg class="seg" viewBox="0 0 24 24" aria-hidden="true">${SEGNI[n]}</svg>`
@@ -282,7 +286,15 @@ const faccia = x => x.foto ? `/foto/${S.codice}/${x.foto}.jpg` : x.volto ? immag
 const rit = (x, dentro = '') => ritratto((x.volto ? '' : `<i style="--t:${TINTE[x.tinta]}"><b>${esc([...x.nome][0].toUpperCase())}</b></i>`) + (faccia(x) ? `<img src="${faccia(x)}" alt="" decoding="sync">` : '') + dentro)
 const sagoma = `<i style="--t:#2b4468"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="41" r="16"/><path d="M8 101c0-24 14-34 32-34s32 10 32 34z"/></svg></i><span class="corona">${seg('macchina')}</span>`
 const conteggio = s => s?.conta || {}  // i voti in piazza
-const voti = (id, n) => n ? `<span class="piu ${cresciuti.includes(id) ? 'su' : ''}" aria-label="${pari(n)}">+${n}</span>` : ''
+const voti = (id, n) => n ? palline(id) + `<span class="piu ${cresciuti.includes(id) ? 'su' : ''}" aria-label="${pari(n)}">${n}</span>` : ''
+// chi l'ha votato: una pallina a testa con la faccia o l'iniziale, appesa lungo la cornice. Si parte dall'alto e si scende dai due lati; se sono tanti si stringono
+const palline = id => {
+  const v = Object.entries(S.voti || {}).filter(([, b]) => b === id).map(([a]) => a), n = v.length; if (!n) return ''
+  const passo = Math.min(.4, 2.1 / n), via = n > 4 ? .1 : 0  // quanto si avanza, in larghezze del ritratto
+  return `<span class="palline" aria-hidden="true">${v.map((a, i) => { const [x, y] = cornice((i - (n - 1) / 2) * passo - via); return `<span class="${nuovi.includes(a) ? 'su' : ''}" style="left:${x}%;top:${y}%">${rit(g(a))}</span>` }).join('')}</span>`
+}
+// un punto sulla cornice ad arco, a tanta strada dalla cima: mezza ellisse e poi giù dritto
+const cornice = s => { const giro = .72, t = Math.min(1, Math.abs(s) / giro) * Math.PI / 2, x = Math.sin(t) * 50, y = 40 - Math.cos(t) * 40 + Math.max(0, Math.abs(s) - giro) * 88; return [50 + Math.sign(s) * x, y].map(q => +q.toFixed(1)) }
 const persona = (x, o = {}) => `<${o.a ? 'button' : 'div'} class="p ${o.c || ''}" ${o.stile ? `style="${o.stile}"` : ''} ${o.a ? `data-a="${o.a}" data-id="${x.id}"` : ''} ${o.a === 'sel' ? `aria-pressed="${sel === x.id}"` : ''} ${o.fermo ? 'disabled' : ''} ${lontani() ? `data-chi="${x.id}"` : ''}>${rit(x, o.d)}<span class="nome">${o.tu && x.id === S.io.id ? 'Tu' : esc(x.nome)}</span></${o.a ? 'button' : 'div'}>`
 const mini = (c, dentro = '') => `<span class="mini"><img src="${immagine('mini-' + c)}" alt="" loading="lazy">${dentro}</span>`
 const compagni = () => S.io.compagni?.length ? `<div class="compagni">${S.io.compagni.map(c => persona(g(c.id), { d: sigillo(c.ruolo) })).join('')}</div>` : ''
@@ -303,7 +315,11 @@ const link = (t, a) => `<button class="link" data-a="${a}">${t}</button>`
 // in basso c'è sempre la propria carta, da sollevare tenendo premuto, e una sola azione principale
 const mia = () => S.io.ruolo ? `<button class="mia" data-tieni="carta" aria-label="Tieni premuto per vedere la tua carta">${mini('retro')}</button>` : ''
 const dock = (azione, sotto = '', carta = true) => `<div class="dock"><div class="riga">${carta ? mia() : ''}<div class="fare">${azione}</div></div>${sotto}</div>`
-const oltretomba = () => S.io.vivo || S.fase === 'fine' ? '' : `<div class="oltre">${seg('lapide')}<p>${S.regole.morti === 'guardano' ? 'Sei nell’oltretomba: guarda, e non parlare con i vivi.' : 'Sei nell’oltretomba. Di giorno voti ancora, ma non al ballottaggio.'}${lontani() ? ' Senti tutti, ma nessuno sente te.' : ''}</p></div>`
+const oltretomba = () => {
+  if (S.io.vivo || S.fase === 'fine') return ''
+  const r = S.regole, che = r.morti === 'guardano' ? 'Guarda pure, ma non parlare con i vivi' : S.fase === 'difesa' || S.esito?.prossimi ? 'Al ballottaggio votano solo i vivi' : ['alba', 'giorno'].includes(S.fase) ? S.ultimo ? 'Oggi voti dopo tutti gli altri' : 'Oggi voti anche tu' : 'Di giorno voti ancora'
+  return `<div class="oltre">${seg('spirito')}<p><b>Sei nell’oltretomba</b>${che}${lontani() ? '<br>Senti tutti, ma nessuno sente te' : ''}</p></div>`
+}
 const conduce = etichetta => capo() ? bott(etichetta, 'avanti') : g(S.host)?.online ? `<p class="nota">Va avanti ${esc(g(S.host).nome)}, che conduce.</p>` : bott(`Conduci tu: ${esc(g(S.host)?.nome || 'chi conduceva')} è fuori`, 'comando', { c: 'pietra' })
 const aspetta = () => {
   if (!g(S.host)?.online && !capo()) return conduce('')
@@ -382,7 +398,7 @@ const prima = {
 const orario = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 const quanti = r => r === 'contadino' ? S.contadini : S.comp[r]
 const cartaDi = r => CARTE.find(c => c.ruolo === r)?.file || 'retro'
-const GRUPPI = { 'Dove siete': ['dove'], 'L’inizio': ['spiega'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'difesa', 'candidati', 'pari_finale'], 'I morti': ['morti'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
+const GRUPPI = { 'Dove siete': ['dove'], 'Il narratore': ['narratore', 'spiega'], 'La notte': ['notte', 'tempo_ruolo', 'prima_notte'], 'Il voto': ['voto_diretto', 'voti', 'ballottaggio', 'difesa', 'candidati', 'pari_finale'], 'I morti': ['morti', 'ultimo'], 'I ruoli': ['gufo', 'indemoniato', 'strega', 'protegge_se', 'protegge_colpo', 'criceto_lupi', 'criceto_veggente'] }
 // tre modi di cominciare senza toccare mazzo e regole; chi non conduce vede solo quale è stato scelto
 const SIMBOLO = { prima: 'contadino', classica: 'lupo', esperti: 'medium' }
 const partenze = () => {
@@ -529,12 +545,12 @@ const fasi = {
     <div class="terra">${oltretomba()}</div>${dock(c ? `<div class="due">${bott('+30 sec', 'piu', { c: 'pietra' })}${bott(d.dopo.length ? io ? 'Ho finito' : 'Il prossimo' : 'Al voto', 'avanti')}</div>` : io ? bott('Ho finito', 'visto') : g(S.host)?.online ? `<p class="nota">${d.dopo.length ? 'Dopo tocca a ' + esc(g(d.dopo[0]).nome) + '.' : 'Ascoltate. Poi si vota.'}</p>` : conduce(''))}`
   },
   voto() {
-    const a = S.azione, vota = a && !S.fatto, conta = S.conta || {}, x = vota && sel && g(sel), mio = !vota && S.conta && S.scelta && g(S.scelta), rischio = S.candidati?.includes(S.io.id), n = S.totale - S.pronti
+    const a = S.azione, vota = a && !S.fatto, conta = S.conta || {}, x = sel && (vota || S.voti) && g(sel), chi = id => Object.keys(S.voti || {}).filter(i => S.voti[i] === id && i !== S.io.id).map(i => esc(g(i).nome)), di = id => { const v = chi(id), n = v.length, t = mio ? 'Il tuo voto' + (n ? `, e quell${n > 1 ? 'i' : 'o'} di ` : '') : n ? `Vot${n > 1 ? 'i' : 'o'} di ` : ''; return t && `<span>${t}${n ? elenca(v) : ''}</span>` }, u = S.ultimi, attendo = u && !u.ora && u.chi.includes(S.io.id), mio = !vota && S.conta && S.scelta && (!x || sel === S.scelta) && g(S.scelta), rischio = S.candidati?.includes(S.io.id), n = S.totale - S.pronti
     cielo('tramonto', .2, 124, 180)
     return `${barra('fuoco', S.candidati ? 'Ballottaggio' : 'Il voto', `${S.pronti} di ${S.totale} hanno votato`)}<div class="aria" ${quota()}></div>
-    ${piazza(x || mio ? `<div class="accusa ${mio ? 'data' : ''}">${rit(x || mio)}<b>${esc((x || mio).nome)}</b>${mio ? '<span>Il tuo voto</span>' : ''}</div>` : vota ? `<h1>Chi va al rogo?</h1><p class="nota">${S.io.vivo ? 'Tocca chi vuoi accusare' : 'Il tuo voto conta anche dall’oltretomba'}</p>` : `<h1>${a ? 'Hai votato' : rischio ? 'Decidono gli altri' : 'Votano i vivi'}</h1><p class="nota">${rischio && !a ? 'Sei al ballottaggio: non puoi votare' : S.conta ? 'Guarda i voti che arrivano' : 'I voti si scoprono tutti insieme'}</p>`,
-      (x, stile) => { const si = a ? a.bersagli.includes(x.id) : S.candidati?.includes(x.id) ?? x.vivo; return persona(x, { stile, tu: 1, a: vota ? 'sel' : '', fermo: !si, c: (vota && sel === x.id || x === mio ? 'scelto ' : '') + (x.vivo ? si || conta[x.id] || !S.candidati && x.id === S.io.id ? '' : 'fuori' : 'morto'), d: voti(x.id, conta[x.id]) }) })}
-    ${dock(vota ? bott(x ? 'Vota ' + esc(x.nome) : 'Scegli una persona', 'conferma', { fermo: !x }) : `<p class="nota">${n === 1 ? 'Manca un voto.' : `Mancano ${n} voti.`}</p>`, aspetta())}`
+    ${piazza(x || mio ? `<div class="accusa ${mio ? 'data' : ''}">${rit(x || mio)}<b>${esc((x || mio).nome)}</b>${di((x || mio).id)}</div>` : vota ? `<h1>Chi va al rogo?</h1><p class="nota">${S.io.vivo ? 'Tocca chi vuoi accusare' : u?.ora ? 'Gli altri hanno votato: tocca a te' : 'Il tuo voto conta anche dall’oltretomba'}</p>` : `<h1>${attendo ? 'Voterai per ultimo' : a ? S.scelta ? 'Hai votato' : 'Turno saltato' : rischio ? 'Decidono gli altri' : 'Votano i vivi'}</h1><p class="nota">${attendo ? 'Aspetta che abbiano votato tutti' : rischio && !a ? 'Sei al ballottaggio: non puoi votare' : S.conta ? 'Guarda i voti che arrivano' : 'I voti si scoprono tutti insieme'}</p>`,
+      (x, stile) => { const si = a ? a.bersagli.includes(x.id) : S.candidati?.includes(x.id) ?? x.vivo; return persona(x, { stile, tu: 1, a: vota || S.voti && conta[x.id] ? 'sel' : '', fermo: vota && !si, c: (sel === x.id && (vota || S.voti) || x === mio ? 'scelto ' : '') + (x.vivo ? si || conta[x.id] || !S.candidati && x.id === S.io.id ? '' : 'fuori' : 'morto'), d: voti(x.id, conta[x.id]) }) })}
+    ${dock(vota ? bott(x ? 'Vota ' + esc(x.nome) : 'Scegli una persona', 'conferma', { fermo: !x }) : `<p class="nota">${u?.ora ? `Ora ${u.chi.length > 1 ? 'votano' : 'vota'} ${elenca(u.chi.map(i => esc(g(i).nome)))}, dall’oltretomba.` : n === 1 ? 'Manca un voto.' : `Mancano ${n} voti.`}${Object.keys(S.voti || {}).length ? '<br>Tocca un volto per i nomi.' : ''}</p>`, aspetta())}`
   },
   esito() {
     const e = S.esito, per = Object.entries(e.conta).sort((a, b) => b[1] - a[1]), max = per[0]?.[1] || 1, x = e.eliminato && g(e.eliminato), f = (e.prossimi || []).map(g); let i = 0

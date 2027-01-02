@@ -71,15 +71,19 @@ mine. This is the edition for everybody: the characters on the cards are invente
 
 ## What it does
 
-- **It narrates.** 325 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
+- **It narrates.** 480 recordings with different tones: whispers, irony, solemn announcements. One comes back only after
   all the others, and a shout never follows a whisper. They are all in this repository: to play you need no key and no
   paid service.
 - **Every role has its own scene.** The crystal ball of the Seer, the shield of the Knight, the cauldron of the Witch: they
   move, and react to whom you touch.
+- **It can be brief.** If you want to play more games in one evening, the host picks the quick narrator: the same scenes, in a few
+  words, and a shorter night.
 - **You start with a touch.** *Prima volta* (first time) has few roles, and the narrator explains the rules in a minute. *Classica* is
   the usual deck. *Esperti* (experts) brings in every role that fits.
 - **The wolves agree in silence.** When a wolf touches somebody, the others see it on their phones. No nods, no
   hands, no noise.
+- **You see the votes as they come.** Around each accused player appear the faces of those who voted for them. Whoever died last
+  waits for everybody else, and votes at the end: theirs can be the vote that decides.
 - **Three-dimensional cards.** Sixteen characters in layers, with a raised frame and gold leaf that
   catches the light when you turn them.
 - **A village that lives.** One house for each player, with the window lit as long as they are alive. The sky follows the
@@ -118,7 +122,7 @@ mine. This is the edition for everybody: the characters on the cards are invente
 | **Werehamster** (*Criceto Mannaro*) | themself | If still alive at the end, steals the victory from everybody. |
 
 The host chooses the deck and the rules: same room or far apart, one role at a time with eyes closed or everybody
-together, runoff, time to defend yourself, votes of the dead, live votes, times.
+together, runoff, time to defend yourself, votes of the dead, live votes, quick or slow narrator, times.
 
 ## What you need
 

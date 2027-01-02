@@ -465,5 +465,284 @@
     "(severo) Sali sul rogo.",
     "(triste) Perdonaci... se abbiamo sbagliato.",
     "(ironico) Niente di personale. Forse."
+  ],
+  "ultimo_voto": [
+    "(solenne) Le voci sono quasi finite. Manca soltanto chi è morto per ultimo.",
+    "(inquieto) I vivi hanno scelto. E adesso... ascoltiamo la tomba più fresca.",
+    "(severo) Silenzio. L'ultima parola spetta a chi ci ha lasciato per ultimo.",
+    "(ironico) Credevate di aver finito? C'è ancora un voto. Arriva dall'oltretomba."
+  ],
+  "rapida_ruoli": [
+    "Ecco le carte. Guardate la vostra, in silenzio.",
+    "(inquieto) Prendete la carta. E nascondete ciò che siete.",
+    "(severo) Ognuno guardi la sua carta. Nessuno fiati."
+  ],
+  "rapida_ruoli_rivincita": [
+    "Si ricomincia. Guardate la nuova carta.",
+    "(ironico) Un'altra storia, un'altra carta. Guardatela."
+  ],
+  "rapida_prima_notte": [
+    "Cala la prima notte.",
+    "(inquieto) È la prima notte, e qualcosa ha fame.",
+    "(severo) Prima notte. La luna è già alta."
+  ],
+  "rapida_notte": [
+    "Torna la notte.",
+    "(inquieto) Cala il buio. Qualcuno ha fame.",
+    "Il sole se ne va. È notte.",
+    "(severo) Di nuovo notte. Sprangate le porte.",
+    "(ironico) Buonanotte a tutti. O quasi."
+  ],
+  "rapida_notte_tutti": [
+    "Torna la notte. Ci siete ancora tutti.",
+    "(ironico) È notte, e non manca nessuno. Per ora."
+  ],
+  "rapida_chiudete": [
+    "Chiudete gli occhi.",
+    "Occhi chiusi, tutti.",
+    "Giù le palpebre. Silenzio."
+  ],
+  "rapida_chiudete_morti": [
+    "Occhi chiusi, vivi e morti.",
+    "Chiudete gli occhi. Anche voi, spiriti."
+  ],
+  "rapida_visioni": [
+    "Leggete, in silenzio.",
+    "(inquieto) È l'ora più buia. Leggete.",
+    "Guardate cosa vi lascia la notte."
+  ],
+  "rapida_apre_massone": [
+    "Massoni, aprite gli occhi. Riconoscetevi.",
+    "Massoni, svegliatevi. Guardatevi."
+  ],
+  "rapida_chiude_massone": [
+    "Massoni, chiudete gli occhi.",
+    "Il patto è fatto. Massoni, dormite."
+  ],
+  "rapida_apre_gufo": [
+    "Gufo, apri gli occhi. Chi vuoi marchiare?",
+    "Gufo, svegliati. Su chi cade la tua ombra?",
+    "Un battito d'ali. Gufo, apri gli occhi."
+  ],
+  "rapida_chiude_gufo": [
+    "Gufo, chiudi gli occhi.",
+    "L'ombra è scesa. Gufo, dormi."
+  ],
+  "rapida_apre_branco": [
+    "Lupi, aprite gli occhi. Scegliete la preda.",
+    "(feroce) Lupi, svegliatevi. Chi mangiate stanotte?",
+    "È ora di caccia. Lupi, aprite gli occhi.",
+    "(inquieto) Lupi, svegliatevi. Una sola preda."
+  ],
+  "rapida_chiude_branco": [
+    "Lupi, chiudete gli occhi.",
+    "La preda è scelta. Lupi, dormite.",
+    "(ironico) Buon appetito. Lupi, chiudete gli occhi."
+  ],
+  "rapida_apre_lupo": [
+    "Lupo, apri gli occhi. Scegli la preda.",
+    "(feroce) Lupo, svegliati. Chi mangi stanotte?",
+    "È ora di caccia. Lupo, apri gli occhi."
+  ],
+  "rapida_chiude_lupo": [
+    "Lupo, chiudi gli occhi.",
+    "La preda è scelta. Lupo, dormi.",
+    "(ironico) Buon appetito. Lupo, chiudi gli occhi."
+  ],
+  "rapida_apre_branco_digiuno": [
+    "Lupi, aprite gli occhi. Riconoscetevi, e basta.",
+    "Lupi, svegliatevi. Si caccia da domani."
+  ],
+  "rapida_chiude_branco_digiuno": [
+    "Lupi, chiudete gli occhi. A domani.",
+    "Branco, a dormire."
+  ],
+  "rapida_apre_lupo_digiuno": [
+    "Lupo, apri gli occhi. Stanotte non si caccia.",
+    "Lupo, svegliati. Si caccia da domani."
+  ],
+  "rapida_chiude_lupo_digiuno": [
+    "Lupo, chiudi gli occhi. A domani.",
+    "Lupo, torna a dormire."
+  ],
+  "rapida_apre_veggente": [
+    "Veggente, apri gli occhi. Chi vuoi scrutare?",
+    "Veggente, svegliati. La sfera ti aspetta.",
+    "La sfera si accende. Veggente, apri gli occhi."
+  ],
+  "rapida_chiude_veggente": [
+    "Veggente, chiudi gli occhi.",
+    "La sfera si spegne. Veggente, dormi."
+  ],
+  "rapida_apre_medium": [
+    "Medium, apri gli occhi. Ascolta.",
+    "Medium, svegliati. Qualcuno ti parla."
+  ],
+  "rapida_chiude_medium": [
+    "Medium, chiudi gli occhi.",
+    "La voce tace. Medium, dormi."
+  ],
+  "rapida_apre_strega": [
+    "Strega, apri gli occhi. Quale cuore leggi?",
+    "Strega, svegliati. Chi vuoi leggere?",
+    "Qualcosa ribolle. Strega, apri gli occhi."
+  ],
+  "rapida_chiude_strega": [
+    "Strega, chiudi gli occhi.",
+    "Hai letto abbastanza. Strega, dormi."
+  ],
+  "rapida_apre_cacciatore": [
+    "Cacciatore, apri gli occhi. Vuoi scoccare?",
+    "Cacciatore, svegliati. È la notte giusta?",
+    "Hai un solo colpo. Cacciatore, apri gli occhi."
+  ],
+  "rapida_chiude_cacciatore": [
+    "Cacciatore, chiudi gli occhi.",
+    "Giù la balestra. Cacciatore, dormi."
+  ],
+  "rapida_aprite": [
+    "Aprite gli occhi.",
+    "Occhi aperti, tutti.",
+    "Svegliatevi."
+  ],
+  "rapida_alba_nessuno": [
+    "È l'alba. Siete tutti vivi.",
+    "Sorge il sole, e non manca nessuno.",
+    "(ironico) Nessun morto. I lupi avranno digiunato?"
+  ],
+  "rapida_alba_uno": [
+    "È l'alba. Manca qualcuno.",
+    "(triste) Sorge il sole, ma non per tutti.",
+    "Una porta è rimasta chiusa.",
+    "(inquieto) Stanotte qualcuno non ce l'ha fatta."
+  ],
+  "rapida_alba_molti": [
+    "È l'alba. Più di una porta resta chiusa.",
+    "(triste) Che notte. Troppe porte chiuse.",
+    "Le campane suonano, e non una volta sola."
+  ],
+  "rapida_giorno": [
+    "Parlate. Chi è il lupo?",
+    "(severo) La piazza è vostra. Accusate.",
+    "(inquieto) Il lupo è qui. Trovatelo.",
+    "(ironico) Su, chi comincia a mentire?"
+  ],
+  "rapida_giorno_pochi": [
+    "(inquieto) Siete rimasti in pochi. Non sbagliate.",
+    "Pochi vivi, e la bestia è tra voi."
+  ],
+  "rapida_minuto": [
+    "Ancora un minuto.",
+    "(severo) Un minuto, e si vota."
+  ],
+  "rapida_voto": [
+    "Si vota. Chi va al rogo?",
+    "(severo) Basta parole. Votate.",
+    "È l'ora del voto. Fate un nome.",
+    "La legna è pronta. Scegliete."
+  ],
+  "rapida_anche_morti": [
+    "Votano anche i morti.",
+    "I morti votano ancora."
+  ],
+  "rapida_ultimo_voto": [
+    "Ora vota chi è morto per ultimo.",
+    "(inquieto) Manca un voto, dall'oltretomba.",
+    "Ascoltiamo la tomba più fresca."
+  ],
+  "rapida_ballottaggio": [
+    "Ballottaggio. Uno solo di loro brucerà.",
+    "(severo) Restano pochi nomi. Votate."
+  ],
+  "rapida_pari": [
+    "Parità. Si va al ballottaggio.",
+    "(ironico) Pari. I lupi ringraziano. Ballottaggio."
+  ],
+  "rapida_verso_ballottaggio": [
+    "Non basta. Si va al ballottaggio.",
+    "(severo) Troppi sospetti. Ballottaggio."
+  ],
+  "rapida_difesa": [
+    "(severo) Ultima difesa. Parla il primo nome.",
+    "(solenne) Chi è sotto accusa si difenda."
+  ],
+  "rapida_difesa_altro": [
+    "(severo) Basta. Avanti il prossimo.",
+    "Parola al prossimo nome."
+  ],
+  "rapida_dopo_difesa": [
+    "(severo) Avete sentito. Votate.",
+    "Ora scegliete. Uno solo brucerà."
+  ],
+  "rapida_candidati_fermi": [
+    "Chi è sotto accusa non vota.",
+    "Votano solo gli altri vivi."
+  ],
+  "rapida_solo_vivi": [
+    "Votano solo i vivi.",
+    "I morti, stavolta, tacciono."
+  ],
+  "rapida_rivoto": [
+    "Si rivota.",
+    "(severo) Votate di nuovo."
+  ],
+  "rapida_ancora_pari": [
+    "Ancora pari. Si rivota.",
+    "(ironico) Di nuovo parità. Coraggio, decidetevi."
+  ],
+  "rapida_eliminato": [
+    "Il villaggio ha deciso.",
+    "(severo) È fatta. Si accende il rogo.",
+    "Le fiamme hanno scelto.",
+    "(triste) E così sia."
+  ],
+  "rapida_nessun_eliminato": [
+    "Nessun accordo. Il rogo resta spento.",
+    "(ironico) Oggi non brucia nessuno. I lupi ringraziano."
+  ],
+  "rapida_vince_buoni": [
+    "L'ultimo lupo è caduto. Vince il villaggio.",
+    "Niente più ululati. Il villaggio è salvo."
+  ],
+  "rapida_vince_lupi": [
+    "(feroce) Giù le maschere. Vincono i lupi.",
+    "Il villaggio, adesso, è dei lupi."
+  ],
+  "rapida_vince_pazzo": [
+    "(divertito) Voleva bruciare, e lo avete aiutato. Vince il Pazzo.",
+    "(ironico) Complimenti. Ha vinto il Pazzo."
+  ],
+  "rapida_vince_criceto": [
+    "(divertito) Nessuno ha guardato in basso. Vince il Criceto Mannaro.",
+    "Una ruota gira. Ha vinto il Criceto Mannaro."
+  ],
+  "rapida_vince_nessuno": [
+    "La piazza è vuota. Non vince nessuno.",
+    "Nessun vivo, nessun vincitore."
+  ],
+  "rapida_interrotta": [
+    "Fermiamoci qui. Nessuno ha vinto.",
+    "(ironico) Libro chiuso. Il finale non lo saprete."
+  ],
+  "rapida_apre_cavaliere": [
+    "Cavaliere, apri gli occhi. Chi proteggi?",
+    "Cavaliere, svegliati. Su chi vegli, stanotte?",
+    "Passi nel vicolo. Cavaliere, apri gli occhi."
+  ],
+  "rapida_chiude_cavaliere": [
+    "Cavaliere, chiudi gli occhi.",
+    "Buona veglia. Cavaliere, chiudi gli occhi."
+  ],
+  "rapida_addio_notte": [
+    "Il nome è davanti a voi.",
+    "Leggete il nome."
+  ],
+  "rapida_addio_molti": [
+    "I nomi sono davanti a voi.",
+    "Leggete i nomi."
+  ],
+  "rapida_addio_rogo": [
+    "Il nome è davanti a voi.",
+    "(triste) Addio, viandante."
   ]
 }

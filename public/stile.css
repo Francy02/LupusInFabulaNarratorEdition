@@ -74,8 +74,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;pointer-events:none}
 /* ritratti: finestre ad arco, come le porte dei trulli */
 .rit{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:50% 50% 12% 12%/40% 40% 10% 10%;background:#0c1530;box-shadow:0 0 0 1.5px #ffe6bd59,0 6px 14px -4px #000b;transition:box-shadow .2s,transform .2s,filter .4s,opacity .4s}
 .rit>img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
-.rit>i{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;color:#fff3d9;background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--t),#ffd992 34%),var(--t) 52%,color-mix(in srgb,var(--t),#050b1c 52%));box-shadow:inset 0 0 0 1px #ffe6bd40,inset 0 -10px 18px -8px #0008}
-.rit>i>b{font:400 clamp(24px,9vw,38px)/1 Libertinus,serif}
+.rit>i{container-type:inline-size;display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;color:#fff3d9;background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--t),#ffd992 34%),var(--t) 52%,color-mix(in srgb,var(--t),#050b1c 52%));box-shadow:inset 0 0 0 1px #ffe6bd40,inset 0 -10px 18px -8px #0008}
+.rit>i>b{font:400 clamp(24px,9vw,38px)/1 Libertinus,serif;font-size:46cqw}
 .rit .ico{width:70%;height:auto;aspect-ratio:1;margin-top:4%;filter:drop-shadow(0 1px 2px #0007)}
 .p{position:relative;display:grid;grid-template-columns:100%;justify-items:center;gap:7px;min-width:0;text-align:center}
 .nome{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px;line-height:1.15}
@@ -99,10 +99,14 @@ button.p:not(:disabled):active .rit{transform:scale(.95)}
 #scatto{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .sig{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;padding:5px;border-radius:50%;color:#fff6e2;background:#b5761f;box-shadow:0 0 0 2px var(--suolo)}
 .piu{position:absolute;right:-13%;top:-7%;z-index:2;min-width:32px;padding:5px 7px 6px;border-radius:17px;font:700 19px/1 Libertinus,serif;font-variant-numeric:lining-nums;color:#fff6e2;background:linear-gradient(#f06a4c,#b3301f);box-shadow:0 0 0 2px var(--suolo),0 0 18px 2px #ff5a3a80}
-.piu.su{animation:batte .3s ease-out}
+.piu.su,.palline .su{animation:batte .3s ease-out}
+/* in piazza il conto sta in basso, e sulla cornice le facce di chi ha votato */
+.piazza .piu{top:auto;right:-9%;bottom:-7%;min-width:22px;padding:3px 5px 4px;border-radius:12px;font-size:clamp(13px,calc(var(--s)*.25),17px);text-align:center}
+.palline{--b:clamp(17px,calc(var(--s)*.38),24px);position:absolute;inset:calc(var(--b)*.5 - 3px) calc(var(--b)*.5 - 7px) 0;z-index:1}.palline>span{position:absolute;width:var(--b);margin:calc(var(--b)*-.5) 0 0 calc(var(--b)*-.5)}
+.piazza .palline .rit,.piazza .scelto .palline .rit{aspect-ratio:1;border-radius:50%;background:#0c1530;box-shadow:0 0 0 1.5px #ffe6bd,0 2px 5px #000a}.palline .rit{overflow:hidden}.palline img{object-position:50% 22%;transform:scale(1.35);transform-origin:50% 30%}.palline .rit>i{box-shadow:none}.palline .rit>i>b{font-weight:700;font-size:62cqw}
 /* le facce dei lupi che indicano una preda: tratteggiate finché non confermano */
 .dita{position:absolute;left:50%;top:-11px;z-index:2;display:flex;transform:translateX(-50%)}.dita>span{width:clamp(22px,calc(var(--s)*.4),31px);margin-inline:calc((var(--n) - 1)*-1.6px)}
-.dita .rit,.piazza .dita .rit{aspect-ratio:1;border-radius:50%;box-shadow:none;outline:2px dashed #ff8d73;outline-offset:1px;background:#0c1530}.dita .rit>i>b{font-size:13px}
+.dita .rit,.piazza .dita .rit{aspect-ratio:1;border-radius:50%;box-shadow:none;outline:2px dashed #ff8d73;outline-offset:1px;background:#0c1530}
 .dita .certo .rit{outline:3px solid #e8452f;box-shadow:0 0 12px 3px #ff5a3a80}
 .intesa{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em;font-size:.94em;line-height:1.35;text-wrap:balance}
 .sig.lupi{background:#b03a2a}.sig.solo{background:#6d4fa8}
@@ -227,7 +231,7 @@ option{color:#111;background:#fff}
 .lumini i{width:15px;height:22px;border-radius:9px 9px 2px 2px;background:var(--pietra2);transition:background .4s,box-shadow .4s}
 .lumini .si{background:linear-gradient(#ffe7a6,#f09a35);box-shadow:0 0 14px #ffab4a99}
 .terra.attesa{padding-top:46px}
-.oltre{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 14px;margin:20px 0 0;padding:14px 16px;border-radius:18px;background:var(--pietra);text-align:left;color:var(--tenue)}
+.oltre{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 0;text-align:left;line-height:1.3;color:var(--tenue)}.oltre .seg{width:30px;height:30px;stroke-width:1.400;color:#bcd0f2}.oltre b{display:block;font:700 19px/1.15 Libertinus,serif;color:var(--crema)}
 
 /* occhi chiusi: schermo quasi spento */
 .chiusi{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;padding:0 20px;text-align:center;color:#8a7f6c}
@@ -253,7 +257,7 @@ option{color:#111;background:#fff}
 .orol.poco b{color:#ff9a80}.orol.poco::before{background:conic-gradient(var(--lupi) calc(var(--p,1)*360deg),#ffe6bd26 0)}
 .accusa{display:grid;justify-items:center;gap:10px;animation:spunta .28s cubic-bezier(.2,1.4,.4,1)}
 .accusa .rit{width:min(28vw,124px);box-shadow:0 0 0 4px var(--lupi),0 0 44px 6px #e35a4273}
-.accusa b{font:700 28px/1 Libertinus,serif}.accusa span:last-child:not(.rit){margin-top:-5px;font-size:13.5px;color:var(--tenue)}
+.accusa b{font:700 28px/1 Libertinus,serif}.accusa b~span{max-width:calc(var(--c)*.94);margin-top:-5px;font-size:13.5px;line-height:1.3;color:var(--tenue);text-wrap:balance}
 .accusa.data{animation:none}.accusa.data .rit{width:min(22vw,92px)}
 :is(.voto,.difesa) .scelto .rit{box-shadow:0 0 0 3.5px var(--lupi),0 0 24px 2px #e35a4280}:is(.voto,.difesa) .scelto .nome{color:#ffb3a2}
 
@@ -273,7 +277,7 @@ option{color:#111;background:#fff}
 .urna.su::before{background:linear-gradient(90deg,#e35a4229,#e35a4270)}
 .urna b{font:700 20px/1.1 Libertinus,serif}
 .urna .n{font:700 40px/1 Libertinus,serif;font-variant-numeric:lining-nums}
-.votanti{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.votanti span{width:25px}.votanti .rit{box-shadow:0 0 0 1px #ffe6bd80}.votanti .rit>i>b{font-size:14px}
+.votanti{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.votanti span{width:25px}.votanti .rit{box-shadow:0 0 0 1px #ffe6bd80}
 .sentenza{margin-bottom:22px}
 /* il grande annuncio: una scritta miniata, accesa del colore di ciò che è successo */
 .annuncio{--a:#fff1d0,#ffce7d 45%,#e07f3a 88%;--alone:#ffb64a59;display:grid;justify-items:center;text-align:center}
@@ -361,7 +365,7 @@ body:has(.insegna) #avvisi{top:calc(var(--su) + 92px)}
 .nuova .sentenza{animation:sale .35s calc(.45s + var(--i)*.14s) backwards}
 .nuova .trionfo .p{animation:sale .35s calc(.1s + var(--i)*.05s) cubic-bezier(.2,1,.3,1) backwards}
 .buio *{animation:none!important}
-@media (max-height:700px){h1{font-size:29px}.terra{padding-top:24px}.terra.attesa{padding-top:34px}.segreto{padding-top:22px}.caduti .p:only-child{width:31vw}.oltre{margin-top:12px;padding:10px 14px}.titolo{margin-top:6%}.lumini{margin-top:16px}.griglia.tre{max-width:300px;gap:14px 12px}.caduti{margin:-60px 0 12px}.pira{width:29vw;margin-bottom:12px}.coda{font-size:20px}.narr{font-size:19px}.dock{padding-bottom:calc(10px + var(--giu))}.bott{min-height:50px}}
+@media (max-height:700px){h1{font-size:29px}.terra{padding-top:24px}.terra.attesa{padding-top:34px}.segreto{padding-top:22px}.caduti .p:only-child{width:31vw}.oltre{margin-top:12px}.titolo{margin-top:6%}.lumini{margin-top:16px}.griglia.tre{max-width:300px;gap:14px 12px}.caduti{margin:-60px 0 12px}.pira{width:29vw;margin-bottom:12px}.coda{font-size:20px}.narr{font-size:19px}.dock{padding-bottom:calc(10px + var(--giu))}.bott{min-height:50px}}
 @media (max-width:345px){.riga{gap:6px}.riga .bott{padding-inline:4px;font-size:17px}.bott.piccolo{padding-inline:10px;font-size:15px}.scritta{font-size:min(64px,calc((100vw - 44px)/var(--l)/.6))}}  /* schermi molto stretti, o con lo zoom del telefono attivo */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 /* a distanza: il tasto per parlare sta in fondo, sotto a tutto il resto */

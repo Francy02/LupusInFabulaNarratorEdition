@@ -67,16 +67,18 @@ AZIONI = {
 # Regole che chi conduce può cambiare: etichetta, spiegazione, scelte (la prima è quella predefinita)
 REGOLE = {
     'dove': ('I giocatori sono', {'insieme': 'Nella stessa stanza, con il suono da un telefono solo', 'distanza': 'Lontani, con il suono e le voci su ogni telefono'}),
+    'narratore': ('Il narratore', {'lungo': 'Racconta con calma', 'veloce': 'Poche parole, e si gioca più in fretta'}),
     'spiega': ('Prima di cominciare', {'no': 'Si parte subito', 'si': 'Il narratore spiega come si gioca'}),
     'notte': ('Come si gioca', {'occhi': 'Occhi chiusi, la voce chiama i ruoli', 'insieme': 'Tutti insieme, ognuno sul suo schermo'}),
     'tempo_ruolo': ('Tempo per ogni ruolo di notte', {'180': '3 minuti', '30': '30 secondi', '60': '1 minuto', '90': '1 minuto e mezzo', '120': '2 minuti'}),
     'morti': ('Chi muore', {'votano': 'Chiudono gli occhi di notte e votano ancora', 'guardano': 'Restano a guardare e non votano più'}),
+    'ultimo': ('Chi è morto per ultimo', {'dopo': 'Vota dopo tutti gli altri', 'insieme': 'Vota insieme agli altri'}),
     'ballottaggio': ('Ballottaggio', {'sempre': 'Sempre, tra i più votati', 'parita': 'Solo se c’è una parità'}),
     'difesa': ('La difesa prima del ballottaggio', {'30': '30 secondi a testa', '20': '20 secondi a testa', '60': '1 minuto a testa', 'no': 'Nessuna, si vota subito'}),
     'candidati': ('Chi è al ballottaggio', {'fermi': 'Non vota', 'votano': 'Vota anche lui'}),
     'pari_finale': ('Se il ballottaggio è pari', {'rivota': 'Si rivota finché non muore qualcuno', 'nessuno': 'Non muore nessuno'}),
     'voto_diretto': ('Mentre si vota', {'si': 'I voti si vedono in diretta', 'no': 'I voti si scoprono alla fine'}),
-    'voti': ('Allo spoglio', {'palesi': 'Si vede chi ha votato chi', 'anonimi': 'Si vedono solo i numeri'}),
+    'voti': ('Chi ha votato chi', {'palesi': 'Lo vedono tutti', 'anonimi': 'Si vedono solo i numeri'}),
     'prima_notte': ('La prima notte i lupi', {'uccidono': 'Uccidono', 'guardano': 'Si riconoscono e basta'}),
     'gufo': ('Il gufo', {'ignora': 'Non sa chi sono i lupi', 'conosce': 'Sa chi sono i lupi'}),
     'indemoniato': ('L’indemoniato, al veggente', {'buono': 'Appare buono', 'cattivo': 'Appare cattivo'}),
@@ -163,6 +165,8 @@ class Partita:
 
     def _frase(self, chiave, subito=False, dopo=None):
         """Una variante a caso: si risente solo dopo tutte le altre. dopo: la frase appena detta, con cui non deve stonare."""
+        if self.veloce and 'rapida_' + chiave in FRASI:
+            chiave = 'rapida_' + chiave
         file = f'{chiave}-'
         tutte = range(len(FRASI[chiave]))
         tutte = [i for i in tutte if (AUDIO / f'{file}{i}.mp3').exists()] or list(tutte)  # quelle ancora da registrare aspettano
@@ -218,6 +222,11 @@ class Partita:
         return self.regole['notte'] == 'occhi'
 
     @property
+    def veloce(self):
+        """Il narratore di poche parole: ogni frase ha la sua versione corta, che si chiama «rapida_…». Dove manca, quella di sempre è già breve."""
+        return self.regole['narratore'] == 'veloce'
+
+    @property
     def a_distanza(self):
         return self.regole['dove'] == 'distanza'
 
@@ -243,6 +252,26 @@ class Partita:
             return self.giocatori if self.regole['morti'] == 'votano' else self.vivi()
         altri = [g for g in self.vivi() if g.id not in self.candidati] if self.regole['candidati'] == 'fermi' else []
         return altri or self.vivi()  # se al ballottaggio ci sono tutti i vivi, devono per forza votare loro
+
+    @property
+    def ultimi_morti(self):
+        """Chi è morto per ultimo: tutti quelli della stessa notte oppure, se dopo non è morto nessuno, chi è finito sul rogo."""
+        for e in reversed(self.cronaca):
+            chi = e['morti'] if e['tipo'] == 'notte' else [e['eliminato']] if e['eliminato'] else []
+            if chi:
+                return chi
+        return []
+
+    def ultimi_al_voto(self):
+        """Chi è morto per ultimo, se deve ancora votare. Al ballottaggio i morti non votano, e non c'è nessuno da far aspettare."""
+        if self.fase != 'voto' or self.candidati is not None or self.regole['ultimo'] != 'dopo':
+            return []
+        return [g for g in self.attesi() if not g.vivo and g.id in self.ultimi_morti]
+
+    def in_fila(self):
+        """Chi non può ancora votare: prima devono aver votato tutti gli altri."""
+        ultimi = self.ultimi_al_voto()
+        return ultimi if len(ultimi) < len(self.attesi()) else []
 
     def _solo_host(self, g):
         if g.id != self.host:
@@ -368,7 +397,7 @@ class Partita:
     def azione(self, g):
         altri = [x.id for x in self.vivi() if x is not g]
         if self.fase == 'voto':
-            if g not in self.votanti():
+            if g not in self.votanti() or g in self.in_fila():
                 return None
             b = [i for i in altri if self.candidati is None or i in self.candidati]
             t = ('vota', 'Ballottaggio' if self.candidati else 'Chi mandi al rogo?', 'I voti si vedono in diretta.' if self.regole['voto_diretto'] == 'si' else 'I voti si scoprono tutti insieme.')
@@ -395,7 +424,7 @@ class Partita:
             raise Errore('Hai già scelto.')
         if bersaglio is None and not a['salta'] or bersaglio is not None and bersaglio not in a['bersagli']:
             raise Errore('Scelta non valida.')
-        self.scelte[g.id] = (a['tipo'], bersaglio)
+        self.scelte[g.id], fila = (a['tipo'], bersaglio), self.in_fila()
         if a['tipo'] == 'sbrana':
             self.indicati[g.id] = bersaglio
             branco = self.vivi('lupo')
@@ -406,6 +435,8 @@ class Partita:
             self.visioni[g.id] = self._responso(g, self.g(bersaglio))  # legge subito, poi richiude gli occhi
         else:
             self.fatti.add(g.id)
+            if fila and not self.in_fila():  # era l'ultimo degli altri: adesso la parola passa a chi aspettava
+                self.narra('ultimo_voto', nuovo_passo=False)
         self._se_completa()
 
     def indica(self, g, bersaglio):
@@ -438,6 +469,11 @@ class Partita:
     def forza(self):
         if self.fase not in ('ruoli', 'notte', 'visioni', 'voto') or self.fase == 'notte' and self.a_occhi_chiusi:
             raise Errore('Non c’è nessuno da aspettare.')
+        fila = self.in_fila()
+        if fila:  # chi manca salta il turno, ma chi è morto per ultimo deve ancora votare
+            self.fatti |= {g.id for g in self.attesi() if g not in fila}
+            self.narra('ultimo_voto', nuovo_passo=False)
+            return
         self._chiudi()
 
     def _chiudi(self):
@@ -629,7 +665,7 @@ class Partita:
         # si chiamano tutti i ruoli in gioco, anche quelli già morti: il silenzio sarebbe un indizio
         self.coda = [r for r in ORDINE_NOTTE if self.comp[r] and (r != 'massone' or self.turno == 1) and (r != 'medium' or self.al_rogo)]  # al medium serve uno spirito: se nessuno è bruciato, e lo sanno tutti, non lo si chiama
         self.chiamata = None
-        self.scadenza = self.ora() + self.narra(prima, 'chiudete_morti' if morti else 'chiudete') + 5  # l'ululato precede la voce
+        self.scadenza = self.ora() + self.narra(prima, 'chiudete_morti' if morti else 'chiudete') + (3 if self.veloce else 5)  # l'ululato precede la voce
 
     def _chiama(self):
         if not self.coda:
@@ -640,7 +676,7 @@ class Partita:
         self.fatti = set()
         voce = ('branco' if ruolo == 'lupo' and self.comp['lupo'] > 1 else ruolo) + ('_digiuno' if ruolo == 'lupo' and self.lupi_a_digiuno else '')
         self.chiamata = dict(ruolo=ruolo, voce=voce, stato='agisce', sollecitato=False)
-        ora_si = self.brivido != self.turno and self.rng.random() < .25 and (AUDIO / 'intermezzo-1.mp3').exists()  # ogni tanto, al massimo una volta per notte, un brivido fra un ruolo e l'altro
+        ora_si = not self.veloce and self.brivido != self.turno and self.rng.random() < .25 and (AUDIO / 'intermezzo-1.mp3').exists()  # ogni tanto, al massimo una volta per notte, un brivido fra un ruolo e l'altro
         if ora_si: self.brivido = self.turno
         parla = self.narra('intermezzo' if ora_si else None, 'apre_' + voce)
         self.chiamata['minimo'] = self.ora() + parla + self.rng.uniform(4, 7)
@@ -947,10 +983,17 @@ class Partita:
             out['candidati'] = self.candidati
             if self.regole['voto_diretto'] == 'si':
                 out['conta'] = Counter(b for _, b in self.scelte.values())
+                if self.regole['voti'] == 'palesi':
+                    out['voti'] = {i: b for i, (_, b) in self.scelte.items()}
+            ultimi = self.ultimi_al_voto()
+            if ultimi:
+                out['ultimi'] = dict(chi=[x.id for x in ultimi], ora=not self.in_fila())
         if self.fase == 'visioni' and g.vivo:
             out['visione'] = self.visioni.get(g.id)
         if self.fase == 'alba':
             out['morti'] = self.morti_alba
+        if self.fase in ('alba', 'giorno') and not g.vivo and self.regole['ultimo'] == 'dopo' and self.regole['morti'] == 'votano' and g.id in self.ultimi_morti:
+            out['ultimo'] = True  # oggi voterà dopo tutti gli altri
         if self.fase == 'difesa':
             d = self.difesa
             out['difesa'] = dict(chi=d['chi'], dopo=d['fila'][:], tutti=d['tutti'], durata=d['durata'])

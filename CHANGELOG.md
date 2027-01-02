@@ -2,6 +2,18 @@
 
 **English** · [Italiano](CHANGELOG.it.md)
 
+## 1.4.0
+
+- **The quick narrator.** Under the rules (*Regole*) the host can choose a narrator of few words: 151 new lines, short but in tune with
+  the story. The night is shorter too.
+- **Live votes you can read.** While you vote, the faces (or initials) of the voters appear around each accused player. Touch a face to
+  read the names.
+- **Whoever died last votes last.** They wait until everybody else has voted, and the narrator calls them. If two players die in the
+  same night, both of them wait. The host can turn this off.
+- The notice for the dead is lighter and says what you can do today, with a new icon.
+- Fixed: the initials of players without a photo were too big in the lists of voters.
+- When the connection drops you just read "Connessione in corso...".
+
 ## 1.3.0
 
 - **The Medium.** A new role for the village: the night after somebody is burnt, a spirit tells them if it was a wolf. It has its own
