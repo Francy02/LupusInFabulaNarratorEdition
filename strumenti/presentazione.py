@@ -190,7 +190,7 @@ def regole():
     def riga(n):
         c = composizione_consigliata(n); altri = [RUOLI[r]['nome'] if c[r] == 1 else f'{c[r]} {"Massoni" if r == "massone" else RUOLI[r]["nome"]}' for r in RUOLI if r != 'lupo' and c.get(r)]
         return f'<tr><td>{n}</td><td>{c["lupo"]}</td><td>{", ".join([*altri, f"{n - sum(c.values())} Contadini"] if n - sum(c.values()) != 1 else [*altri, "1 Contadino"])}</td></tr>'
-    varianti = ''.join(f'<details><summary>{REGOLE[r][0]}</summary><p>{"; oppure ".join((x[0].lower() if i else x[0]) + x[1:] for i, x in enumerate(REGOLE[r][1].values()))}.</p></details>' for r in ('morti', 'ballottaggio', 'difesa', 'pari_finale', 'voti', 'prima_notte', 'protegge_se', 'indemoniato', 'criceto_lupi'))
+    varianti = ''.join(f'<details><summary>{REGOLE[r][0]}</summary><p>{"; oppure ".join((x[0].lower() if i else x[0]) + x[1:] for i, x in enumerate(REGOLE[r][1].values()))}.</p></details>' for r in ('narratore', 'morti', 'ultimo', 'ballottaggio', 'difesa', 'pari_finale', 'voti', 'prima_notte', 'protegge_se', 'indemoniato', 'criceto_lupi'))
     corpo = f'''<a class="lingua casa" href="@./">Lupus in Fabula</a>
 <main class="testo">
 <h1>Le regole di Lupus in Fabula</h1>
